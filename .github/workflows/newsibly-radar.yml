@@ -1,8 +1,9 @@
+
 name: Newsibly Radar
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -10,11 +11,9 @@ permissions:
 
 jobs:
   scrape:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -32,7 +31,8 @@ jobs:
       - name: Run Newsibly reader
         run: |
           python newsibly_reader.py \
-            --limit 50 \
+            --limit 1000 \
+            --max-scroll-rounds 80 \
             --save newsibly_latest50.json \
             --archive newsibly_archive24h.json
 
@@ -46,6 +46,6 @@ jobs:
             newsibly_archive24h.json
 
           git diff --cached --quiet || \
-            git commit -m "Update Newsibly Latest 50 and 24h pool"
+            git commit -m "Improve Newsibly 24h archive"
 
           git push
