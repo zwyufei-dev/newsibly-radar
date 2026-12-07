@@ -1,18 +1,22 @@
-
 name: Newsibly Radar
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    # Hourly at minute 37 UTC; GitHub scheduled events remain best-effort.
+    - cron: "37 * * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
+concurrency:
+  group: newsibly-radar-collector
+  cancel-in-progress: false
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,31 +25,37 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install playwright beautifulsoup4 requests
+          pip install playwright beautifulsoup4
           playwright install --with-deps chromium
 
-      - name: Run Newsibly reader
+      - name: Collect Newsibly feed
+        id: collect
+        continue-on-error: true
         run: |
           python newsibly_reader.py \
             --limit 1000 \
-            --max-scroll-rounds 80 \
-            --save newsibly_latest50.json \
-            --archive newsibly_archive24h.json
+            --max-scroll-rounds 120 \
+            --stagnant-rounds 6 \
+            --retries 3
 
-      - name: Commit results
+      - name: Commit successful data and health heartbeat
+        if: always()
         run: |
           git config user.name "Newsibly Radar"
           git config user.email "actions@users.noreply.github.com"
+          git add newsibly_latest50.json newsibly_archive24h.json \
+            newsibly_seen_index.json newsibly_health.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Newsibly collection state"
+            git pull --rebase origin main
+            git push
+          fi
 
-          git add \
-            newsibly_latest50.json \
-            newsibly_archive24h.json
-
-          git diff --cached --quiet || \
-            git commit -m "Improve Newsibly 24h archive"
-
-          git push
+      - name: Fail workflow if collection failed
+        if: steps.collect.outcome != 'success'
+        run: exit 1
