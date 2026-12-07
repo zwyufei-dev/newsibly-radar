@@ -1,6 +1,12 @@
 name: Newsibly Radar
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "newsibly_reader.py"
+      - ".github/workflows/newsibly-radar.yml"
+      - "tests/**"
   schedule:
     # Hourly at minute 37 UTC; GitHub scheduled events remain best-effort.
     - cron: "37 * * * *"
@@ -47,6 +53,9 @@ jobs:
               if not path.exists():
                   path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
 
       - name: Collect Newsibly feed
         id: collect
