@@ -33,6 +33,21 @@ jobs:
           pip install playwright beautifulsoup4
           playwright install --with-deps chromium
 
+      - name: Initialize health and dedupe state files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          defaults = {
+              "newsibly_seen_index.json": {"source": "Newsibly", "retention": "365_days", "count": 0, "items": []},
+              "newsibly_health.json": {"source": "Newsibly", "status": "not_run"},
+          }
+          for name, data in defaults.items():
+              path = Path(name)
+              if not path.exists():
+                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
+
       - name: Collect Newsibly feed
         id: collect
         continue-on-error: true
