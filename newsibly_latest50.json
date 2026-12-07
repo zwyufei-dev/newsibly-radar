@@ -2,361 +2,361 @@
   "source": "Newsibly",
   "feed_url": "https://newsibly.nz/?mode=latest",
   "mode": "latest50",
-  "retrieved_at_utc": "2026-12-06T17:52:46.304310+00:00",
+  "retrieved_at_utc": "2026-12-07T00:14:39.789906+00:00",
   "count": 50,
   "items": [
     {
       "rank": 1,
-      "title": "At least 72 people killed by gunmen in simultaneous attacks in north-central Nigeria",
-      "url": "https://stuff.co.nz/world-news/361067931/least-72-people-killed-gunmen-simultaneous-attacks",
-      "source": "stuff.co.nz",
-      "card_text": "At least 72 people killed by gunmen in simultaneous attacks in north-central Nigeria"
+      "title": "Woman trapped after building blown over as severe gales, heavy rain batter South Island",
+      "url": "https://newstalkzb.co.nz/news/national/woman-trapped-after-building-blown-over-as-severe-gales-heavy-rain-batter-south-island",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Woman trapped after building blown over as severe gales, heavy rain batter South Island"
     },
     {
       "rank": 2,
+      "title": "Death toll from Papua unrest reaches 62, amid 'pattern of suppression'",
+      "url": "https://rnz.co.nz/news/pacific/3025466/death-toll-from-papua-unrest-reaches-62-amid-pattern-of-suppression",
+      "source": "rnz.co.nz",
+      "card_text": "Death toll from Papua unrest reaches 62, amid 'pattern of suppression'"
+    },
+    {
+      "rank": 3,
+      "title": "Dozens killed in attacks in Nigerian plateau, local group says",
+      "url": "https://bbc.co.uk/news/articles/c6ewv711r4n0o?at_medium=RSS&at_campaign=rss",
+      "source": "bbc.co.uk",
+      "card_text": "Dozens killed in attacks in Nigerian plateau, local group says"
+    },
+    {
+      "rank": 4,
+      "title": "NCSC NZ doubles down on post-quantum cryptography transition",
+      "url": "https://reseller.co.nz/article/4257106/ncsc-nz-doubles-down-on-post-quantum-cryptography-transition.html",
+      "source": "reseller.co.nz",
+      "card_text": "NCSC NZ doubles down on post-quantum cryptography transition"
+    },
+    {
+      "rank": 5,
+      "title": "Govt would win 99 seats with vote-split-maxxing",
+      "url": "https://thekaka.substack.com/p/govt-would-win-99-seats-with-vote",
+      "source": "thekaka.substack.com",
+      "card_text": "Govt would win 99 seats with vote-split-maxxing"
+    },
+    {
+      "rank": 6,
+      "title": "The value of residential building work is growing strongly, non-residential work in steady decline",
+      "url": "https://interest.co.nz/property/141410/value-building-work-new-dwellings-strongly-alteration-and-non-residential-work",
+      "source": "interest.co.nz",
+      "card_text": "The value of residential building work is growing strongly, non-residential work in steady decline"
+    },
+    {
+      "rank": 7,
+      "title": "The Greens Lost the Election and the Hearing",
+      "url": "https://goodoil.news/the-greens-lost-the-election-and-the-hearing",
+      "source": "goodoil.news",
+      "card_text": "The Greens Lost the Election and the Hearing"
+    },
+    {
+      "rank": 8,
+      "title": "Monday Weather And The Week Ahead",
+      "url": "https://whatsoninvers.nz/monday-weather-and-the-week-ahead-3",
+      "source": "whatsoninvers.nz",
+      "card_text": "Monday Weather And The Week Ahead An orange strong wind warning is in place for Invercargill until 6pm, with gusts of 120 km/h in exposed places, a high of 23, and a period of rain this afternoon and evening, heavy at times. What's On Invers Today 7:23 am Weather"
+    },
+    {
+      "rank": 9,
+      "title": "Marama Davidson | Co-Leader of The Green Party NZ",
+      "url": "https://waateanews.com/2026/12/07/marama-davidson-co-leader-of-the-green-party-nz-13",
+      "source": "waateanews.com",
+      "card_text": "Marama Davidson | Co-Leader of The Green Party NZ"
+    },
+    {
+      "rank": 10,
+      "title": "Christopher Luxon: Caretaker Prime Minister says countless policies are being worked through in coalition negotiations",
+      "url": "https://newstalkzb.co.nz/on-air/mike-hosking-breakfast/audio/christopher-luxon-caretaker-prime-minister-says-countless-policies-are-being-worked-through-in-coalition-negotiations",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Christopher Luxon: Caretaker Prime Minister says countless policies are being worked through in coalition negotiations"
+    },
+    {
+      "rank": 11,
+      "title": "BusinessNZ calls election result worst possible outcome",
+      "url": "https://nzherald.co.nz/nz/business-nz-calls-election-result-worst-possible-outcome/ZY3HSYL2X5GPDNNSWWGW4EOQYY",
+      "source": "nzherald.co.nz",
+      "card_text": "BusinessNZ calls election result worst possible outcome"
+    },
+    {
+      "rank": 12,
+      "title": "SkyCity enters agreement with Australian authorities after independent review",
+      "url": "https://rnz.co.nz/news/business/3060275/skycity-enters-agreement-with-australian-authorities-after-independent-review",
+      "source": "rnz.co.nz",
+      "card_text": "SkyCity enters agreement with Australian authorities after independent review"
+    },
+    {
+      "rank": 13,
+      "title": "Damian Spring: Santana Minerals Chief Executive answers Q + A with Kerre Woodham",
+      "url": "https://newstalkzb.co.nz/on-air/kerre-woodham-mornings/audio/damian-spring-santana-minerals-chief-executive-answers-q-plus-a-with-kerre-woodham",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Damian Spring: Santana Minerals Chief Executive answers Q + A with Kerre Woodham"
+    },
+    {
+      "rank": 14,
+      "title": "Building activity volume drops 1.8% as non-residential construction falls",
+      "url": "https://stuff.co.nz/business/361068057/building-activity-volume-drops-18-non-residential-construction-falls",
+      "source": "stuff.co.nz",
+      "card_text": "Building activity volume drops 1.8% as non-residential construction falls"
+    },
+    {
+      "rank": 15,
+      "title": "Watch: What hurdles remain before a new Israeli government forms?",
+      "url": "https://bbc.co.uk/news/videos/cmx2rveez66ko?at_medium=RSS&at_campaign=rss",
+      "source": "bbc.co.uk",
+      "card_text": "Watch: What hurdles remain before a new Israeli government forms?"
+    },
+    {
+      "rank": 16,
+      "title": "Former US congressman calls for Pacific to become free of nuclear weapons",
+      "url": "https://rnz.co.nz/news/pacific/3060844/former-us-congressman-calls-for-pacific-to-become-free-of-nuclear-weapons",
+      "source": "rnz.co.nz",
+      "card_text": "Former US congressman calls for Pacific to become free of nuclear weapons"
+    },
+    {
+      "rank": 17,
+      "title": "‘Incorrect targeting’: US fighter jet was shot down by friendly fire over Strait of Hormuz",
+      "url": "https://odt.co.nz/news/world/incorrect-targeting-us-fighter-jet-was-shot-down-by-friendly-fire-over-strait-of-hoormuz-exu432ld",
+      "source": "odt.co.nz",
+      "card_text": "‘Incorrect targeting’: US fighter jet was shot down by friendly fire over Strait of Hormuz"
+    },
+    {
+      "rank": 18,
+      "title": "Black Ferns Sevens thrash Australia to claim 50th world series crown in Cape Town",
+      "url": "https://thepress.co.nz/sport/361130130/black-ferns-sevens-thrash-australia-claim-50th-world-series-crown-cape-town",
+      "source": "thepress.co.nz",
+      "card_text": "Black Ferns Sevens thrash Australia to claim 50th world series crown in Cape Town"
+    },
+    {
+      "rank": 19,
+      "title": "Australia expecting to be booed at home in first test against Black Caps",
+      "url": "https://stuff.co.nz/sport/361067963/weatherald-pips-bancroft-last-spot-australia-prepares-be-booed-home-soil",
+      "source": "stuff.co.nz",
+      "card_text": "Australia expecting to be booed at home in first test against Black Caps"
+    },
+    {
+      "rank": 20,
+      "title": "Football Ferns Beat Philippines 3-0 Again in Wellington",
+      "url": "https://kiwikidsnews.co.nz/football-ferns-beat-philippines-3-0-again-in-wellington",
+      "source": "kiwikidsnews.co.nz",
+      "card_text": "Football Ferns Beat Philippines 3-0 Again in Wellington"
+    },
+    {
+      "rank": 21,
       "title": "Violence in DR Congo is worsening Ebola outbreak, warns WHO chief",
       "url": "https://bbc.co.uk/news/articles/c69vw0vj8v13o?at_medium=RSS&at_campaign=rss",
       "source": "bbc.co.uk",
       "card_text": "Violence in DR Congo is worsening Ebola outbreak, warns WHO chief"
     },
     {
-      "rank": 3,
-      "title": "Significant wind event may bring damage and disruption",
-      "url": "https://odt.co.nz/news/dunedin/significant-wind-event-may-bring-damage-and-disruption-woo00t5d",
-      "source": "odt.co.nz",
-      "card_text": "Significant wind event may bring damage and disruption"
+      "rank": 22,
+      "title": "Ebola tests underway in Australia after traveller develops symptoms",
+      "url": "https://newstalkzb.co.nz/news/world/ebola-tests-underway-in-australia-after-traveller-develops-symptoms",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Ebola tests underway in Australia after traveller develops symptoms"
     },
     {
-      "rank": 4,
+      "rank": 23,
+      "title": "Australian to be quarantined after possibly contracting Ebola while in Congo",
+      "url": "https://stuff.co.nz/world-news/361068017/nsw-resident-be-quarantined-after-possibly-contracting-ebola-while-congo",
+      "source": "stuff.co.nz",
+      "card_text": "Australian to be quarantined after possibly contracting Ebola while in Congo"
+    },
+    {
+      "rank": 24,
       "title": "GP enrolments for ‘patients who don’t exist’ almost quadruple after audit team cuts",
       "url": "https://nzherald.co.nz/nz/politics/non-compliant-gp-enrolments-for-patients-who-dont-exist-almost-quadruple-after-audit-team-cuts/premium/FLVUMTCZRVA43P7NADY63SCN5E",
       "source": "nzherald.co.nz",
       "card_text": "GP enrolments for ‘patients who don’t exist’ almost quadruple after audit team cuts"
     },
     {
-      "rank": 5,
-      "title": "Gas users face rising network charges and possible withdrawal of supply: GIC",
-      "url": "https://businessdesk.co.nz/energy/gas-users-face-rising-network-charges-and-possible-withdrawal-of-supply-gic/C7WVRLO3IJHDFD23JC52UY4M3Y",
-      "source": "businessdesk.co.nz",
-      "card_text": "Gas users face rising network charges and possible withdrawal of supply: GIC"
-    },
-    {
-      "rank": 6,
-      "title": "Mine fast-tracked: Local values worth less than their weight in gold",
-      "url": "https://newsroom.co.nz/2026/12/07/fast-tracked-mine-ruling-local-values-worth-less-than-their-weight-in-gold",
-      "source": "newsroom.co.nz",
-      "card_text": "Mine fast-tracked: Local values worth less than their weight in gold"
-    },
-    {
-      "rank": 7,
-      "title": "Fears simultaneous disasters could stretch Nelson Tasman emergency services",
-      "url": "https://thepress.co.nz/nz-news/361123467/emergency-services-brace-high-risk-summer-el-nino-threatens",
-      "source": "thepress.co.nz",
-      "card_text": "Fears simultaneous disasters could stretch Nelson Tasman emergency services"
-    },
-    {
-      "rank": 8,
-      "title": "‘Vaping crisis 2.0’ fears as nicotine pouches appear to be sold illegally",
-      "url": "https://rnz.co.nz/news/health/3055874/vaping-crisis-2-point-0-fears-as-nicotine-pouches-appear-to-be-sold-illegally",
-      "source": "rnz.co.nz",
-      "card_text": "‘Vaping crisis 2.0’ fears as nicotine pouches appear to be sold illegally"
-    },
-    {
-      "rank": 9,
-      "title": "Shay Schlaepfer: Environmental Defence Society on the approval of the Santana Minerals Central Otago goldmine",
-      "url": "https://newstalkzb.co.nz/on-air/early-edition-with-ryan-bridge/opinion/shay-schlaepfer-environmental-defence-society-on-the-approval-of-the-santana-minerals-central-otago-goldmine",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Shay Schlaepfer: Environmental Defence Society on the approval of the Santana Minerals Central Otago goldmine"
-    },
-    {
-      "rank": 10,
-      "title": "The next government will inherit an economic headache",
-      "url": "https://thespinoff.co.nz/business/07-12-2026/the-next-government-will-inherit-an-economic-headache",
-      "source": "thespinoff.co.nz",
-      "card_text": "The next government will inherit an economic headache"
-    },
-    {
-      "rank": 11,
-      "title": "‘It’s state terrorism’ – Palestinian Rev Munther Isaac slams Israeli settler attacks on West Bank churches",
-      "url": "https://asiapacificreport.nz/2026/12/07/its-state-terrorism-palestinian-rev-munther-isaac-slams-settler-attacks-on-west-bank-churches",
-      "source": "asiapacificreport.nz",
-      "card_text": "‘It’s state terrorism’ – Palestinian Rev Munther Isaac slams Israeli settler attacks on West Bank churches"
-    },
-    {
-      "rank": 12,
-      "title": "Strong wind warning remains in force across Tonga",
-      "url": "https://kanivatonga.co.nz/2026/12/strong-wind-warning-remains-in-force-across-tonga",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Strong wind warning remains in force across Tonga"
-    },
-    {
-      "rank": 13,
-      "title": "Favourite emerges in FMA race; Milford CIO plans phased exit; director, staff moves at SFS; NZ Super gets more sustainable",
-      "url": "https://investmentnews.co.nz/investment-news/favourite-emerges-in-fma-race-milford-cio-plans-phased-exit-director-staff-moves-at-sfs-nz-super-gets-more-sustainable",
-      "source": "investmentnews.co.nz",
-      "card_text": "Favourite emerges in FMA race; Milford CIO plans phased exit; director, staff moves at SFS; NZ Super gets more sustainable"
-    },
-    {
-      "rank": 14,
-      "title": "The Acting Ministers",
-      "url": "https://kiwiblog.co.nz/2026/12/the_acting_ministers.html",
-      "source": "kiwiblog.co.nz",
-      "card_text": "The Acting Ministers The Prime Minister has announced 22 Acting Ministers for portfolios held by outgoing Ministers. Normally an Acting Minister may hold office for only a few days, but it is quite possible some of these may be Acting Ministers for weeks or even months. The list is: The post The Acting Ministers first appeared on Kiwiblog . Kiwiblog Yesterday Politics"
-    },
-    {
-      "rank": 15,
-      "title": "The Curious Case Of Local Government Connections To Paul Eagle’s Forgery Charges",
-      "url": "https://goodoil.news/the-curious-case-of-local-government-connections-to-paul-eagles-forgery-charges",
-      "source": "goodoil.news",
-      "card_text": "The Curious Case Of Local Government Connections To Paul Eagle’s Forgery Charges"
-    },
-    {
-      "rank": 16,
-      "title": "Watch: Fonterra’s new boss: Selling iconic brands, profit margins, and will milk be dumped?",
-      "url": "https://youtube.com/watch?v=zWdoXCi08uk",
-      "source": "youtube.com",
-      "card_text": "Watch: Fonterra’s new boss: Selling iconic brands, profit margins, and will milk be dumped?"
-    },
-    {
-      "rank": 17,
-      "title": "The investigation that left me heading home to hug my children",
-      "url": "https://stuff.co.nz/nz-news/361066831/investigation-left-me-heading-home-hug-my-children",
+      "rank": 25,
+      "title": "Ancient native lamprey bred in captivity for the first time",
+      "url": "https://stuff.co.nz/nz-news/361068072/ancient-native-lamprey-bred-captivity-first-time",
       "source": "stuff.co.nz",
-      "card_text": "The investigation that left me heading home to hug my children"
+      "card_text": "Ancient native lamprey bred in captivity for the first time"
     },
     {
-      "rank": 18,
-      "title": "Auckland schools classroom shortage: Documents reveal severe overcrowding",
-      "url": "https://nzherald.co.nz/nz/auckland/auckland-schools-classroom-shortage-documents-reveal-severe-overcrowding/QXK5TDXZTRC75DCLO3PVUYSA4Q",
-      "source": "nzherald.co.nz",
-      "card_text": "Auckland schools classroom shortage: Documents reveal severe overcrowding"
-    },
-    {
-      "rank": 19,
-      "title": "What Māori policy will be on the table in coalition negotiations?",
-      "url": "https://thespinoff.co.nz/atea/07-12-2026/what-maori-policy-will-be-on-the-table-in-coalition-negotiations",
-      "source": "thespinoff.co.nz",
-      "card_text": "What Māori policy will be on the table in coalition negotiations?"
-    },
-    {
-      "rank": 20,
-      "title": "MPs weigh in ahead of council decisions on South D water infrastructure",
-      "url": "https://odt.co.nz/news/dunedin/mps-weigh-in-ahead-of-council-decisions-on-south-d-water-infrastructure-vv06zwq3",
+      "rank": 26,
+      "title": "Significant wind event may bring damage and disruption",
+      "url": "https://odt.co.nz/news/dunedin/significant-wind-event-may-bring-damage-and-disruption-woo00t5d",
       "source": "odt.co.nz",
-      "card_text": "MPs weigh in ahead of council decisions on South D water infrastructure"
+      "card_text": "Significant wind event may bring damage and disruption"
     },
     {
-      "rank": 21,
-      "title": "Peters vs McClay: What the next foreign minister means for NZ policy",
-      "url": "https://newsroom.co.nz/2026/12/07/peters-vs-mcclay-what-the-next-foreign-minister-means-for-nz-foreign-policy",
-      "source": "newsroom.co.nz",
-      "card_text": "Peters vs McClay: What the next foreign minister means for NZ policy"
+      "rank": 27,
+      "title": "Pedestrian killed in overnight crash in Taranaki",
+      "url": "https://stuff.co.nz/nz-news/361068004/pedestrian-killed-overnight-crash-taranaki",
+      "source": "stuff.co.nz",
+      "card_text": "Pedestrian killed in overnight crash in Taranaki"
     },
     {
-      "rank": 22,
-      "title": "Slow off the mark: How this year’s coalition talks compare with previous elections",
-      "url": "https://thepress.co.nz/politics/361129869/slow-mark-how-years-coalition-talks-compare-previous-elections",
+      "rank": 28,
+      "title": "Watch: Destruction as tornadoes hit southern US states",
+      "url": "https://bbc.co.uk/news/videos/cq8j4k87k0l2o?at_medium=RSS&at_campaign=rss",
+      "source": "bbc.co.uk",
+      "card_text": "Watch: Destruction as tornadoes hit southern US states"
+    },
+    {
+      "rank": 29,
+      "title": "Nelson’s $4.9m cycleway becomes $9.5m project",
+      "url": "https://thepress.co.nz/nz-news/361130450/east-west-cycleway-cost-climbs-95-million-after-changes-scope",
       "source": "thepress.co.nz",
-      "card_text": "Slow off the mark: How this year’s coalition talks compare with previous elections"
+      "card_text": "Nelson’s $4.9m cycleway becomes $9.5m project"
     },
     {
-      "rank": 23,
-      "title": "OCR Preview: Rate hike expected but how much further will RBNZ go?",
-      "url": "https://nzherald.co.nz/business/ocr-preview-rate-hike-expected-but-how-much-further-will-rbnz-go/premium/UIDRGMPGDFCPTD4MBIFVCGHT7M",
-      "source": "nzherald.co.nz",
-      "card_text": "OCR Preview: Rate hike expected but how much further will RBNZ go?"
+      "rank": 30,
+      "title": "Annual Westpac NZ card spending up 4% as households chase sales",
+      "url": "https://interest.co.nz/economy/141411/cheaper-petrol-puts-cash-back-wallets-driving-7-annual-jump-discretionary-westpac-nz",
+      "source": "interest.co.nz",
+      "card_text": "Annual Westpac NZ card spending up 4% as households chase sales"
     },
     {
-      "rank": 24,
+      "rank": 31,
+      "title": "Fletcher Building shelves residential sale, restructure could cut 60 residential jobs",
+      "url": "https://businessdesk.co.nz/markets/fletcher-building-shelves-residential-sale-restructure-could-cut-60-residential-jobs/B6M4MJEQ5NAIXLXGRVDKCLMQL4",
+      "source": "businessdesk.co.nz",
+      "card_text": "Fletcher Building shelves residential sale, restructure could cut 60 residential jobs"
+    },
+    {
+      "rank": 32,
+      "title": "Quick Hit: RNZ’s Board Wrote a Review That Can’t Say Who Should Go",
+      "url": "https://goodoil.news/quick-hit-rnzs-board-wrote-a-review-that-cant-say-who-should-go",
+      "source": "goodoil.news",
+      "card_text": "Quick Hit: RNZ’s Board Wrote a Review That Can’t Say Who Should Go"
+    },
+    {
+      "rank": 33,
+      "title": "Rahera Ohia | Trustee of the Mauao Trust",
+      "url": "https://waateanews.com/2026/12/07/rahera-ohia-trustee-of-the-mauao-trust",
+      "source": "waateanews.com",
+      "card_text": "Rahera Ohia | Trustee of the Mauao Trust"
+    },
+    {
+      "rank": 34,
+      "title": "News Briefing: 7 December 2026",
+      "url": "https://democracyproject.org.nz/p/news-briefing-7-december-2026",
+      "source": "democracyproject.org.nz",
+      "card_text": "News Briefing: 7 December 2026 1. The Post: Editorial – Now get on with it, Mr Luxon (paywalled) The Post has run out of patience. A government that changed the enrolment rules to speed up the count is now taking a month to get serious coalition talks going, its editorial notes. National and Labour have recorded their lowest combined vote since their rivalry began in 1938, and it was clear well before election day that Christopher Luxon would... Democracy Project Today 7:08 am Politics"
+    },
+    {
+      "rank": 35,
       "title": "Weakening kiwi dollar puts new pressure on Reserve Bank to hike interest rates",
       "url": "https://newsroom.co.nz/2026/12/07/weakening-kiwi-dollar-puts-new-pressure-on-reserve-bank-to-hike-interest-rates",
       "source": "newsroom.co.nz",
       "card_text": "Weakening kiwi dollar puts new pressure on Reserve Bank to hike interest rates"
     },
     {
-      "rank": 25,
-      "title": "Questions over Merx’s $3.9m loan to Satender Phogat amid his companies collapsing",
-      "url": "https://businessdesk.co.nz/investigations/questions-over-merxs-39m-loan-to-satender-phogat-amid-his-companies-collapsing/YT2RJIURDJDB5DCOOAJIEODCDY",
-      "source": "businessdesk.co.nz",
-      "card_text": "Questions over Merx’s $3.9m loan to Satender Phogat amid his companies collapsing"
-    },
-    {
-      "rank": 26,
-      "title": "Reserve Bank expected to raise OCR after October surprise, but bigger questions remain",
-      "url": "https://thepress.co.nz/business/361128994/reserve-bank-expected-raise-ocr-after-october-surprise-bigger-questions-remain",
-      "source": "thepress.co.nz",
-      "card_text": "Reserve Bank expected to raise OCR after October surprise, but bigger questions remain"
-    },
-    {
-      "rank": 27,
-      "title": "Could Faletau and other drug traffickers serving mandatory life sentences eventually walk free? Chief Justice’s remarks expose potential legal gap",
-      "url": "https://kanivatonga.co.nz/2026/12/could-faletau-and-other-convicted-drug-traffickers-eventually-walk-free-chief-justices-remarks-expose-potential-legal-gap",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Could Faletau and other drug traffickers serving mandatory life sentences eventually walk free? Chief Justice’s remarks expose potential legal gap"
-    },
-    {
-      "rank": 28,
-      "title": "Person missing after suspected shark attack at Handkerchief Beach in New South Wales",
-      "url": "https://newstalkzb.co.nz/news/world/person-missing-after-suspected-shark-attack-at-handkerchief-beach-in-new-south-wales",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Person missing after suspected shark attack at Handkerchief Beach in New South Wales"
-    },
-    {
-      "rank": 29,
-      "title": "Unbeaten Black Ferns Sevens crush Australia to claim back-to-back titles",
-      "url": "https://stuff.co.nz/sport/361067862/unbeaten-black-ferns-sevens-crush-australia-claim-back-back-svns-titles",
-      "source": "stuff.co.nz",
-      "card_text": "Unbeaten Black Ferns Sevens crush Australia to claim back-to-back titles"
-    },
-    {
-      "rank": 30,
-      "title": "All Blacks test against Scotland confirmed for Dunedin",
-      "url": "https://odt.co.nz/sport/rugby/all-blacks-test-against-scotland-confirmed-for-dunedin-d7rbiq2v",
-      "source": "odt.co.nz",
-      "card_text": "All Blacks test against Scotland confirmed for Dunedin"
-    },
-    {
-      "rank": 31,
-      "title": "Why the Black Caps were sent to the wild west and what it means for their chances of beating Australia",
-      "url": "https://thepress.co.nz/sport/361129282/why-black-caps-were-sent-perth-and-what-it-means-their-chances-beating-australia-first-test",
-      "source": "thepress.co.nz",
-      "card_text": "Why the Black Caps were sent to the wild west and what it means for their chances of beating Australia"
-    },
-    {
-      "rank": 32,
-      "title": "Formula 1 result: Late penalty costs Liam Lawson points in Abu Dhabi as Racing Bulls create history",
-      "url": "https://nzherald.co.nz/sport/motorsport/formula-1/formula-1-result-late-penalty-costs-liam-lawson-points-in-abu-dhabi-as-racing-bulls-create-history/6TIFUDGUIBARBKFMGAFHNBHHKY",
-      "source": "nzherald.co.nz",
-      "card_text": "Formula 1 result: Late penalty costs Liam Lawson points in Abu Dhabi as Racing Bulls create history"
-    },
-    {
-      "rank": 33,
-      "title": "Human testing being used for high impact bird flu strain at bird colony",
-      "url": "https://odt.co.nz/news/dunedin/human-testing-being-used-for-high-impact-bird-flu-strain-at-bird-colony-w6pgdhs4",
-      "source": "odt.co.nz",
-      "card_text": "Human testing being used for high impact bird flu strain at bird colony"
-    },
-    {
-      "rank": 34,
-      "title": "Three-person IVF 'not a benign technology', expert warns",
-      "url": "https://rnz.co.nz/news/health/3047561/three-person-ivf-not-a-benign-technology-expert-warns",
-      "source": "rnz.co.nz",
-      "card_text": "Three-person IVF 'not a benign technology', expert warns"
-    },
-    {
-      "rank": 35,
-      "title": "One hospitalised, six in isolation amid outbreak at Auckland rest home",
-      "url": "https://stuff.co.nz/nz-news/361067883/one-hospitalised-amid-covid-outbreak-west-auckland-rest-home",
-      "source": "stuff.co.nz",
-      "card_text": "One hospitalised, six in isolation amid outbreak at Auckland rest home"
-    },
-    {
       "rank": 36,
-      "title": "Escaping domestic violence over the holidays: How you can help keep pets safe too",
-      "url": "https://newstalkzb.co.nz/news/national/escaping-domestic-violence-over-the-holidays-how-you-can-help-keep-pets-safe-too",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Escaping domestic violence over the holidays: How you can help keep pets safe too"
+      "title": "Free wi-fi coming to Air New Zealand flights",
+      "url": "https://kiwikidsnews.co.nz/free-wi-fi-coming-to-air-new-zealand-flights-2",
+      "source": "kiwikidsnews.co.nz",
+      "card_text": "Free wi-fi coming to Air New Zealand flights"
     },
     {
       "rank": 37,
-      "title": "Investigation into cause of Awarua Wetland fire under way as thoughts turn towards cost of damage",
-      "url": "https://thepress.co.nz/nz-news/361128822/cost-awarua-wetland-fire-damage-likely-run-millions-dollars",
-      "source": "thepress.co.nz",
-      "card_text": "Investigation into cause of Awarua Wetland fire under way as thoughts turn towards cost of damage"
+      "title": "The next government will inherit an economic headache",
+      "url": "https://thespinoff.co.nz/business/07-12-2026/the-next-government-will-inherit-an-economic-headache",
+      "source": "thespinoff.co.nz",
+      "card_text": "The next government will inherit an economic headache"
     },
     {
       "rank": 38,
-      "title": "CODC to review conditions of the Sanata’s Bendigo goldmine",
-      "url": "https://odt.co.nz/otago/central-otago/codc-to-review-conditions-of-the-sanatas-bendigo-goldmine-dqg7h6wq",
-      "source": "odt.co.nz",
-      "card_text": "CODC to review conditions of the Sanata’s Bendigo goldmine"
+      "title": "Someone must pay the price: Time for statutory authorities to step in over Tonga’s multimillion-paʻanga bridge penalties",
+      "url": "https://kanivatonga.co.nz/2026/12/someone-must-pay-the-price-time-for-statutory-authorities-to-step-in-over-tongas-multimillion-pa%ca%bbanga-bridge-penalties",
+      "source": "kanivatonga.co.nz",
+      "card_text": "Someone must pay the price: Time for statutory authorities to step in over Tonga’s multimillion-paʻanga bridge penalties"
     },
     {
       "rank": 39,
-      "title": "Invasive kelp seaweed found in Whangārei Harbour’s Marsden Cove",
-      "url": "https://newstalkzb.co.nz/news/national/invasive-kelp-seaweed-found-in-whang%C4%81rei-harbour-s-marsden-cove",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Invasive kelp seaweed found in Whangārei Harbour’s Marsden Cove"
+      "title": "‘It’s state terrorism’ – Palestinian Rev Munther Isaac slams Israeli settler attacks on West Bank churches",
+      "url": "https://asiapacificreport.nz/2026/12/07/its-state-terrorism-palestinian-rev-munther-isaac-slams-settler-attacks-on-west-bank-churches",
+      "source": "asiapacificreport.nz",
+      "card_text": "‘It’s state terrorism’ – Palestinian Rev Munther Isaac slams Israeli settler attacks on West Bank churches"
     },
     {
       "rank": 40,
-      "title": "'The New Zealand death': A reminder of high drowning toll in NZ",
-      "url": "https://rnz.co.nz/news/environment/3037899/the-new-zealand-death-a-reminder-of-high-drowning-toll-in-nz",
-      "source": "rnz.co.nz",
-      "card_text": "'The New Zealand death': A reminder of high drowning toll in NZ"
+      "title": "Favourite emerges in FMA race; Milford CIO plans phased exit; director, staff moves at SFS; NZ Super gets more sustainable",
+      "url": "https://investmentnews.co.nz/investment-news/favourite-emerges-in-fma-race-milford-cio-plans-phased-exit-director-staff-moves-at-sfs-nz-super-gets-more-sustainable",
+      "source": "investmentnews.co.nz",
+      "card_text": "Favourite emerges in FMA race; Milford CIO plans phased exit; director, staff moves at SFS; NZ Super gets more sustainable"
     },
     {
       "rank": 41,
-      "title": "Man’s skull fractured in daylight jewellery robbery - one offender gets 60% sentence discount",
-      "url": "https://stuff.co.nz/nz-news/361066703/mans-skull-fractured-daylight-jewellery-robbery-one-offender-gets-60-sentence-discount",
-      "source": "stuff.co.nz",
-      "card_text": "Man’s skull fractured in daylight jewellery robbery - one offender gets 60% sentence discount"
+      "title": "'A dream come true': Fully automated homes a 'game changer' in accessible living",
+      "url": "https://rnz.co.nz/news/community/3058283/a-dream-come-true-fully-automated-homes-a-game-changer-in-accessible-living",
+      "source": "rnz.co.nz",
+      "card_text": "'A dream come true': Fully automated homes a 'game changer' in accessible living"
     },
     {
       "rank": 42,
-      "title": "Tauranga property resales at a loss hit highest level since 2014",
-      "url": "https://nzherald.co.nz/bay-of-plenty-times/news/tauranga-property-resales-at-a-loss-hit-highest-level-since-2014/premium/R3GK6WGC2JB6JIUVYWLOA47FK4",
-      "source": "nzherald.co.nz",
-      "card_text": "Tauranga property resales at a loss hit highest level since 2014"
+      "title": "Golden visa buyer snaps up ‘incredible sanctuary’ home",
+      "url": "https://odt.co.nz/canterbury/christchurch/golden-visa-buyer-snaps-up-incredible-sanctuary-home-mii8tpfl",
+      "source": "odt.co.nz",
+      "card_text": "Golden visa buyer snaps up ‘incredible sanctuary’ home"
     },
     {
       "rank": 43,
-      "title": "Community housing rents not keeping pace with council's portfolio costs",
-      "url": "https://odt.co.nz/news/dunedin/community-housing-rents-not-keeping-pace-with-councils-portfolio-costs-jvddc3fk",
-      "source": "odt.co.nz",
-      "card_text": "Community housing rents not keeping pace with council's portfolio costs"
+      "title": "‘Important lessons’ as new rules adopted for Nelson city housing density",
+      "url": "https://thepress.co.nz/nz-news/361130339/important-lessons-new-rules-adopted-city-housing-density",
+      "source": "thepress.co.nz",
+      "card_text": "‘Important lessons’ as new rules adopted for Nelson city housing density"
     },
     {
       "rank": 44,
-      "title": "A crossbow, a table leg and nunchucks, items confiscated in NZ courts revealed",
-      "url": "https://newstalkzb.co.nz/news/national/a-crossbow-a-table-leg-and-nunchucks-items-confiscated-in-nz-courts-revealed",
-      "source": "newstalkzb.co.nz",
-      "card_text": "A crossbow, a table leg and nunchucks, items confiscated in NZ courts revealed"
+      "title": "Police unable to locate missing teen",
+      "url": "https://odt.co.nz/canterbury/christchurch/police-unable-to-locate-missing-teen-v0pgu1ql",
+      "source": "odt.co.nz",
+      "card_text": "Police unable to locate missing teen Otago Daily Times Today 10:10 am"
     },
     {
       "rank": 45,
-      "title": "Women overall hit Smokefree 2025 – and Māori women are catching up",
-      "url": "https://newsroom.co.nz/2026/12/07/women-overall-hit-smokefree-2025-and-maori-women-are-catching-up",
-      "source": "newsroom.co.nz",
-      "card_text": "Women overall hit Smokefree 2025 – and Māori women are catching up"
+      "title": "Mother says Uber driver attacked her after she challenged his phone use",
+      "url": "https://newstalkzb.co.nz/news/wellington/mother-says-uber-driver-attacked-her-after-she-challenged-his-phone-use",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Mother says Uber driver attacked her after she challenged his phone use"
     },
     {
       "rank": 46,
-      "title": "Erica Stanford defends sharing post attacking independent education research body",
-      "url": "https://thepress.co.nz/nz-news/361128727/erica-stanford-defends-sharing-post-attacking-independent-education-research-body",
-      "source": "thepress.co.nz",
-      "card_text": "Erica Stanford defends sharing post attacking independent education research body"
+      "title": "Trio stabbed in Ōtara street fight knew each other, police say",
+      "url": "https://rnz.co.nz/news/crime-and-justice/3061574/trio-stabbed-in-otara-street-fight-knew-each-other-police-say",
+      "source": "rnz.co.nz",
+      "card_text": "Trio stabbed in Ōtara street fight knew each other, police say"
     },
     {
       "rank": 47,
+      "title": "Two serious crashes within 10 minutes shut down Wellington roads",
+      "url": "https://stuff.co.nz/nz-news/361068078/pedestrian-critically-injured-wellington-crash",
+      "source": "stuff.co.nz",
+      "card_text": "Two serious crashes within 10 minutes shut down Wellington roads"
+    },
+    {
+      "rank": 48,
+      "title": "Person injured in crash involving Wellington bus",
+      "url": "https://rnz.co.nz/news/emergencies_local/3062582/person-injured-in-crash-involving-wellington-bus",
+      "source": "rnz.co.nz",
+      "card_text": "Person injured in crash involving Wellington bus"
+    },
+    {
+      "rank": 49,
+      "title": "Canterbury police warn of dangerous e-bike riding by young people",
+      "url": "https://nzherald.co.nz/nz/canterbury-police-warn-of-dangerous-e-bike-riding-by-young-people/JJVH6TOSYNHNLNB7TSON7QWJSU",
+      "source": "nzherald.co.nz",
+      "card_text": "Canterbury police warn of dangerous e-bike riding by young people"
+    },
+    {
+      "rank": 50,
       "title": "‘Horrible’ wait times for driving licence tests in region",
       "url": "https://thepress.co.nz/nz-news/361129859/horrible-wait-times-driving-licence-tests-region",
       "source": "thepress.co.nz",
       "card_text": "‘Horrible’ wait times for driving licence tests in region"
-    },
-    {
-      "rank": 48,
-      "title": "Top heritage status for rare South Otago cottage",
-      "url": "https://odt.co.nz/news/dunedin/top-heritage-status-for-rare-south-otago-cottage-qirl5nst",
-      "source": "odt.co.nz",
-      "card_text": "Top heritage status for rare South Otago cottage"
-    },
-    {
-      "rank": 49,
-      "title": "Hoiho fall short in semifinal as Whai finish strong",
-      "url": "https://odt.co.nz/sport/basketball/hoiho-fall-short-in-semifinal-as-whai-finish-strong-iswnp6mq",
-      "source": "odt.co.nz",
-      "card_text": "Hoiho fall short in semifinal as Whai finish strong"
-    },
-    {
-      "rank": 50,
-      "title": "How to stop your dream home becoming your worst nightmare",
-      "url": "https://rnz.co.nz/news/environment_climate/3055884/how-to-stop-your-dream-home-becoming-your-worst-nightmare",
-      "source": "rnz.co.nz",
-      "card_text": "How to stop your dream home becoming your worst nightmare"
     }
   ],
-  "items_extracted_for_archive": 118,
+  "items_extracted_for_archive": 140,
   "json_endpoints_observed": [
     "https://newsibly.nz/api/home?stage=initial",
     "https://newsibly.nz/api/home?stage=next",
