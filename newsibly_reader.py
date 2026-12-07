@@ -1,315 +1,260 @@
-
 #!/usr/bin/env python3
+"""Reliable hourly Newsibly collector for 大鱼新闻雷达."""
+from __future__ import annotations
+
 import argparse
 import json
+import logging
 import re
 import sys
-from datetime import datetime, timezone, timedelta
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
 
-URL_DEFAULT = "https://newsibly.nz/?mode=latest"
+FEED_URL = "https://newsibly.nz/?mode=latest"
 HOST = "newsibly.nz"
+TRACKING = {"fbclid", "gclid", "mc_cid", "mc_eid"}
 
 
-def clean(s):
-    return re.sub(r"\s+", " ", (s or "")).strip()
+def now_utc():
+    return datetime.now(timezone.utc)
 
 
-def valid_url(url):
-    if not url:
-        return False
-    p = urlparse(url)
-    return p.scheme in ("http", "https") and bool(p.netloc)
+def stamp(value):
+    return value.astimezone(timezone.utc).isoformat()
 
 
-def extract_from_html(html, base_url, limit):
-    from bs4 import BeautifulSoup
-
-    soup = BeautifulSoup(html, "html.parser")
-    results = []
-    seen = set()
-
-    ignored_titles = {
-        "latest", "top stories", "my region", "search",
-        "apply filter", "clear filters", "raw feed",
-        "home", "about", "login",
-    }
-
-    for a in soup.find_all("a", href=True):
-        href = urljoin(base_url, a.get("href", ""))
-        title = clean(a.get_text(" ", strip=True))
-
-        if not valid_url(href) or not title:
-            continue
-        if href in seen or title.lower() in ignored_titles:
-            continue
-        if len(title) < 18:
-            continue
-
-        parsed = urlparse(href)
-        same_host = parsed.netloc.endswith(HOST)
-        looks_article = (
-            not same_host
-            or any(token in parsed.path.lower()
-                   for token in ("/article", "/news", "/story", "/stories"))
-        )
-        if not looks_article:
-            continue
-
-        node = a
-        container = None
-        for _ in range(5):
-            node = getattr(node, "parent", None)
-            if node is None:
-                break
-            txt = clean(node.get_text(" ", strip=True))
-            if 40 <= len(txt) <= 1200:
-                container = node
-                break
-
-        results.append({
-            "rank": len(results) + 1,
-            "title": title,
-            "url": href,
-            "source": "" if same_host else parsed.netloc,
-            "card_text": (
-                clean(container.get_text(" ", strip=True))
-                if container else title
-            ),
-        })
-        seen.add(href)
-
-        if len(results) >= limit:
-            break
-
-    return results
-
-
-def read_with_playwright(url, limit, headed=False,
-                         max_scroll_rounds=80,
-                         stagnant_rounds_required=5):
-    from playwright.sync_api import sync_playwright
-
-    json_endpoints = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=not headed)
-        page = browser.new_page(
-            viewport={"width": 1440, "height": 1800},
-            user_agent=(
-                "Mozilla/5.0 (X11; Linux x86_64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/140.0 Safari/537.36"
-            ),
-        )
-
-        def on_response(resp):
-            ctype = resp.headers.get("content-type", "").lower()
-            if "json" in ctype:
-                json_endpoints.append(resp.url)
-
-        page.on("response", on_response)
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_timeout(8000)
-
-        previous_count = 0
-        stagnant_rounds = 0
-        best_items = []
-
-        for _ in range(max_scroll_rounds):
-            html = page.content()
-            current_items = extract_from_html(html, url, limit)
-            current_count = len(current_items)
-
-            if current_count > len(best_items):
-                best_items = current_items
-
-            if current_count > previous_count:
-                previous_count = current_count
-                stagnant_rounds = 0
-            else:
-                stagnant_rounds += 1
-
-            if current_count >= limit:
-                break
-            if stagnant_rounds >= stagnant_rounds_required:
-                break
-
-            page.evaluate(
-                "window.scrollTo(0, document.body.scrollHeight)"
-            )
-            page.wait_for_timeout(1200)
-
-        final_items = extract_from_html(page.content(), url, limit)
-        if len(final_items) > len(best_items):
-            best_items = final_items
-
-        browser.close()
-
-    if not best_items:
-        raise RuntimeError(
-            "Newsibly page loaded but no article items were extracted."
-        )
-
-    return best_items, sorted(set(json_endpoints))
-
-
-def load_json(path, default):
-    p = Path(path)
-    if not p.exists():
-        return default
-    try:
-        with p.open("r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return default
-
-
-def save_json(path, payload):
-    tmp = Path(str(path) + ".tmp")
-    with tmp.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-    tmp.replace(path)
-
-
-def parse_timestamp(value):
+def parse_time(value):
     if not value:
         return None
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc)
-    except Exception:
+        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+    except (TypeError, ValueError):
         return None
 
 
-def update_archive(archive_path, new_items, now, hours=24):
-    existing_payload = load_json(archive_path, {"items": []})
-    existing = existing_payload.get("items", [])
-    cutoff = now - timedelta(hours=hours)
+def clean(value):
+    return re.sub(r"\\s+", " ", value or "").strip()
+
+
+def normalize_url(url):
+    p = urlparse(url.strip())
+    query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+             if not k.lower().startswith("utm_") and k.lower() not in TRACKING]
+    path = p.path.rstrip("/") or "/"
+    return urlunparse((p.scheme.lower(), p.netloc.lower(), path, p.params,
+                       urlencode(sorted(query)), ""))
+
+
+def extract(html, base, limit):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    out, seen = [], set()
+    ignored = {"latest", "top stories", "my region", "search", "apply filter",
+               "clear filters", "raw feed", "home", "about", "login"}
+    for a in soup.find_all("a", href=True):
+        href = urljoin(base, a.get("href", ""))
+        title = clean(a.get_text(" ", strip=True))
+        p = urlparse(href)
+        if p.scheme not in ("http", "https") or not p.netloc or len(title) < 18:
+            continue
+        url = normalize_url(href)
+        if url in seen or title.lower() in ignored:
+            continue
+        same_host = p.netloc == HOST or p.netloc.endswith("." + HOST)
+        if same_host and not any(x in p.path.lower() for x in ("/article", "/news", "/story", "/stories")):
+            continue
+        node, card = a, None
+        for _ in range(5):
+            node = getattr(node, "parent", None)
+            if node is None:
+                break
+            text = clean(node.get_text(" ", strip=True))
+            if 40 <= len(text) <= 1600:
+                card = text
+                break
+        out.append({"rank": len(out) + 1, "title": title, "url": url,
+                    "source": "" if same_host else p.netloc,
+                    "card_text": card or title})
+        seen.add(url)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def scrape(url, limit, rounds, stagnant_required, retries):
+    from playwright.sync_api import sync_playwright
+    last_error = None
+    for attempt in range(1, retries + 1):
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(headless=True)
+                try:
+                    page = browser.new_page(viewport={"width": 1440, "height": 1800})
+                    endpoints = set()
+                    page.on("response", lambda r: endpoints.add(r.url)
+                            if "json" in r.headers.get("content-type", "").lower() else None)
+                    response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+                    if response and response.status >= 400:
+                        raise RuntimeError("Newsibly HTTP " + str(response.status))
+                    page.wait_for_timeout(7000)
+                    found, stagnant, previous = {}, 0, 0
+                    reason = "max_scroll_rounds_reached"
+                    for _ in range(rounds):
+                        for item in extract(page.content(), url, limit):
+                            found.setdefault(item["url"], item)
+                        count = len(found)
+                        if count >= limit:
+                            reason = "item_limit_reached"
+                            break
+                        stagnant = stagnant + 1 if count <= previous else 0
+                        previous = max(previous, count)
+                        if stagnant >= stagnant_required:
+                            reason = "feed_stable_after_stagnant_rounds"
+                            break
+                        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                        page.wait_for_timeout(1400)
+                    if not found:
+                        raise RuntimeError("Page loaded but no article links were extracted")
+                    return list(found.values()), sorted(endpoints), reason
+                finally:
+                    browser.close()
+        except Exception as exc:
+            last_error = exc
+            logging.exception("Scrape attempt %s/%s failed", attempt, retries)
+            if attempt < retries:
+                time.sleep(min(20, attempt * 3))
+    raise RuntimeError("Scrape failed after retries: " + str(last_error))
+
+
+def load_json(path, default):
+    try:
+        with Path(path).open(encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+    except (OSError, json.JSONDecodeError):
+        logging.exception("Cannot read %s", path)
+        return default
+
+
+def save_json(path, data):
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\\n")
+    tmp.replace(path)
+
+
+def update_state(items, now, args, endpoints, stop_reason):
+    archive_old = load_json(args.archive, {"items": []}).get("items", [])
+    index_old = load_json(args.index, {"items": []}).get("items", [])
+    latest_old = load_json(args.latest, {})
+    cutoff = now - timedelta(hours=24)
+    retention = now - timedelta(days=365)
     by_url = {}
 
-    # 兼容旧版归档数据
-    for item in existing:
-        url = item.get("url")
-        observed = parse_timestamp(
-            item.get("last_seen_at_utc")
-            or item.get("discovered_at_utc")
-            or item.get("first_seen_at_utc")
-        )
-
-        if not url or observed is None or observed < cutoff:
-            continue
-
-        record = dict(item)
-        record.setdefault(
-            "first_seen_at_utc",
-            item.get("discovered_at_utc") or observed.isoformat()
-        )
-        record.setdefault(
-            "last_seen_at_utc",
-            item.get("discovered_at_utc") or observed.isoformat()
-        )
-        by_url[url] = record
-
-    # 合并本轮抓取结果
-    for item in new_items:
+    def merge(item, fallback=None):
         url = item.get("url")
         if not url:
-            continue
-
+            return
+        url = normalize_url(url)
+        first = (parse_time(item.get("first_seen_at_utc"))
+                 or parse_time(item.get("discovered_at_utc")) or fallback)
+        if first is None:
+            return
         previous = by_url.get(url, {})
-        first_seen = (
-            previous.get("first_seen_at_utc")
-            or previous.get("discovered_at_utc")
-            or now.isoformat()
-        )
-
-        record = dict(item)
-        record["first_seen_at_utc"] = first_seen
-        record["last_seen_at_utc"] = now.isoformat()
-        record["discovered_at_utc"] = first_seen
-
+        old_first = parse_time(previous.get("first_seen_at_utc"))
+        if old_first and old_first < first:
+            first = old_first
+        record = dict(previous)
+        record.update(item)
+        record["url"] = url
+        record["first_seen_at_utc"] = stamp(first)
+        record["discovered_at_utc"] = stamp(first)
+        last = parse_time(item.get("last_seen_at_utc")) or parse_time(previous.get("last_seen_at_utc")) or first
+        record["last_seen_at_utc"] = stamp(last)
         by_url[url] = record
 
-    items = sorted(
-        by_url.values(),
-        key=lambda x: x.get("last_seen_at_utc", ""),
-        reverse=True,
-    )
+    for item in index_old:
+        merge(item)
+    for item in archive_old:
+        merge(item)
+    snapshot_time = parse_time(latest_old.get("retrieved_at_utc"))
+    for item in latest_old.get("items", []):
+        merge(item, snapshot_time)
 
-    payload = {
-        "source": "Newsibly",
-        "window": "rolling_24_hours",
-        "updated_at_utc": now.isoformat(),
-        "count": len(items),
-        "items": items,
-    }
+    new_count = 0
+    for item in items:
+        url = normalize_url(item["url"])
+        previous = by_url.get(url)
+        first = parse_time(previous.get("first_seen_at_utc")) if previous else None
+        if first is None:
+            first = now
+            new_count += 1
+        record = dict(item)
+        record.update({"url": url, "first_seen_at_utc": stamp(first),
+                       "discovered_at_utc": stamp(first), "last_seen_at_utc": stamp(now)})
+        by_url[url] = record
 
-    save_json(archive_path, payload)
-    return len(items)
+    history = [x for x in by_url.values()
+               if (parse_time(x.get("first_seen_at_utc")) or retention) >= retention]
+    history.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+    archive = [x for x in history
+               if (parse_time(x.get("first_seen_at_utc")) or retention) >= cutoff]
+    archive.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+
+    latest = {"source": "Newsibly", "feed_url": args.url, "mode": "latest50",
+              "retrieved_at_utc": stamp(now), "count": min(50, len(items)),
+              "items": items[:50], "items_extracted_for_archive": len(items),
+              "json_endpoints_observed": endpoints}
+    index = {"source": "Newsibly", "retention": "365_days",
+             "updated_at_utc": stamp(now), "count": len(history), "items": history}
+    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_discovered",
+                "updated_at_utc": stamp(now), "count": len(archive), "items": archive}
+    health = {"source": "Newsibly", "status": "success",
+              "last_attempt_at_utc": stamp(now), "last_success_at_utc": stamp(now),
+              "latest_count": latest["count"], "items_extracted": len(items),
+              "newly_discovered_this_run": new_count, "archive24h_count": len(archive),
+              "history_index_count": len(history), "pagination_stop_reason": stop_reason,
+              "pagination_complete": stop_reason == "feed_stable_after_stagnant_rounds"}
+    save_json(args.latest, latest)
+    save_json(args.index, index)
+    save_json(args.archive, archived)
+    save_json(args.health, health)
+    return health
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default=URL_DEFAULT)
+    ap.add_argument("--url", default=FEED_URL)
     ap.add_argument("--limit", type=int, default=1000)
-    ap.add_argument("--save", default="newsibly_latest50.json")
+    ap.add_argument("--max-scroll-rounds", type=int, default=120)
+    ap.add_argument("--stagnant-rounds", type=int, default=6)
+    ap.add_argument("--retries", type=int, default=3)
+    ap.add_argument("--latest", default="newsibly_latest50.json")
     ap.add_argument("--archive", default="newsibly_archive24h.json")
-    ap.add_argument("--headed", action="store_true")
-    ap.add_argument("--max-scroll-rounds", type=int, default=80)
+    ap.add_argument("--index", default="newsibly_seen_index.json")
+    ap.add_argument("--health", default="newsibly_health.json")
     args = ap.parse_args()
-
-    now = datetime.now(timezone.utc)
-
+    started = now_utc()
     try:
-        items, endpoints = read_with_playwright(
-            args.url,
-            args.limit,
-            args.headed,
-            max_scroll_rounds=args.max_scroll_rounds,
-        )
+        items, endpoints, reason = scrape(args.url, args.limit, args.max_scroll_rounds,
+                                          args.stagnant_rounds, args.retries)
+        result = update_state(items, now_utc(), args, endpoints, reason)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as exc:
-        print(
-            "Newsibly read failed; preserving previous files: "
-            f"{exc}",
-            file=sys.stderr,
-        )
+        save_json(args.health, {"source": "Newsibly", "status": "failed",
+                                "last_attempt_at_utc": stamp(started),
+                                "error": str(exc),
+                                "note": "Previous latest/archive/index files preserved."})
+        logging.exception("Collection failed; existing news data preserved")
         sys.exit(1)
-
-    # 最新快照保留50条
-    latest_items = items[:50]
-
-    latest_payload = {
-        "source": "Newsibly",
-        "feed_url": args.url,
-        "mode": "latest50",
-        "retrieved_at_utc": now.isoformat(),
-        "count": len(latest_items),
-        "items": latest_items,
-        "items_extracted_for_archive": len(items),
-        "json_endpoints_observed": endpoints,
-    }
-
-    save_json(args.save, latest_payload)
-
-    # 24小时归档使用全部提取结果
-    archive_count = update_archive(
-        args.archive, items, now, hours=24
-    )
-
-    print(json.dumps({
-        "status": "success",
-        "latest_count": len(latest_items),
-        "items_extracted_for_archive": len(items),
-        "archive24h_count": archive_count,
-        "latest_file": args.save,
-        "archive_file": args.archive,
-        "retrieved_at_utc": now.isoformat(),
-        "pagination_complete": len(items) < args.limit,
-    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     main()
