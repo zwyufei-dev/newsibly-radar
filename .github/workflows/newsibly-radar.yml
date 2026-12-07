@@ -27,19 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install playwright beautifulsoup4
-          playwright install --with-deps chromium
-
-      - name: Initialize health and dedupe state files
+      - name: Initialize state files
         run: |
           python - <<'PY'
           import json
@@ -51,8 +39,19 @@ jobs:
           for name, data in defaults.items():
               path = Path(name)
               if not path.exists():
-                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           PY
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright beautifulsoup4
+          playwright install --with-deps chromium
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
@@ -72,8 +71,7 @@ jobs:
         run: |
           git config user.name "Newsibly Radar"
           git config user.email "actions@users.noreply.github.com"
-          git add newsibly_latest50.json newsibly_archive24h.json \
-            newsibly_seen_index.json newsibly_health.json
+          git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Update Newsibly collection state"
             git pull --rebase origin main
