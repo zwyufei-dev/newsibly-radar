@@ -150,33 +150,41 @@ def save_json(path, data):
 
 
 def update_state(items, now, args, endpoints, stop_reason):
-    archive_old = load_json(args.archive, {"items": []}).get("items", [])
+    archive_doc = load_json(args.archive, {"items": [], "uncertain_items": []})
+    archive_old = archive_doc.get("items", []) + archive_doc.get("uncertain_items", [])
     index_old = load_json(args.index, {"items": []}).get("items", [])
     latest_old = load_json(args.latest, {})
     cutoff = now - timedelta(hours=24)
     retention = now - timedelta(days=365)
     by_url = {}
 
-    def merge(item, fallback=None):
+    def merge(item, observed_fallback=None):
         url = item.get("url")
         if not url:
             return
         url = normalize_url(url)
-        first = (parse_time(item.get("first_seen_at_utc"))
-                 or parse_time(item.get("discovered_at_utc")) or fallback)
-        if first is None:
-            return
         previous = by_url.get(url, {})
-        old_first = parse_time(previous.get("first_seen_at_utc"))
-        if old_first and old_first < first:
-            first = old_first
+        first = (parse_time(item.get("first_seen_at_utc"))
+                 or parse_time(item.get("discovered_at_utc")))
+        previous_first = parse_time(previous.get("first_seen_at_utc"))
+        if previous_first and (first is None or previous_first < first):
+            first = previous_first
         record = dict(previous)
         record.update(item)
         record["url"] = url
-        record["first_seen_at_utc"] = stamp(first)
-        record["discovered_at_utc"] = stamp(first)
-        last = parse_time(item.get("last_seen_at_utc")) or parse_time(previous.get("last_seen_at_utc")) or first
-        record["last_seen_at_utc"] = stamp(last)
+        if first is not None:
+            record["first_seen_at_utc"] = stamp(first)
+            record["discovered_at_utc"] = stamp(first)
+            record["time_status"] = "confirmed_first_observed"
+        else:
+            record["first_seen_at_utc"] = None
+            record["discovered_at_utc"] = None
+            record["time_status"] = "unknown_legacy"
+        last = (parse_time(item.get("last_seen_at_utc"))
+                or parse_time(previous.get("last_seen_at_utc"))
+                or observed_fallback or first)
+        if last is not None:
+            record["last_seen_at_utc"] = stamp(last)
         by_url[url] = record
 
     for item in index_old:
@@ -185,27 +193,48 @@ def update_state(items, now, args, endpoints, stop_reason):
         merge(item)
     snapshot_time = parse_time(latest_old.get("retrieved_at_utc"))
     for item in latest_old.get("items", []):
-        merge(item, snapshot_time)
+        # A snapshot timestamp proves the item was visible by then, not when it was first discovered.
+        merge(item, observed_fallback=snapshot_time)
 
     new_count = 0
     for item in items:
         url = normalize_url(item["url"])
         previous = by_url.get(url)
         first = parse_time(previous.get("first_seen_at_utc")) if previous else None
-        if first is None:
+        if previous is None:
             first = now
             new_count += 1
         record = dict(item)
-        record.update({"url": url, "first_seen_at_utc": stamp(first),
-                       "discovered_at_utc": stamp(first), "last_seen_at_utc": stamp(now)})
+        record["url"] = url
+        if first is not None:
+            record["first_seen_at_utc"] = stamp(first)
+            record["discovered_at_utc"] = stamp(first)
+            record["time_status"] = "confirmed_first_observed"
+        else:
+            # A legacy item with unknown first-seen time must not be relabelled as new.
+            record["first_seen_at_utc"] = None
+            record["discovered_at_utc"] = None
+            record["time_status"] = "unknown_legacy"
+        record["last_seen_at_utc"] = stamp(now)
         by_url[url] = record
 
-    history = [x for x in by_url.values()
-               if (parse_time(x.get("first_seen_at_utc")) or retention) >= retention]
-    history.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+    history = []
+    for record in by_url.values():
+        first = parse_time(record.get("first_seen_at_utc"))
+        last = parse_time(record.get("last_seen_at_utc"))
+        if (first is not None and first >= retention) or (first is None and last is not None and last >= retention):
+            history.append(record)
+    history.sort(key=lambda x: x.get("first_seen_at_utc") or x.get("last_seen_at_utc") or "", reverse=True)
+
     archive = [x for x in history
-               if (parse_time(x.get("first_seen_at_utc")) or retention) >= cutoff]
+               if parse_time(x.get("first_seen_at_utc")) is not None
+               and parse_time(x.get("first_seen_at_utc")) >= cutoff]
+    uncertain = [x for x in history
+                 if parse_time(x.get("first_seen_at_utc")) is None
+                 and parse_time(x.get("last_seen_at_utc")) is not None
+                 and parse_time(x.get("last_seen_at_utc")) >= cutoff]
     archive.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+    uncertain.sort(key=lambda x: x.get("last_seen_at_utc", ""), reverse=True)
 
     latest = {"source": "Newsibly", "feed_url": args.url, "mode": "latest50",
               "retrieved_at_utc": stamp(now), "count": min(50, len(items)),
@@ -213,12 +242,15 @@ def update_state(items, now, args, endpoints, stop_reason):
               "json_endpoints_observed": endpoints}
     index = {"source": "Newsibly", "retention": "365_days",
              "updated_at_utc": stamp(now), "count": len(history), "items": history}
-    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_discovered",
-                "updated_at_utc": stamp(now), "count": len(archive), "items": archive}
+    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_observed",
+                "updated_at_utc": stamp(now), "count": len(archive),
+                "uncertain_count": len(uncertain), "items": archive,
+                "uncertain_items": uncertain}
     health = {"source": "Newsibly", "status": "success",
               "last_attempt_at_utc": stamp(now), "last_success_at_utc": stamp(now),
               "latest_count": latest["count"], "items_extracted": len(items),
               "newly_discovered_this_run": new_count, "archive24h_count": len(archive),
+              "archive24h_uncertain_count": len(uncertain),
               "history_index_count": len(history), "pagination_stop_reason": stop_reason,
               "pagination_complete": stop_reason == "feed_stable_after_stagnant_rounds"}
     save_json(args.latest, latest)
@@ -226,7 +258,6 @@ def update_state(items, now, args, endpoints, stop_reason):
     save_json(args.archive, archived)
     save_json(args.health, health)
     return health
-
 
 def main():
     ap = argparse.ArgumentParser()
