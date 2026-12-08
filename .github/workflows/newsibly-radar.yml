@@ -73,9 +73,15 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Update Newsibly collection state"
-            git pull --rebase origin main
-            git push
+            # Rebase can conflict on generated JSON state files. Move the commit
+            # base to the newest main while keeping this run's working tree output.
+            git fetch origin main
+            git reset --mixed origin/main
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Update Newsibly collection state"
+              git push origin HEAD:main
+            fi
           fi
 
       - name: Fail workflow if collection failed
