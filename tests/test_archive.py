@@ -64,5 +64,31 @@ class NewsiblyStateTests(unittest.TestCase):
             self.assertEqual(archive["items"][0]["first_seen_at_utc"], now.isoformat())
 
 
+    def test_unknown_legacy_snapshot_is_not_relabelled_as_new(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = self.args(root)
+            now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+            legacy = {
+                "title": "A legacy item without a trustworthy first-seen time",
+                "url": "https://example.com/legacy-story",
+                "first_seen_at_utc": None,
+                "discovered_at_utc": None,
+                "last_seen_at_utc": (now - timedelta(hours=2)).isoformat(),
+                "time_status": "unknown_legacy",
+            }
+            (root / "index.json").write_text(
+                json.dumps({"items": [legacy]}), encoding="utf-8"
+            )
+            result = update_state([dict(legacy, rank=1)], now, args, [], "feed_stable_after_stagnant_rounds")
+            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
+            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(result["newly_discovered_this_run"], 0)
+            self.assertEqual(archive["count"], 0)
+            self.assertEqual(archive["uncertain_count"], 1)
+            self.assertIsNone(index["items"][0]["first_seen_at_utc"])
+
+
+
 if __name__ == "__main__":
     unittest.main()
