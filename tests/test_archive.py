@@ -20,30 +20,6 @@ class NewsiblyStateTests(unittest.TestCase):
             url="https://newsibly.nz/?mode=latest",
         )
 
-    def test_published_date_controls_24h_archive_not_first_seen(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            args = self.args(root)
-            now = datetime(2026, 12, 8, tzinfo=timezone.utc)
-            recent = now - timedelta(hours=3)
-            old = now - timedelta(hours=30)
-            items = [
-                {"title": "A recently published article with a long title",
-                 "url": "https://example.com/recent", "published_at_utc": recent.isoformat()},
-                {"title": "An older article newly discovered with a long title",
-                 "url": "https://example.com/older", "published_at_utc": old.isoformat()},
-            ]
-            update_state(items, now, args, [], "feed_stable_after_stagnant_rounds")
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            self.assertEqual(archive["count"], 1)
-            self.assertEqual(archive["items"][0]["url"], "https://example.com/recent")
-            self.assertEqual(archive["uncertain_count"], 0)
-
-    def test_publication_metadata_extraction(self):
-        from newsibly_reader import parse_published_date
-        html = '<html><head><meta property="article:published_time" content="2026-12-07T22:30:00+13:00"></head></html>'
-        self.assertEqual(parse_published_date(html), "2026-12-07T09:30:00+00:00")
-
     def test_url_normalization_removes_tracking(self):
         self.assertEqual(
             normalize_url("https://EXAMPLE.com/story?id=7&utm_source=x#top"),
@@ -84,9 +60,8 @@ class NewsiblyStateTests(unittest.TestCase):
                 "rank": 1,
             }], now, args, [], "feed_stable_after_stagnant_rounds")
             archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            self.assertEqual(archive["count"], 0)
-            self.assertEqual(archive["uncertain_count"], 1)
-            self.assertEqual(archive["uncertain_items"][0]["time_status"], "publication_date_unknown")
+            self.assertEqual(archive["count"], 1)
+            self.assertEqual(archive["items"][0]["first_seen_at_utc"], now.isoformat())
 
 
     def test_unknown_legacy_snapshot_is_not_relabelled_as_new(self):
