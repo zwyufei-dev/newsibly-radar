@@ -233,6 +233,26 @@ def save_json(path, data):
     tmp.replace(path)
 
 
+def normalize_title(title):
+    """Normalize a headline for title-only identity matching."""
+    value = clean(title).casefold()
+    return "".join(ch for ch in value if ch.isalnum())
+
+
+def title_similarity(left, right):
+    """Return similarity between normalized headlines (0.0 to 1.0)."""
+    from difflib import SequenceMatcher
+    a, b = normalize_title(left), normalize_title(right)
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    return SequenceMatcher(None, a, b).ratio()
+
+
+TITLE_MATCH_THRESHOLD = 0.90
+
+
 def update_state(items, now, args, endpoints, stop_reason):
     archive_doc = load_json(args.archive, {"items": [], "uncertain_items": []})
     archive_old = archive_doc.get("items", []) + archive_doc.get("uncertain_items", [])
@@ -240,89 +260,124 @@ def update_state(items, now, args, endpoints, stop_reason):
     latest_old = load_json(args.latest, {})
     cutoff = now - timedelta(hours=24)
     retention = now - timedelta(days=365)
-    by_url = {}
 
-    def merge(item, observed_fallback=None):
-        url = item.get("url")
-        if not url:
-            return
-        url = normalize_url(url)
-        previous = by_url.get(url, {})
-        first = (parse_time(item.get("first_seen_at_utc"))
-                 or parse_time(item.get("discovered_at_utc")))
-        previous_first = parse_time(previous.get("first_seen_at_utc"))
-        if previous_first and (first is None or previous_first < first):
-            first = previous_first
-        record = dict(previous)
-        record.update(item)
-        record["url"] = url
+    # Headline is the sole identity key. URLs and publisher timestamps do not
+    # participate in deduplication or 24-hour eligibility.
+    records = []
+
+    def variants(record):
+        values = record.get("title_variants", [])
+        if not isinstance(values, list):
+            values = []
+        title = record.get("title", "")
+        return [str(x) for x in [title] + values if x]
+
+    def find_match(title):
+        best, best_score = None, 0.0
+        for record in records:
+            score = max((title_similarity(title, old) for old in variants(record)), default=0.0)
+            if score > best_score:
+                best, best_score = record, score
+        return best if best_score >= TITLE_MATCH_THRESHOLD else None
+
+    def add_or_merge(item, observed_fallback=None):
+        title = clean(item.get("title", ""))
+        if not title:
+            return None, False
+        match = find_match(title)
+        is_new = match is None
+        if is_new:
+            record = dict(item)
+            record["title"] = title
+            record["title_variants"] = [title]
+            record["first_seen_at_utc"] = None
+            record["last_seen_at_utc"] = None
+            records.append(record)
+        else:
+            record = match
+            known = variants(record)
+            if title not in known:
+                known.append(title)
+            record["title_variants"] = known
+            # Preserve the first-seen URL/title as canonical identity, but
+            # refresh useful current metadata without changing first-seen time.
+            for key, value in item.items():
+                if key not in ("title", "title_variants", "first_seen_at_utc",
+                               "discovered_at_utc", "last_seen_at_utc",
+                               "published_at_utc", "time_status"):
+                    if value not in (None, ""):
+                        record[key] = value
+
+        first_candidates = [
+            parse_time(item.get("first_seen_at_utc")),
+            parse_time(item.get("discovered_at_utc")),
+            parse_time(record.get("first_seen_at_utc")),
+        ]
+        first_candidates = [x for x in first_candidates if x is not None]
+        first = min(first_candidates) if first_candidates else None
+        if is_new and first is None:
+            first = observed_fallback
         if first is not None:
             record["first_seen_at_utc"] = stamp(first)
             record["discovered_at_utc"] = stamp(first)
         else:
             record["first_seen_at_utc"] = None
             record["discovered_at_utc"] = None
-        published = (parse_time(item.get("published_at_utc"))
-                     or parse_time(previous.get("published_at_utc")))
-        record["published_at_utc"] = stamp(published) if published else None
-        record["time_status"] = "confirmed_published_at" if published else "publication_date_unknown"
-        last = (parse_time(item.get("last_seen_at_utc"))
-                or parse_time(previous.get("last_seen_at_utc"))
-                or observed_fallback or first)
-        if last is not None:
-            record["last_seen_at_utc"] = stamp(last)
-        by_url[url] = record
 
+        last_candidates = [
+            parse_time(item.get("last_seen_at_utc")),
+            parse_time(record.get("last_seen_at_utc")),
+            observed_fallback,
+        ]
+        last_candidates = [x for x in last_candidates if x is not None]
+        if last_candidates:
+            record["last_seen_at_utc"] = stamp(max(last_candidates))
+        record["published_at_utc"] = None
+        record["time_status"] = "first_seen_time"
+        return record, is_new
+
+    # Load historical records first so their original first-seen timestamps win.
     for item in index_old:
-        merge(item)
+        add_or_merge(item)
     for item in archive_old:
-        merge(item)
+        add_or_merge(item)
     snapshot_time = parse_time(latest_old.get("retrieved_at_utc"))
     for item in latest_old.get("items", []):
-        # A snapshot timestamp proves the item was visible by then, not when it was first discovered.
-        merge(item, observed_fallback=snapshot_time)
+        add_or_merge(item, observed_fallback=snapshot_time)
 
     new_count = 0
     for item in items:
-        url = normalize_url(item["url"])
-        previous = by_url.get(url)
-        first = parse_time(previous.get("first_seen_at_utc")) if previous else None
-        if previous is None:
-            first = now
+        record, is_new = add_or_merge(item, observed_fallback=now)
+        if is_new:
             new_count += 1
-        record = dict(item)
-        record["url"] = url
-        if first is not None:
-            record["first_seen_at_utc"] = stamp(first)
-            record["discovered_at_utc"] = stamp(first)
-        else:
-            # A legacy item with unknown first-seen time must not be relabelled as new.
-            record["first_seen_at_utc"] = None
-            record["discovered_at_utc"] = None
-        published = parse_time(item.get("published_at_utc")) or (
-            parse_time(previous.get("published_at_utc")) if previous else None)
-        record["published_at_utc"] = stamp(published) if published else None
-        record["time_status"] = "confirmed_published_at" if published else "publication_date_unknown"
-        record["last_seen_at_utc"] = stamp(now)
-        by_url[url] = record
+        if record is not None:
+            record["last_seen_at_utc"] = stamp(now)
+            if parse_time(record.get("first_seen_at_utc")) is None:
+                record["first_seen_at_utc"] = stamp(now)
+                record["discovered_at_utc"] = stamp(now)
 
     history = []
-    for record in by_url.values():
+    for record in records:
         first = parse_time(record.get("first_seen_at_utc"))
         last = parse_time(record.get("last_seen_at_utc"))
-        if (first is not None and first >= retention) or (first is None and last is not None and last >= retention):
+        if (first is not None and first >= retention) or (
+            first is None and last is not None and last >= retention
+        ):
             history.append(record)
     history.sort(key=lambda x: x.get("first_seen_at_utc") or x.get("last_seen_at_utc") or "", reverse=True)
 
-    # Only the publisher's original publication date determines 24-hour eligibility.
-    archive = [x for x in history
-               if (parse_time(x.get("published_at_utc")) is not None
-                   and cutoff <= parse_time(x.get("published_at_utc")) <= now)]
-    uncertain = [x for x in history
-                 if parse_time(x.get("published_at_utc")) is None
-                 and parse_time(x.get("last_seen_at_utc")) is not None
-                 and parse_time(x.get("last_seen_at_utc")) >= cutoff]
-    archive.sort(key=lambda x: x["published_at_utc"], reverse=True)
+    archive = [
+        x for x in history
+        if parse_time(x.get("first_seen_at_utc")) is not None
+        and cutoff <= parse_time(x.get("first_seen_at_utc")) <= now
+    ]
+    uncertain = [
+        x for x in history
+        if parse_time(x.get("first_seen_at_utc")) is None
+        and parse_time(x.get("last_seen_at_utc")) is not None
+        and parse_time(x.get("last_seen_at_utc")) >= cutoff
+    ]
+    archive.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
     uncertain.sort(key=lambda x: x.get("last_seen_at_utc", ""), reverse=True)
 
     latest = {"source": "Newsibly", "feed_url": args.url, "mode": "latest50",
@@ -330,8 +385,11 @@ def update_state(items, now, args, endpoints, stop_reason):
               "items": items[:50], "items_extracted_for_archive": len(items),
               "json_endpoints_observed": endpoints}
     index = {"source": "Newsibly", "retention": "365_days",
+             "deduplication": "normalized_headline_similarity",
+             "title_similarity_threshold": TITLE_MATCH_THRESHOLD,
              "updated_at_utc": stamp(now), "count": len(history), "items": history}
-    archived = {"source": "Newsibly", "window": "rolling_24_hours_published_at",
+    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_seen",
+                "deduplication": "normalized_headline_similarity",
                 "updated_at_utc": stamp(now), "count": len(archive),
                 "uncertain_count": len(uncertain), "items": archive,
                 "uncertain_items": uncertain}
@@ -364,7 +422,6 @@ def main():
     try:
         items, endpoints, reason = scrape(args.url, args.limit, args.max_scroll_rounds,
                                           args.stagnant_rounds, args.retries)
-        items = enrich_published_dates(items)
         result = update_state(items, now_utc(), args, endpoints, reason)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as exc:
