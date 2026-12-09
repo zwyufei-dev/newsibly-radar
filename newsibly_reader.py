@@ -270,7 +270,12 @@ def update_state(items, now, args, endpoints, stop_reason):
         if not isinstance(values, list):
             values = []
         title = record.get("title", "")
-        return [str(x) for x in [title] + values if x]
+        result = []
+        for value in [title] + values:
+            value = str(value)
+            if value and value not in result:
+                result.append(value)
+        return result
 
     def find_match(title):
         best, best_score = None, 0.0
