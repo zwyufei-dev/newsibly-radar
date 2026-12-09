@@ -8,11 +8,9 @@ on:
       - ".github/workflows/newsibly-radar.yml"
       - "tests/**"
   schedule:
-    # Two staggered hourly triggers reduce the chance that one missed
-    # GitHub scheduled event leaves the collector stale for several hours.
-    # GitHub scheduled events remain best-effort.
-    - cron: "7 * * * *"
-    - cron: "37 * * * *"
+    # Run every 15 minutes. GitHub scheduled events are best-effort, so
+    # staggered triggers provide additional recovery opportunities.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 
 permissions:
