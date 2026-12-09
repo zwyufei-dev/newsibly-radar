@@ -60,11 +60,7 @@ jobs:
         id: collect
         continue-on-error: true
         run: |
-          python newsibly_reader.py \\
-            --limit 1000 \\
-            --max-scroll-rounds 120 \\
-            --stagnant-rounds 6 \\
-            --retries 3
+          python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
 
       - name: Commit successful data and health heartbeat
         if: always()
