@@ -1,13 +1,13 @@
 {
   "source": "Newsibly",
   "status": "success",
-  "last_attempt_at_utc": "2026-12-09T19:19:18.238265+00:00",
-  "last_success_at_utc": "2026-12-09T19:19:18.238265+00:00",
+  "last_attempt_at_utc": "2026-12-09T19:32:46.663922+00:00",
+  "last_success_at_utc": "2026-12-09T19:32:46.663922+00:00",
   "latest_count": 50,
   "items_extracted": 122,
-  "newly_discovered_this_run": 59,
-  "archive24h_count": 306,
-  "archive24h_uncertain_count": 0,
+  "newly_discovered_this_run": 0,
+  "archive24h_count": 76,
+  "archive24h_uncertain_count": 284,
   "history_index_count": 797,
   "pagination_stop_reason": "feed_stable_after_stagnant_rounds",
   "pagination_complete": true
