@@ -39,6 +39,90 @@ def clean(value):
     return re.sub(r"\s+", " ", value or "").strip()
 
 
+def parse_published_date(html):
+    """Extract an original publication timestamp from article metadata."""
+    from bs4 import BeautifulSoup
+    from email.utils import parsedate_to_datetime
+
+    soup = BeautifulSoup(html, "html.parser")
+    candidates = []
+    for key in ("article:published_time", "og:published_time", "parsely-pub-date",
+                "datePublished", "dateCreated", "DC.date.issued", "pubdate"):
+        node = soup.find("meta", attrs={"property": key}) or soup.find("meta", attrs={"name": key})
+        if node and node.get("content"):
+            candidates.append(node["content"])
+
+    def walk_jsonld(value):
+        if isinstance(value, dict):
+            for key in ("datePublished", "dateCreated"):
+                if value.get(key):
+                    candidates.append(value[key])
+            for child in value.values():
+                walk_jsonld(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk_jsonld(child)
+
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        try:
+            walk_jsonld(json.loads(script.string or script.get_text()))
+        except (TypeError, ValueError):
+            continue
+
+    for node in soup.find_all("time", attrs={"datetime": True}):
+        if node.get("itemprop") in ("datePublished", "dateCreated"):
+            candidates.append(node["datetime"])
+
+    for raw in candidates:
+        if isinstance(raw, (dict, list)):
+            continue
+        dt = parse_time(clean(str(raw)))
+        if dt is None:
+            try:
+                dt = parsedate_to_datetime(str(raw))
+                if dt.tzinfo is None:
+                    continue
+                dt = dt.astimezone(timezone.utc)
+            except (TypeError, ValueError, OverflowError):
+                continue
+        return stamp(dt)
+    return None
+
+
+def fetch_published_at(url, timeout=12):
+    """Fetch an article page and read its original publication metadata."""
+    from urllib.request import Request, urlopen
+
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; NewsiblyRadar/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            if "html" not in response.headers.get("Content-Type", "").lower():
+                return None
+            html = response.read(2_000_000).decode("utf-8", errors="replace")
+        return parse_published_date(html)
+    except Exception as exc:
+        logging.debug("Publication date unavailable for %s: %s", url, exc)
+        return None
+
+
+def enrich_published_dates(items, workers=12):
+    """Resolve dates concurrently; keep inaccessible or undated stories unknown."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch_published_at, item["url"]): item for item in items}
+        for future in as_completed(futures):
+            item = futures[future]
+            try:
+                item["published_at_utc"] = future.result()
+            except Exception:
+                item["published_at_utc"] = None
+    return items
+
+
 def normalize_url(url):
     p = urlparse(url.strip())
     query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
@@ -175,11 +259,13 @@ def update_state(items, now, args, endpoints, stop_reason):
         if first is not None:
             record["first_seen_at_utc"] = stamp(first)
             record["discovered_at_utc"] = stamp(first)
-            record["time_status"] = "confirmed_first_observed"
         else:
             record["first_seen_at_utc"] = None
             record["discovered_at_utc"] = None
-            record["time_status"] = "unknown_legacy"
+        published = (parse_time(item.get("published_at_utc"))
+                     or parse_time(previous.get("published_at_utc")))
+        record["published_at_utc"] = stamp(published) if published else None
+        record["time_status"] = "confirmed_published_at" if published else "publication_date_unknown"
         last = (parse_time(item.get("last_seen_at_utc"))
                 or parse_time(previous.get("last_seen_at_utc"))
                 or observed_fallback or first)
@@ -209,12 +295,14 @@ def update_state(items, now, args, endpoints, stop_reason):
         if first is not None:
             record["first_seen_at_utc"] = stamp(first)
             record["discovered_at_utc"] = stamp(first)
-            record["time_status"] = "confirmed_first_observed"
         else:
             # A legacy item with unknown first-seen time must not be relabelled as new.
             record["first_seen_at_utc"] = None
             record["discovered_at_utc"] = None
-            record["time_status"] = "unknown_legacy"
+        published = parse_time(item.get("published_at_utc")) or (
+            parse_time(previous.get("published_at_utc")) if previous else None)
+        record["published_at_utc"] = stamp(published) if published else None
+        record["time_status"] = "confirmed_published_at" if published else "publication_date_unknown"
         record["last_seen_at_utc"] = stamp(now)
         by_url[url] = record
 
@@ -226,14 +314,15 @@ def update_state(items, now, args, endpoints, stop_reason):
             history.append(record)
     history.sort(key=lambda x: x.get("first_seen_at_utc") or x.get("last_seen_at_utc") or "", reverse=True)
 
+    # Only the publisher's original publication date determines 24-hour eligibility.
     archive = [x for x in history
-               if parse_time(x.get("first_seen_at_utc")) is not None
-               and parse_time(x.get("first_seen_at_utc")) >= cutoff]
+               if (parse_time(x.get("published_at_utc")) is not None
+                   and cutoff <= parse_time(x.get("published_at_utc")) <= now)]
     uncertain = [x for x in history
-                 if parse_time(x.get("first_seen_at_utc")) is None
+                 if parse_time(x.get("published_at_utc")) is None
                  and parse_time(x.get("last_seen_at_utc")) is not None
                  and parse_time(x.get("last_seen_at_utc")) >= cutoff]
-    archive.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+    archive.sort(key=lambda x: x["published_at_utc"], reverse=True)
     uncertain.sort(key=lambda x: x.get("last_seen_at_utc", ""), reverse=True)
 
     latest = {"source": "Newsibly", "feed_url": args.url, "mode": "latest50",
@@ -242,7 +331,7 @@ def update_state(items, now, args, endpoints, stop_reason):
               "json_endpoints_observed": endpoints}
     index = {"source": "Newsibly", "retention": "365_days",
              "updated_at_utc": stamp(now), "count": len(history), "items": history}
-    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_observed",
+    archived = {"source": "Newsibly", "window": "rolling_24_hours_published_at",
                 "updated_at_utc": stamp(now), "count": len(archive),
                 "uncertain_count": len(uncertain), "items": archive,
                 "uncertain_items": uncertain}
@@ -275,6 +364,7 @@ def main():
     try:
         items, endpoints, reason = scrape(args.url, args.limit, args.max_scroll_rounds,
                                           args.stagnant_rounds, args.retries)
+        items = enrich_published_dates(items)
         result = update_state(items, now_utc(), args, endpoints, reason)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as exc:
