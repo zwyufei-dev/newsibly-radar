@@ -1,10 +1,846 @@
 {
   "source": "Newsibly",
   "window": "rolling_24_hours_first_observed",
-  "updated_at_utc": "2026-12-08T19:46:15.732693+00:00",
-  "count": 287,
+  "updated_at_utc": "2026-12-09T01:30:59.374775+00:00",
+  "count": 289,
   "uncertain_count": 0,
   "items": [
+    {
+      "rank": 1,
+      "title": "Government's official climate change plan unlawful, High Court finds",
+      "url": "https://rnz.co.nz/news/politics/3116096/government-s-official-climate-change-plan-unlawful-high-court-finds",
+      "source": "rnz.co.nz",
+      "card_text": "Government's official climate change plan unlawful, High Court finds",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 2,
+      "title": "AfD to lead Germany's first far-right state govt since WW2",
+      "url": "https://odt.co.nz/news/world/afd-to-lead-germanys-first-far-right-state-govt-since-ww2-nwdyv8z0",
+      "source": "odt.co.nz",
+      "card_text": "AfD to lead Germany's first far-right state govt since WW2",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 3,
+      "title": "Reserve Bank boss Anna Breman too ill to appear at OCR ‒ but chaired the decision meetings",
+      "url": "https://thepress.co.nz/business/361131768/anna-breman-too-ill-appear-ocr-decision-has-chaired-all-meetings",
+      "source": "thepress.co.nz",
+      "card_text": "Reserve Bank boss Anna Breman too ill to appear at OCR ‒ but chaired the decision meetings",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 4,
+      "title": "West Papua unrest ‘under control’, independence leaders renew MSG membership push",
+      "url": "https://asiapacificreport.nz/2026/12/09/west-papua-unrest-under-control-independence-leaders-renew-msg-membership-push",
+      "source": "asiapacificreport.nz",
+      "card_text": "West Papua unrest ‘under control’, independence leaders renew MSG membership push",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 5,
+      "title": "Westpac payment fiasco: Some workers receive wages 20 times",
+      "url": "https://chrislynchmedia.com/news-items/westpac-payment-fiasco-some-workers-receive-wages-20-times",
+      "source": "chrislynchmedia.com",
+      "card_text": "Westpac payment fiasco: Some workers receive wages 20 times",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 6,
+      "title": "Datagrid secures agreement with Transpower for Southland AI data centre",
+      "url": "https://reseller.co.nz/article/4258146/datagrid-secures-agreement-with-transpower-for-southland-ai-data-centre.html",
+      "source": "reseller.co.nz",
+      "card_text": "Datagrid secures agreement with Transpower for Southland AI data centre",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 7,
+      "title": "The PSA has found the caretaker govt overstepping.",
+      "url": "https://thestandard.nz/the-psa-has-found-the-caretaker-govt-overstepping",
+      "source": "thestandard.nz",
+      "card_text": "The PSA has found the caretaker govt overstepping.",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 8,
+      "title": "RBNZ set to hike bluntly, pointlessly & painfully",
+      "url": "https://thekaka.substack.com/p/rbnz-set-to-hike-bluntly-pointlessly",
+      "source": "thekaka.substack.com",
+      "card_text": "RBNZ set to hike bluntly, pointlessly & painfully",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 9,
+      "title": "Residential construction costs are rising again, according to QV CostBuilder",
+      "url": "https://interest.co.nz/property/141450/residential-construction-costs-increased-average-42-november-year-spite-surprising",
+      "source": "interest.co.nz",
+      "card_text": "Residential construction costs are rising again, according to QV CostBuilder",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 10,
+      "title": "Watch: NZ schools get creative to encourage school attendance | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=MRPnfe4eI48",
+      "source": "youtube.com",
+      "card_text": "Watch: NZ schools get creative to encourage school attendance | Stuff.co.nz",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 11,
+      "title": "Tribunal questions Tongan visitor’s medical declaration after dialysis begins just 10 days after arrival in NZ",
+      "url": "https://kanivatonga.co.nz/2026/12/tribunal-questions-tongan-visitors-medical-declaration-after-dialysis-begins-just-10-days-after-arrival-in-nz",
+      "source": "kanivatonga.co.nz",
+      "card_text": "Tribunal questions Tongan visitor’s medical declaration after dialysis begins just 10 days after arrival in NZ",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 12,
+      "title": "Transpower Signs On For Makarewa Grid Connection",
+      "url": "https://whatsoninvers.nz/transpower-signs-on-for-makarewa-grid-connection",
+      "source": "whatsoninvers.nz",
+      "card_text": "Transpower Signs On For Makarewa Grid Connection",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 14,
+      "title": "Not a Perk, Just Don't Ask What It Costs",
+      "url": "https://goodoil.news/not-a-perk-just-dont-ask-what-it-costs",
+      "source": "goodoil.news",
+      "card_text": "Not a Perk, Just Don't Ask What It Costs",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 16,
+      "title": "Luxon stays tight-lipped on state of coalition talks",
+      "url": "https://odt.co.nz/news/national/luxon-stays-tight-lipped-on-state-of-coalition-talks-lxa3a1tk",
+      "source": "odt.co.nz",
+      "card_text": "Luxon stays tight-lipped on state of coalition talks",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 18,
+      "title": "Watch: Free flights and bailouts: public money spending under scrutiny | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=i1ObYgq-kTs",
+      "source": "youtube.com",
+      "card_text": "Watch: Free flights and bailouts: public money spending under scrutiny | Stuff.co.nz",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 19,
+      "title": "Reserve Bank again tipped to hike OCR after defying expectations",
+      "url": "https://stuff.co.nz/money/361068828/live-reserve-bank-again-tipped-hike-ocr-after-defying-expectations-october",
+      "source": "stuff.co.nz",
+      "card_text": "Reserve Bank again tipped to hike OCR after defying expectations",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 20,
+      "title": "Will the Reserve Bank raise the Official Cash Rate again?",
+      "url": "https://nzherald.co.nz/business/will-the-reserve-bank-raise-official-cash-rate-hikes-again/3EOPBS6B5RGLNJIHOB6Y3FCIOQ",
+      "source": "nzherald.co.nz",
+      "card_text": "Will the Reserve Bank raise the Official Cash Rate again?",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 21,
+      "title": "Mike Jones: BNZ Chief Economist previews today's Official Cash Rate announcement",
+      "url": "https://newstalkzb.co.nz/on-air/early-edition-with-ryan-bridge/audio/mike-jones-bnz-chief-economist-previews-todays-official-cash-rate-announcement",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Mike Jones: BNZ Chief Economist previews today's Official Cash Rate announcement",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 22,
+      "title": "Pacific's nuclear-free treaty 'more vital than ever' on 40th anniversary, Baron Waqa says",
+      "url": "https://rnz.co.nz/news/pacific/3107802/pacific-s-nuclear-free-treaty-more-vital-than-ever-on-40th-anniversary-baron-waqa-says",
+      "source": "rnz.co.nz",
+      "card_text": "Pacific's nuclear-free treaty 'more vital than ever' on 40th anniversary, Baron Waqa says",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 25,
+      "title": "Stars franchise reportedly axed from new domestic netball competition",
+      "url": "https://stuff.co.nz/nz-news/361068849/stars-franchise-reportedly-axed-domestic-netball-competition",
+      "source": "stuff.co.nz",
+      "card_text": "Stars franchise reportedly axed from new domestic netball competition",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 26,
+      "title": "Black Caps v Australia live updates: First test, day one from Perth’s Optus Stadium",
+      "url": "https://nzherald.co.nz/sport/cricket/black-caps/black-caps-v-australia-bounce-and-heat-set-to-hit-black-caps-in-first-test-clone/GCLPC56MFZBHNG4VIN4BMGMQNY",
+      "source": "nzherald.co.nz",
+      "card_text": "Black Caps v Australia live updates: First test, day one from Perth’s Optus Stadium",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 27,
+      "title": "Rob Walter: Black Caps Coach previews the four-test series against Australia",
+      "url": "https://newstalkzb.co.nz/on-air/mike-hosking-breakfast/audio/rob-walter-black-caps-coach-previews-the-four-test-series-against-australia",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Rob Walter: Black Caps Coach previews the four-test series against Australia",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 28,
+      "title": "Rocket Lab wins up to $36.8 million NASA contract for space weather mission",
+      "url": "https://stuff.co.nz/nz-news/361068924/rocket-lab-wins-368-million-nasa-contract-space-weather-mission",
+      "source": "stuff.co.nz",
+      "card_text": "Rocket Lab wins up to $36.8 million NASA contract for space weather mission",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 29,
+      "title": "Anthropic to ban users from developing code-breaking methods",
+      "url": "https://odt.co.nz/news/world/anthropic-to-ban-users-from-developing-code-breaking-methods-g6sb6o8l",
+      "source": "odt.co.nz",
+      "card_text": "Anthropic to ban users from developing code-breaking methods",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 30,
+      "title": "Some AI may be too dangerous for private firms to possess, Microsoft says",
+      "url": "https://nzherald.co.nz/business/some-ai-may-be-too-dangerous-for-private-firms-to-possess-microsoft-says/NJ2GTKUO5ZCPLHJ3CKYTXXCZYA",
+      "source": "nzherald.co.nz",
+      "card_text": "Some AI may be too dangerous for private firms to possess, Microsoft says",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 32,
+      "title": "Heart attack and stroke risk can be detected up to 30 years in advance, study finds",
+      "url": "https://rnz.co.nz/life/wellbeing/heart-attack-and-stroke-risk-can-be-detected-up-to-30-years-in-advance-study-finds",
+      "source": "rnz.co.nz",
+      "card_text": "Heart attack and stroke risk can be detected up to 30 years in advance, study finds",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 35,
+      "title": "Fast-track panel’s deep divisions over Santana gold mine decision revealed",
+      "url": "https://thepress.co.nz/nz-news/361131427/fast-track-panels-deep-divisions-over-santana-gold-mine-decision-revealed",
+      "source": "thepress.co.nz",
+      "card_text": "Fast-track panel’s deep divisions over Santana gold mine decision revealed",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 37,
+      "title": "‘A real blow for them’: Town set to lose another 70 mill jobs",
+      "url": "https://stuff.co.nz/nz-news/361068919/real-blow-them-another-70-mill-jobs-set-go-tokoroa",
+      "source": "stuff.co.nz",
+      "card_text": "‘A real blow for them’: Town set to lose another 70 mill jobs",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 38,
+      "title": "Young Auckland mother avoids jail for meth, helping 16-year-old become sex worker",
+      "url": "https://newstalkzb.co.nz/news/national/young-auckland-mother-avoids-jail-for-meth-helping-16-year-old-become-sex-worker",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Young Auckland mother avoids jail for meth, helping 16-year-old become sex worker",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 39,
+      "title": "Few countries blocking progress on Pacific tuna protections, environmental group says",
+      "url": "https://rnz.co.nz/news/pacific/3113762/few-countries-blocking-progress-on-pacific-tuna-protections-environmental-group-says",
+      "source": "rnz.co.nz",
+      "card_text": "Few countries blocking progress on Pacific tuna protections, environmental group says",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 40,
+      "title": "Watch: Kiwi-founded Letterboxd sells for $330 million to the New York Times | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=3FMxRt1Ileg",
+      "source": "youtube.com",
+      "card_text": "Watch: Kiwi-founded Letterboxd sells for $330 million to the New York Times | Stuff.co.nz",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 41,
+      "title": "No to corporate welfare for mill",
+      "url": "https://kiwiblog.co.nz/2026/12/no_to_corporate_welfare_for_mill.html",
+      "source": "kiwiblog.co.nz",
+      "card_text": "No to corporate welfare for mill Radio BNZ reports: Workers First union is calling for the government back a new operator to take over Kaitāia’s Triboard Mill and save 160 jobs in the region. Caretaker finance minister Christopher Luxon has asked ministers to look at whether the mill could be saved, after its current owners were unable to find a new […] The post No to corporate welfare for mill first appeared on Kiwiblog . Kiwiblog Today 11:00 am Opinion",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 42,
+      "title": "NZ intelligence agency had tabs on investigation into alleged Chinese spy",
+      "url": "https://newsroom.co.nz/2026/12/09/nz-intelligence-agency-had-tabs-on-investigation-into-alleged-chinese-spy",
+      "source": "newsroom.co.nz",
+      "card_text": "NZ intelligence agency had tabs on investigation into alleged Chinese spy",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 49,
+      "title": "Kiwifruit biosecurity: NZ in high-risk period for fruit flies and brown marmorated stink bugs",
+      "url": "https://nzherald.co.nz/the-country/news/kiwifruit-biosecurity-nz-in-high-risk-period-for-fruit-flies-and-brown-marmorated-stink-bugs/7TTEDJ4QVVGGDCWH7M3JZAZ6EI",
+      "source": "nzherald.co.nz",
+      "card_text": "Kiwifruit biosecurity: NZ in high-risk period for fruit flies and brown marmorated stink bugs",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 51,
+      "title": "15 years to consent, five years to build: The urgent search for Marlborough's new landfill",
+      "url": "https://thepress.co.nz/nz-news/361083070/15-years-consent-five-years-build-urgent-search-marlboroughs-new-landfill",
+      "source": "thepress.co.nz",
+      "card_text": "15 years to consent, five years to build: The urgent search for Marlborough's new landfill",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 52,
+      "title": "Divers tackle Canterbury’s largest invasive freshwater weed infestation in Avon River",
+      "url": "https://nzherald.co.nz/nz/divers-tackle-canterburys-largest-invasive-freshwater-weed-infestation-in-avon-river/S2ZSEZSKBFEPXHCVLJ7GCJYBLQ",
+      "source": "nzherald.co.nz",
+      "card_text": "Divers tackle Canterbury’s largest invasive freshwater weed infestation in Avon River",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 53,
+      "title": "Smart Solution Homes: Auckland housing company in liquidation owing creditors about $9 million",
+      "url": "https://nzherald.co.nz/business/smart-solution-homes-auckland-housing-company-in-liquidation-owing-creditors-about-9-million/Q4LIINRCGBDGRPMIKFTKW3HVYM",
+      "source": "nzherald.co.nz",
+      "card_text": "Smart Solution Homes: Auckland housing company in liquidation owing creditors about $9 million",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 57,
+      "title": "Ex-mobster bragged about killing man with hammer ‘right under the police’s noses’",
+      "url": "https://thepress.co.nz/nz-news/361130877/ex-mobster-bragged-about-killing-man-hammer-right-under-polices-noses",
+      "source": "thepress.co.nz",
+      "card_text": "Ex-mobster bragged about killing man with hammer ‘right under the police’s noses’",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 58,
+      "title": "Justin Jeffries sentencing: Families share grief over Rotorua triple murder",
+      "url": "https://nzherald.co.nz/rotorua-daily-post/news/justin-jeffries-sentencing-families-share-grief-over-rotorua-triple-murder/453UQQFZ6FAZJE65V3QUT7PQZU",
+      "source": "nzherald.co.nz",
+      "card_text": "Justin Jeffries sentencing: Families share grief over Rotorua triple murder",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 59,
+      "title": "El Niño could cut dairy production by about 16 million kg of milk solids",
+      "url": "https://nzherald.co.nz/the-country/news/el-nino-could-cut-dairy-production-by-about-16-million-kg-of-milk-solids/TXPQJWSIRNBXHBTUTDG5W76UXQ",
+      "source": "nzherald.co.nz",
+      "card_text": "El Niño could cut dairy production by about 16 million kg of milk solids",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 60,
+      "title": "Popular Wānaka freedom camping sites to shut after complaints of human waste, rubbish",
+      "url": "https://rnz.co.nz/news/community/3108903/popular-wanaka-freedom-camping-sites-to-shut-after-complaints-of-human-waste-rubbish",
+      "source": "rnz.co.nz",
+      "card_text": "Popular Wānaka freedom camping sites to shut after complaints of human waste, rubbish",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 63,
+      "title": "‘Worst in Wellington’: Water pipe repeatedly bursting",
+      "url": "https://odt.co.nz/news/national/worst-in-wellington-water-pipe-repeatedly-failing-fmg4x6s7",
+      "source": "odt.co.nz",
+      "card_text": "‘Worst in Wellington’: Water pipe repeatedly bursting",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 66,
+      "title": "Inside Economics: Never mind the rate hike, Reserve Bank to reveal new forecasts – will it bet on a recovery in 2027?",
+      "url": "https://nzherald.co.nz/business/economy/gdp/inside-economics-never-mind-the-rate-hike-reserve-bank-to-reveal-new-forecasts-will-it-bet-on-a-recovery-2027/premium/MWIVR2XRNFF35J2JMDCO6BTT6Q",
+      "source": "nzherald.co.nz",
+      "card_text": "Inside Economics: Never mind the rate hike, Reserve Bank to reveal new forecasts – will it bet on a recovery in 2027?",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 69,
+      "title": "Taking a gamble on Arena Williams could be Labour's best path back to power | Stuff",
+      "url": "https://stuff.co.nz/nz-news/361068592/taking-gamble-arena-williams-could-be-labours-best-path-back-power",
+      "source": "stuff.co.nz",
+      "card_text": "Taking a gamble on Arena Williams could be Labour's best path back to power | Stuff",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 70,
+      "title": "Will the Reserve Bank raise Official Cash Rate hikes again?",
+      "url": "https://newstalkzb.co.nz/news/business/will-the-reserve-bank-raise-official-cash-rate-hikes-again",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Will the Reserve Bank raise Official Cash Rate hikes again?",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 71,
+      "title": "Johnson & Johnson loses early round in class action",
+      "url": "https://businessdesk.co.nz/government/law-regulations/johnson-johnson-loses-early-round-in-class-action/3EXRUT224FC57JRR2TDOWR5L4I",
+      "source": "businessdesk.co.nz",
+      "card_text": "Johnson & Johnson loses early round in class action",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 72,
+      "title": "Young Auckland mother avoids jail for meth, helping 16-year-old become sex worker",
+      "url": "https://nzherald.co.nz/nz/young-auckland-mother-avoids-jail-for-meth-helping-16-year-old-become-sex-worker/HPQWEKHU4RAZ5NVKIYZRZSEPUA",
+      "source": "nzherald.co.nz",
+      "card_text": "Young Auckland mother avoids jail for meth, helping 16-year-old become sex worker",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 73,
+      "title": "Justin Jeffries sentencing: Families share grief over Rotorua triple murder",
+      "url": "https://newstalkzb.co.nz/news/national/justin-jeffries-sentencing-families-share-grief-over-rotorua-triple-murder",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Justin Jeffries sentencing: Families share grief over Rotorua triple murder",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 74,
+      "title": "Number plate mass matching will extend to identifying gang members",
+      "url": "https://rnz.co.nz/news/crime-and-justice/3105844/number-plate-mass-matching-will-extend-to-identifying-gang-members",
+      "source": "rnz.co.nz",
+      "card_text": "Number plate mass matching will extend to identifying gang members",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 75,
+      "title": "Decline in non-residential work weighs on building sector",
+      "url": "https://thepress.co.nz/business/361131470/decline-non-residential-work-weighs-building-sector",
+      "source": "thepress.co.nz",
+      "card_text": "Decline in non-residential work weighs on building sector",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 76,
+      "title": "Moment of truth arrives for Black Caps as first test starts in Perth",
+      "url": "https://stuff.co.nz/sport/361064945/black-caps-v-australia-all-you-need-know-about-first-cricket-test-perth",
+      "source": "stuff.co.nz",
+      "card_text": "Moment of truth arrives for Black Caps as first test starts in Perth",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 77,
+      "title": "Smart Solution Homes: Auckland housing company in liquidation owing creditors about $9 million",
+      "url": "https://newstalkzb.co.nz/news/business/smart-solution-homes-auckland-housing-company-in-liquidation-owing-creditors-about-9-million",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Smart Solution Homes: Auckland housing company in liquidation owing creditors about $9 million",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 78,
+      "title": "‘Significant issue’: The South American ‘narco subs’ laden with cocaine targeting New Zealand",
+      "url": "https://nzherald.co.nz/nz/significant-issue-the-south-american-narco-subs-laden-with-cocaine-targeting-new-zealand/premium/OS3ODD2AOJAL7NJ56TGJOOIL7Q",
+      "source": "nzherald.co.nz",
+      "card_text": "‘Significant issue’: The South American ‘narco subs’ laden with cocaine targeting New Zealand",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 79,
+      "title": "Slips and flooding shut part of one of NZ’s Great Walks",
+      "url": "https://stuff.co.nz/travel/361068853/slips-and-flooding-shut-part-one-nzs-great-walks",
+      "source": "stuff.co.nz",
+      "card_text": "Slips and flooding shut part of one of NZ’s Great Walks",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 80,
+      "title": "Supercars champion's shock switch to join SVG in the US",
+      "url": "https://stuff.co.nz/sport/361068903/supercars-champion-broc-feeneys-shock-move-away-sport",
+      "source": "stuff.co.nz",
+      "card_text": "Supercars champion's shock switch to join SVG in the US",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 81,
+      "title": "NorthTec secures Kaikohe vocational training after buying campus",
+      "url": "https://rnz.co.nz/news/regions/3113089/northtec-secures-kaikohe-vocational-training-after-buying-campus",
+      "source": "rnz.co.nz",
+      "card_text": "NorthTec secures Kaikohe vocational training after buying campus",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 82,
+      "title": "Dunedin man arms himself with four knives in tense standoff after ‘threatening to kill neighbour’",
+      "url": "https://odt.co.nz/news/dunedin/dunedin-man-arms-himself-with-four-knives-in-tense-standoff-after-threatening-to-kill-neighbour-b7h0fx8c",
+      "source": "odt.co.nz",
+      "card_text": "Dunedin man arms himself with four knives in tense standoff after ‘threatening to kill neighbour’",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 83,
+      "title": "Person seriously injured after reports of shooting in Auckland's Manurewa",
+      "url": "https://rnz.co.nz/news/crime-and-justice/3107571/person-seriously-injured-after-reports-of-shooting-in-auckland-s-manurewa",
+      "source": "rnz.co.nz",
+      "card_text": "Person seriously injured after reports of shooting in Auckland's Manurewa",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 84,
+      "title": "Kelly Eckhold: Westpac Chief Economist on the potential impact of the Reserve Bank's final OCR call of the year",
+      "url": "https://newstalkzb.co.nz/on-air/mike-hosking-breakfast/audio/kelly-eckhold-westpac-chief-economist-on-the-potential-impact-of-the-reserve-banks-final-ocr-call-of-the-year",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Kelly Eckhold: Westpac Chief Economist on the potential impact of the Reserve Bank's final OCR call of the year",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 85,
+      "title": "New tenant in the wings as Marlborough tech hub review goes before councillors",
+      "url": "https://thepress.co.nz/nz-news/361130420/potential-new-tenant-prompts-review-marlborough-tech-hub",
+      "source": "thepress.co.nz",
+      "card_text": "New tenant in the wings as Marlborough tech hub review goes before councillors",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 86,
+      "title": "Iconic venue of 35 years scooped up within days of hitting market",
+      "url": "https://stuff.co.nz/home-property/361068821/iconic-music-venue-wunderbar-scooped-within-days-hitting-market",
+      "source": "stuff.co.nz",
+      "card_text": "Iconic venue of 35 years scooped up within days of hitting market",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 88,
+      "title": "NZ intelligence agency had tabs on investigation into alleged Sydney spy",
+      "url": "https://newsroom.co.nz/2026/12/09/nz-intelligence-agency-had-tabs-on-investigation-into-alleged-sydney-spy",
+      "source": "newsroom.co.nz",
+      "card_text": "NZ intelligence agency had tabs on investigation into alleged Sydney spy",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 91,
+      "title": "Tūpore Group: 170 creditors so far as road construction company goes into voluntary administration",
+      "url": "https://nzherald.co.nz/hawkes-bay-today/news/tupore-group-170-creditors-so-far-as-road-construction-company-goes-into-voluntary-administration/premium/WC37K2KHNFGLLN575KYZ45DL5M",
+      "source": "nzherald.co.nz",
+      "card_text": "Tūpore Group: 170 creditors so far as road construction company goes into voluntary administration",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 92,
+      "title": "Comic book great Frank Miller dies",
+      "url": "https://odt.co.nz/news/world/batman-sin-city-comic-book-writer-frank-miller-dies-f6ws44a4",
+      "source": "odt.co.nz",
+      "card_text": "Comic book great Frank Miller dies The writer was known for blending film noir and manga influences into a distinctive style. Otago Daily Times Today 11:50 am Culture",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 93,
+      "title": "Datagrid signs Transpower deal to connect Makarewa AI data centre",
+      "url": "https://nzherald.co.nz/business/companies/energy/datagrid-signs-transpower-deal-to-connect-makarewa-ai-data-centre/6OXSIU4XEFBOPC7AOXEPHXDK7Y",
+      "source": "nzherald.co.nz",
+      "card_text": "Datagrid signs Transpower deal to connect Makarewa AI data centre",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 94,
+      "title": "Kaitaia mill workers hoping for deal to buy out business",
+      "url": "https://rnz.co.nz/news/business/3108533/kaitaia-mill-workers-hoping-for-deal-to-buy-out-business",
+      "source": "rnz.co.nz",
+      "card_text": "Kaitaia mill workers hoping for deal to buy out business",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 95,
+      "title": "Mark Storey: DairyNZ Head of Economics and Insights on milk production rising 2.9% and the looming impact of El Niño",
+      "url": "https://newstalkzb.co.nz/on-air/mike-hosking-breakfast/audio/mark-storey-dairynz-head-of-economics-and-insights-on-milk-production-rising-29-and-the-looming-impact-of-el-ni%C3%B1o",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Mark Storey: DairyNZ Head of Economics and Insights on milk production rising 2.9% and the looming impact of El Niño",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 96,
+      "title": "Accounting firm boss Rong Rong Zhang jailed for fraud after spending near $1 million on lifestyle",
+      "url": "https://nzherald.co.nz/business/accounting-firm-boss-rong-rong-zhang-jailed-for-fraud-after-spending-near-1-million-on-lifestyle/QF54Y2BAMZE7VFT466UISP4D6I",
+      "source": "nzherald.co.nz",
+      "card_text": "Accounting firm boss Rong Rong Zhang jailed for fraud after spending near $1 million on lifestyle",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 105,
+      "title": "A Chinese CEO working for Megaspeed allegedly diverted Nvidia AI chips to China",
+      "url": "https://thepress.co.nz/business/361131481/chinese-ceo-working-megaspeed-allegedly-diverted-nvidia-ai-chips-china",
+      "source": "thepress.co.nz",
+      "card_text": "A Chinese CEO working for Megaspeed allegedly diverted Nvidia AI chips to China",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 106,
+      "title": "‘Deeply heroic’ teenager praised as cops probe tragic NSW family cliff crash",
+      "url": "https://stuff.co.nz/world-news/361068817/deeply-heroic-teenager-praised-cops-probe-tragic-nsw-family-cliff-crash",
+      "source": "stuff.co.nz",
+      "card_text": "‘Deeply heroic’ teenager praised as cops probe tragic NSW family cliff crash",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 110,
+      "title": "Netball NZ axe Stars franchise, five-team professional domestic competition in works",
+      "url": "https://newstalkzb.co.nz/news/sport/netball-nz-axe-stars-franchise-five-team-professional-domestic-competition-in-works",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Netball NZ axe Stars franchise, five-team professional domestic competition in works",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 114,
+      "title": "Nine fire trucks, two helicopters battling 3ha blaze in Marlborough",
+      "url": "https://thepress.co.nz/nz-news/361131515/nine-fire-trucks-two-helicopters-battling-3ha-blaze-marlborough",
+      "source": "thepress.co.nz",
+      "card_text": "Nine fire trucks, two helicopters battling 3ha blaze in Marlborough",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 130,
+      "title": "Matthew Kinghorn’s relationships under scrutiny as New Plymouth jogger killer returns to Parole Board",
+      "url": "https://newstalkzb.co.nz/news/national/matthew-kinghorn-s-relationships-under-scrutiny-as-new-plymouth-jogger-killer-returns-to-parole-board",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Matthew Kinghorn’s relationships under scrutiny as New Plymouth jogger killer returns to Parole Board",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 142,
+      "title": "New Zealand on track to miss 2050 net-zero climate target",
+      "url": "https://rnz.co.nz/news/environment_climate/3083151/new-zealand-on-track-to-miss-2050-net-zero-climate-target",
+      "source": "rnz.co.nz",
+      "card_text": "New Zealand on track to miss 2050 net-zero climate target",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 146,
+      "title": "Jogger killer’s relationships under scrutiny as he returns to Parole Board",
+      "url": "https://odt.co.nz/news/national/jogger-killers-relationships-under-scrutiny-as-he-returns-to-parole-board-ju8fol7l",
+      "source": "odt.co.nz",
+      "card_text": "Jogger killer’s relationships under scrutiny as he returns to Parole Board",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
+    {
+      "rank": 152,
+      "title": "Green Party says NZ off-track on 2050 ‘net zero’ target for first time",
+      "url": "https://thepress.co.nz/business/361130869/greens-warn-nz-heading-multiple-misses-climate-change-goals",
+      "source": "thepress.co.nz",
+      "card_text": "Green Party says NZ off-track on 2050 ‘net zero’ target for first time",
+      "first_seen_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "discovered_at_utc": "2026-12-09T01:30:59.374775+00:00",
+      "time_status": "confirmed_first_observed",
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
+    },
     {
       "rank": 1,
       "title": "Doctor accused of unnecessary operations on hundreds of women spent 13 years registered in NZ",
@@ -17,7 +853,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 2,
+      "rank": 13,
       "title": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
       "url": "https://bbc.co.uk/news/articles/ckvg2zlnn99po?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -25,10 +861,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 3,
+      "rank": 118,
       "title": "Govt agencies continue work on potential job cuts during caretaker period",
       "url": "https://newstalkzb.co.nz/news/politics/govt-agencies-continue-work-on-potential-job-cuts-during-caretaker-period",
       "source": "newstalkzb.co.nz",
@@ -36,10 +872,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 4,
+      "rank": 15,
       "title": "Pike River widow ‘shocked’ by Seymour appointment, puts heat on Peters",
       "url": "https://thepress.co.nz/business/361130403/pike-river-widow-shocked-david-seymour-appointment-puts-heat-winston-peters",
       "source": "thepress.co.nz",
@@ -47,10 +883,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 5,
+      "rank": 50,
       "title": "Errors in draft Santana decision ‘not surprising’: mine opponent",
       "url": "https://odt.co.nz/otago/central-otago/errors-in-draft-santana-decision-not-surprising-mine-opponent-rao2y4gl",
       "source": "odt.co.nz",
@@ -58,10 +894,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 6,
+      "rank": 31,
       "title": "AI is everywhere: Education, hacking, even Quote of the Year",
       "url": "https://thespinoff.co.nz/society/09-12-2026/ai-is-everywhere-education-hacking-even-quote-of-the-year",
       "source": "thespinoff.co.nz",
@@ -69,10 +905,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 7,
+      "rank": 45,
       "title": "Icehouse Venture’s $255m Fund III is NZ’s largest-ever VC fund",
       "url": "https://businessdesk.co.nz/companies/startups/icehouse-ventures-255m-fund-iii-is-nzs-largest-ever-vc-fund/KDCVXDZTSFAP5GK2QPA4NJMDTE",
       "source": "businessdesk.co.nz",
@@ -80,10 +916,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 8,
+      "rank": 43,
       "title": "Mayor Raises Issues After Bridge Washed Out",
       "url": "https://whatsoninvers.nz/mayor-raises-issues-after-bridge-washed-out",
       "source": "whatsoninvers.nz",
@@ -91,10 +927,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 9,
+      "rank": 47,
       "title": "Housing market expected to remain subdued in 2027",
       "url": "https://interest.co.nz/property/141436/cotality-says-housing-market-could-be-heading-another-year-weakness",
       "source": "interest.co.nz",
@@ -102,10 +938,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 10,
+      "rank": 48,
       "title": "What’s behind all the cyber hack attacks against NZ media?",
       "url": "https://asiapacificreport.nz/2026/12/08/whats-behind-all-the-cyber-hack-attacks-against-nz-media",
       "source": "asiapacificreport.nz",
@@ -113,10 +949,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 14,
+      "rank": 97,
       "title": "Australian couple and adopted child stranded for nine months in NZ hotel room due to visa issues",
       "url": "https://newstalkzb.co.nz/news/national/australian-couple-and-adopted-child-stranded-for-nine-months-in-nz-hotel-room-due-to-visa-issues",
       "source": "newstalkzb.co.nz",
@@ -124,10 +960,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 15,
+      "rank": 87,
       "title": "Regulatory Standards Board: Why were two coalition bills ‘inconsistent’ with good lawmaking?",
       "url": "https://businessdesk.co.nz/government/law-regulations/regulatory-standards-board-why-were-two-coalition-bills-inconsistent-with-good-lawmaking/NBXBMS4QAND7HLHZCRRPH3NPVQ",
       "source": "businessdesk.co.nz",
@@ -135,10 +971,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 16,
+      "rank": 98,
       "title": "People with classified access should stay off social media - foreign interference expert",
       "url": "https://rnz.co.nz/news/politics/3104949/people-with-classified-access-should-stay-off-social-media-foreign-interference-expert",
       "source": "rnz.co.nz",
@@ -146,10 +982,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 17,
+      "rank": 99,
       "title": "Laws set to stay as a councillor as he begins as an MP again",
       "url": "https://odt.co.nz/otago/central-otago/laws-set-to-stay-as-a-councillor-as-he-begins-as-an-mp-again-mdwxx51d",
       "source": "odt.co.nz",
@@ -157,10 +993,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 18,
+      "rank": 101,
       "title": "Golden visa funds: Two private credit funds removed from approved list after Invest NZ checks",
       "url": "https://businessdesk.co.nz/markets/golden-visa-funds-two-private-credit-funds-removed-from-approved-list-after-invest-nz-checks/TATZC2IZ7JCZHPQ5ZIVPLDPBRU",
       "source": "businessdesk.co.nz",
@@ -168,10 +1004,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 19,
+      "rank": 102,
       "title": "Reserve Bank of New Zealand’s Official Cash Rate call: Four scenarios for the NZ dollar in rate review",
       "url": "https://businessdesk.co.nz/economy/reserve-bank-of-new-zealands-official-cash-rate-call-four-scenarios-for-the-nz-dollar-in-rate-review/TPGP4H47KVD7JH7CQQYQNW3XIQ",
       "source": "businessdesk.co.nz",
@@ -179,10 +1015,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 20,
+      "rank": 104,
       "title": "More than 350,000 Kiwis hold this investment. Now they’re on red alert",
       "url": "https://stuff.co.nz/money/361068601/more-350000-kiwis-hold-investment-now-theyre-red-alert",
       "source": "stuff.co.nz",
@@ -190,10 +1026,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 21,
+      "rank": 103,
       "title": "Prominent Southland business leader resigns amid fraud investigation",
       "url": "https://odt.co.nz/news/southland/prominent-southland-business-leader-resigns-amid-fraud-investigation-v8f9fbrm",
       "source": "odt.co.nz",
@@ -201,10 +1037,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 22,
+      "rank": 108,
       "title": "A far-right party will lead a German state for the first time since the Nazi era",
       "url": "https://stuff.co.nz/world-news/361068731/farright-party-could-govern-german-state-first-t",
       "source": "stuff.co.nz",
@@ -212,18 +1048,18 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 23,
-      "title": "Executive linked to Megaspeed charged with conspiring to divert Nvidia chips to China",
+      "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
       "url": "https://bbc.co.uk/news/articles/cm3wg2131z7yo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
-      "card_text": "Executive linked to Megaspeed charged with conspiring to divert Nvidia chips to China",
+      "card_text": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 25,
@@ -237,7 +1073,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 26,
+      "rank": 109,
       "title": "Australia confirms two debutants for test against Black Caps in Perth",
       "url": "https://stuff.co.nz/sport/361068799/australia-confirms-two-debutants-test-against-black-caps-perth",
       "source": "stuff.co.nz",
@@ -245,10 +1081,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 27,
+      "rank": 111,
       "title": "‘It’s going to be great for the sport’: Dunedin to host Canada-USA ice hockey clash at Forsyth Barr Stadium in 2027",
       "url": "https://odt.co.nz/news/dunedin/its-going-to-be-great-for-the-sport-dunedin-to-host-canada-usa-ice-hockey-clash-at-forsyth-barr-stadium-in-2027-nwwfc0t9",
       "source": "odt.co.nz",
@@ -256,10 +1092,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 28,
+      "rank": 132,
       "title": "First-test furnace should show if Black Caps can fire against under-pressure Aussies",
       "url": "https://thepress.co.nz/sport/361130504/black-caps-vs-australia-first-test-perth-set-tone-four-match-series",
       "source": "thepress.co.nz",
@@ -267,10 +1103,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 29,
+      "rank": 148,
       "title": "Will O'Rourke: Black Caps fast bowler ahead of the team's upcoming four-test series against Australia",
       "url": "https://newstalkzb.co.nz/on-air/sportstalk/audio/will-orourke-black-caps-fast-bowler-ahead-of-the-teams-upcoming-four-test-series-against-australia",
       "source": "newstalkzb.co.nz",
@@ -278,10 +1114,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 30,
+      "rank": 44,
       "title": "World on borrowed time with AI safety, Microsoft warns",
       "url": "https://bbc.co.uk/news/articles/c5vg2zxnz743o?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -289,10 +1125,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 31,
+      "rank": 46,
       "title": "The surge in cyber attacks in New Zealand, explained",
       "url": "https://thespinoff.co.nz/society/09-12-2026/the-surge-in-cyber-attacks-explained",
       "source": "thespinoff.co.nz",
@@ -300,10 +1136,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 32,
+      "rank": 112,
       "title": "'Don't be afraid': Students urged to adapt as AI shifts jobs",
       "url": "https://thepress.co.nz/nz-news/361128724/dont-be-afraid-students-urged-adapt-ai-shifts-jobs",
       "source": "thepress.co.nz",
@@ -311,10 +1147,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 33,
+      "rank": 113,
       "title": "Nvidia made 'non-public' agreement with China, top lawyer tells Congress",
       "url": "https://bbc.co.uk/news/articles/cqpv9xw7dg8zo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -322,10 +1158,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 34,
+      "rank": 33,
       "title": "Many Dunedin families may miss out on Christmas dinner as foodbank ‘woefully short’ of provisions",
       "url": "https://odt.co.nz/news/dunedin/many-dunedin-families-may-miss-out-on-christmas-dinner-as-foodbank-woefully-short-of-provisions-jeu77w05",
       "source": "odt.co.nz",
@@ -333,7 +1169,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 35,
@@ -358,7 +1194,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 38,
+      "rank": 62,
       "title": "Kinetic leadership team in Wellington following fatal Karori bus crash, second in 18 days",
       "url": "https://nzherald.co.nz/nz/wellington/kinetic-leadership-team-in-wellington-following-fatal-karori-bus-crash-second-in-18-days/HPIUCX7W75GI7GBYARCNJQ5VXM",
       "source": "nzherald.co.nz",
@@ -366,10 +1202,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 39,
+      "rank": 115,
       "title": "Government spending on environment falls over two years",
       "url": "https://rnz.co.nz/news/politics/3103927/government-spending-on-environment-falls-over-two-years",
       "source": "rnz.co.nz",
@@ -377,10 +1213,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 40,
+      "rank": 55,
       "title": "Renting becoming more expensive with national average now $635 per week",
       "url": "https://rnz.co.nz/news/business/3103921/renting-becoming-more-expensive-with-national-average-now-635-per-week",
       "source": "rnz.co.nz",
@@ -388,10 +1224,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 41,
+      "rank": 116,
       "title": "Council’s $14m investment to reduce, though not prevent, Mosgiel flooding",
       "url": "https://odt.co.nz/news/dunedin/councils-14m-investment-to-reduce-though-not-prevent-mosgiel-flooding-crzjhn7s",
       "source": "odt.co.nz",
@@ -399,10 +1235,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 42,
+      "rank": 36,
       "title": "Controversial gold mine near Luggate approved amid multimillion-dollar properties",
       "url": "https://odt.co.nz/otago/central-otago/controversial-gold-mine-near-luggate-approved-amid-multimillion-dollar-properties-jffve8ur",
       "source": "odt.co.nz",
@@ -410,10 +1246,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 43,
+      "rank": 121,
       "title": "Outgoing ASB CEO Vittoria Shortt on why growing market share wasn’t her priority and the bank’s regulatory failings",
       "url": "https://nzherald.co.nz/business/companies/banking-finance/asbs-vittoria-shortt-on-why-growing-market-share-wasnt-her-priority-and-the-banks-regulatory-failings/premium/2FOC2JMTNBHYTGHLZCAR6VWTT4",
       "source": "nzherald.co.nz",
@@ -421,21 +1257,21 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 44,
-      "title": "Soldiers, drones and sharpshooters hunt man-eating tiger on the loose after escaping Indian zoo",
+      "rank": 24,
+      "title": "Watch: Man-eating tiger on the loose after escaping zoo",
       "url": "https://stuff.co.nz/world-news/361068800/maneating-tiger-loose-after-escaping-zoo",
       "source": "stuff.co.nz",
-      "card_text": "Soldiers, drones and sharpshooters hunt man-eating tiger on the loose after escaping Indian zoo",
+      "card_text": "Watch: Man-eating tiger on the loose after escaping zoo",
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 45,
+      "rank": 127,
       "title": "Red bin collections halved, green bins compulsory in proposed shake-up for Selwyn households",
       "url": "https://thepress.co.nz/nz-news/361131281/bin-shake-some-selwyn-households-could-save-others-pay-more",
       "source": "thepress.co.nz",
@@ -443,10 +1279,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 46,
+      "rank": 54,
       "title": "Residents say they face 'nightmare' as pipe repeatedly fails for four months",
       "url": "https://rnz.co.nz/news/regions_wellington/3104966/residents-say-they-face-nightmare-as-pipe-repeatedly-fails-for-four-months",
       "source": "rnz.co.nz",
@@ -454,10 +1290,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 47,
+      "rank": 61,
       "title": "Karl Dean: Federated Farmers Dairy Chair on El Niño warnings",
       "url": "https://newstalkzb.co.nz/on-air/early-edition-with-ryan-bridge/audio/karl-dean-federated-farmers-dairy-chair-on-el-ni%C3%B1o-warnings",
       "source": "newstalkzb.co.nz",
@@ -465,7 +1301,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 48,
@@ -479,7 +1315,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 49,
+      "rank": 90,
       "title": "Woolworths Shuts Online Shopping After Second Cyber Attack",
       "url": "https://whatsoninvers.nz/woolworths-shuts-online-shopping-after-second-cyber-attack",
       "source": "whatsoninvers.nz",
@@ -487,7 +1323,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 52,
@@ -501,7 +1337,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 53,
+      "rank": 119,
       "title": "‘Specific and terrifying threat’: Dunedin teen avoids conviction for threatening to blow up mosque",
       "url": "https://odt.co.nz/news/dunedin/specific-and-terrifying-threat-dunedin-teen-avoids-conviction-for-threatening-to-blow-up-mosque-thdvo5b7",
       "source": "odt.co.nz",
@@ -509,10 +1345,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 54,
+      "rank": 34,
       "title": "Summertime blues: three toxic algae warnings in place across Otago",
       "url": "https://odt.co.nz/otago/central-otago/summertime-blues-three-toxic-algae-warnings-in-place-across-otago-ydxbct8s",
       "source": "odt.co.nz",
@@ -520,10 +1356,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 55,
+      "rank": 122,
       "title": "Australian couple and adopted child stranded for nine months in NZ hotel room due to visa issues",
       "url": "https://nzherald.co.nz/nz/australian-couple-and-adopted-child-stranded-for-nine-months-in-nz-hotel-room-due-to-visa-issues/EGI3Z3HNOFCNDPHIQCGZ3ZKIKI",
       "source": "nzherald.co.nz",
@@ -531,10 +1367,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 56,
+      "rank": 117,
       "title": "Knight among senior community leaders ordered to clean up forestry mess",
       "url": "https://stuff.co.nz/nz-news/361067973/knight-among-community-leaders-ordered-clean-forestry-mess",
       "source": "stuff.co.nz",
@@ -542,10 +1378,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 57,
+      "rank": 143,
       "title": "Jamie Mackay: The Country host on Canterbury Regional Council not declining any dairy farming applications since rule change",
       "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/jamie-mackay-the-country-host-on-canterbury-regional-council-not-declining-any-dairy-farming-applications-since-rule-change",
       "source": "newstalkzb.co.nz",
@@ -553,10 +1389,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 58,
+      "rank": 56,
       "title": "Supreme Court dismisses Davinder Rahal’s bid to appeal $825,000 leaky home ruling",
       "url": "https://nzherald.co.nz/nz/supreme-court-dismisses-davinder-rahals-bid-to-appeal-825000-leaky-home-ruling/premium/KI7GRHTJ5BDGXFOFYRR2XARYE4",
       "source": "nzherald.co.nz",
@@ -564,10 +1400,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 61,
+      "rank": 125,
       "title": "Auckland businessman Shafkat Mahbub’s BDSM PTSD argument fails in sex worker filming sentence appeal",
       "url": "https://nzherald.co.nz/nz/crime/auckland-businessman-shafkat-mahbubs-bdsm-ptsd-argument-fails-in-sex-worker-filming-sentence-appeal/ITUID4ZJDZAH3KVKF23TEKGCN4",
       "source": "nzherald.co.nz",
@@ -575,7 +1411,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 62,
@@ -589,7 +1425,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 64,
+      "rank": 67,
       "title": "Mt Maunganui fatal landslides inquiry can deliver a lesson; we need to learn it",
       "url": "https://newsroom.co.nz/2026/12/09/mt-maunganui-fatal-landslides-inquiry-can-deliver-a-lesson-we-need-to-learn-it",
       "source": "newsroom.co.nz",
@@ -597,10 +1433,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 65,
+      "rank": 68,
       "title": "Israel looks set for a new prime minister — but the big election story is still the sidelining of Arabs",
       "url": "https://odt.co.nz/news/opinion/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-h49hfcxa",
       "source": "odt.co.nz",
@@ -608,10 +1444,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 66,
+      "rank": 126,
       "title": "David Seymour’s Regulatory Standards Act revealed as just more virtue signalling",
       "url": "https://newsroom.co.nz/2026/12/09/david-seymours-regulatory-standards-act-revealed-as-just-more-virtue-signalling",
       "source": "newsroom.co.nz",
@@ -619,10 +1455,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 67,
+      "rank": 65,
       "title": "‘It’s terrifying’: School teacher shares shocking dashcam footage from tourist highway",
       "url": "https://odt.co.nz/news/southland/its-terrifying-school-teacher-shares-shocking-dashcam-footage-from-tourist-highway-kmtzk869",
       "source": "odt.co.nz",
@@ -630,10 +1466,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 68,
+      "rank": 64,
       "title": "Cathedral Square designers are asked to keep young people at heart of revitalisation",
       "url": "https://thepress.co.nz/nz-news/361131349/cathedral-square-designers-are-asked-keep-young-people-heart-revitalisation",
       "source": "thepress.co.nz",
@@ -641,7 +1477,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 73,
@@ -655,7 +1491,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 74,
+      "rank": 123,
       "title": "Senior curriculum rollout delayed until new govt forms",
       "url": "https://newsroom.co.nz/2026/12/09/senior-curriculum-rollout-delayed-until-new-govt-forms",
       "source": "newsroom.co.nz",
@@ -663,10 +1499,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 75,
+      "rank": 120,
       "title": "'Going to be incredible': Liam Lawson locked in for Wellington stadium race",
       "url": "https://stuff.co.nz/sport/361068736/kiwi-formula-1-star-liam-lawson-race-inside-wellington-stadium-against-global-champions",
       "source": "stuff.co.nz",
@@ -674,10 +1510,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 76,
+      "rank": 124,
       "title": "Queenstown council votes for Wānaka freedom camping bans",
       "url": "https://odt.co.nz/otago/wanaka/queenstown-council-votes-for-wanaka-freedom-camping-bans-xe1vwl84",
       "source": "odt.co.nz",
@@ -685,10 +1521,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 77,
+      "rank": 131,
       "title": "South shortchanged by transport fund, say DCC councillors",
       "url": "https://odt.co.nz/news/dunedin/south-shortchanged-by-transport-fund-say-dcc-councillors-v2rgzikr",
       "source": "odt.co.nz",
@@ -696,10 +1532,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 78,
+      "rank": 128,
       "title": "Treasury sanctions Ukrainian-turned-Russian national and companies that helped transport Iranian oil",
       "url": "https://stuff.co.nz/world-news/361068776/treasury-sanctions-ukrainianturnedrussian-national-and-compa",
       "source": "stuff.co.nz",
@@ -707,21 +1543,21 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 79,
-      "title": "NZ First MP on second election: Opportunity have got more to lose",
+      "rank": 100,
+      "title": "‘They’ve got more to lose’: NZ First MP says second election can be avoided, but Opportunity will be hardest hit",
       "url": "https://thepress.co.nz/politics/361131260/theyve-got-more-lose-nz-first-mp-alfred-ngaro-says-second-election-can-be-avoided",
       "source": "thepress.co.nz",
-      "card_text": "NZ First MP on second election: Opportunity have got more to lose",
+      "card_text": "‘They’ve got more to lose’: NZ First MP says second election can be avoided, but Opportunity will be hardest hit",
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 80,
+      "rank": 133,
       "title": "Labour confident it could launch second election campaign within fortnight",
       "url": "https://thepress.co.nz/politics/361131263/labour-confident-it-could-launch-new-campaign-snap-election-within-fortnight",
       "source": "thepress.co.nz",
@@ -729,10 +1565,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 81,
+      "rank": 134,
       "title": "'Rip out the berm': Temporary cycleway on Memorial Ave footpath may be key to extra car lane",
       "url": "https://thepress.co.nz/nz-news/361131095/rip-out-berm-temporary-cycleway-memorial-ave-footpath-may-be-key-extra-car-lane",
       "source": "thepress.co.nz",
@@ -740,10 +1576,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 82,
+      "rank": 135,
       "title": "The Black Caps have won just three tests in Australia. Can they win more this summer?",
       "url": "https://stuff.co.nz/sport/361065609/black-caps-have-won-just-three-tests-australia-can-they-win-more-summer",
       "source": "stuff.co.nz",
@@ -751,10 +1587,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 83,
+      "rank": 140,
       "title": "US government plane reported in Russia for the second time in 3 days",
       "url": "https://stuff.co.nz/world-news/361068769/us-government-plane-reported-russia-second-time-i",
       "source": "stuff.co.nz",
@@ -762,10 +1598,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 84,
+      "rank": 136,
       "title": "Alexandria Ocasio-Cortez passes on presidential run, announces 2028 Senate bid instead",
       "url": "https://stuff.co.nz/world-news/361068750/progressives-await-ocasiocortezs-decision-after-schumer-says",
       "source": "stuff.co.nz",
@@ -773,10 +1609,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 85,
+      "rank": 89,
       "title": "Alexandria Ocasio-Cortez to run for Senate in 2028",
       "url": "https://bbc.co.uk/news/articles/c6rmgpnrznwmo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -784,10 +1620,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 86,
+      "rank": 137,
       "title": "Britain will ban children under 16 from social media platforms from May",
       "url": "https://stuff.co.nz/world-news/361068738/britain-will-ban-children-under-16-social-media-platfor",
       "source": "stuff.co.nz",
@@ -795,10 +1631,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 87,
+      "rank": 107,
       "title": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
       "url": "https://bbc.co.uk/news/articles/cmn503dlkgezo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -806,10 +1642,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 88,
+      "rank": 129,
       "title": "Kenya court declares $2.5bn US health deal unconstitutional",
       "url": "https://bbc.co.uk/news/articles/cmdx1p9z4n3ko?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -817,10 +1653,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 97,
+      "rank": 150,
       "title": "Woman tries to lodge Work and Income complaint 16 times without success",
       "url": "https://rnz.co.nz/news/health/3096409/woman-tries-to-lodge-work-and-income-complaint-16-times-without-success",
       "source": "rnz.co.nz",
@@ -828,10 +1664,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 99,
+      "rank": 147,
       "title": "Taxpayers' Union wants government to rule out Triboard Mill bailout",
       "url": "https://rnz.co.nz/news/business/3082765/taxpayers-union-wants-government-to-rule-out-triboard-mill-bailout",
       "source": "rnz.co.nz",
@@ -839,10 +1675,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 100,
+      "rank": 151,
       "title": "Josh Storer: UK coroner opens inquest into man’s death five years after Auckland bar assault",
       "url": "https://nzherald.co.nz/nz/josh-storer-uk-coroner-opens-inquest-into-mans-death-five-years-after-auckland-bar-assault/QTHPHORAU5FRLC2RUZITIYFA7I",
       "source": "nzherald.co.nz",
@@ -850,10 +1686,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 101,
+      "rank": 139,
       "title": "Indigenous deaths in custody jump to record level in Australia",
       "url": "https://bbc.co.uk/news/articles/c8n503dw9lxlo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -861,10 +1697,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 102,
+      "rank": 153,
       "title": "Behind the NZ-developed software that cracked an unsolved Ted Bundy murder",
       "url": "https://nzherald.co.nz/nz/behind-the-nz-developed-software-that-cracked-an-unsolved-ted-bundy-murder/XJHI5Y53Q5CFPIJKEQSH4OB5OM",
       "source": "nzherald.co.nz",
@@ -872,10 +1708,10 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
-      "rank": 103,
+      "rank": 141,
       "title": "Two years after Assad, optimism gives way to realism in Syria",
       "url": "https://bbc.co.uk/news/articles/c6kgremdd4rdo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -883,7 +1719,7 @@
       "first_seen_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "discovered_at_utc": "2026-12-08T19:25:06.410700+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 105,
@@ -974,7 +1810,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 93,
+      "rank": 138,
       "title": "Trump threatens to pull US troops out of Europe, end Ukraine support",
       "url": "https://stuff.co.nz/world-news/361068612/trump-preparing-pull-troops-europe-if-democrats-forc",
       "source": "stuff.co.nz",
@@ -982,7 +1818,7 @@
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 24,
@@ -996,7 +1832,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 98,
+      "rank": 149,
       "title": "Duken Tutakitoa-Williams in coma after Hamilton boxing event",
       "url": "https://nzherald.co.nz/waikato-news/news/duken-tutakitoa-williams-in-coma-after-hamilton-boxing-event/DL4XXITECJDJ5MVJXFD3FQ2QYU",
       "source": "nzherald.co.nz",
@@ -1004,7 +1840,7 @@
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 4,
@@ -1106,15 +1942,15 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 116,
-      "title": "Live: Fight over finance minister job could be stalling coalition talks, Labour says | Stuff",
+      "rank": 17,
+      "title": "Luxon arrives in Wellington - but won’t say who he’s meeting with",
       "url": "https://stuff.co.nz/politics/361068267/luxon-steps-hold-finance-portfolio-until-new-government-formed",
       "source": "stuff.co.nz",
-      "card_text": "Live: Fight over finance minister job could be stalling coalition talks, Labour says | Stuff",
+      "card_text": "Luxon arrives in Wellington - but won’t say who he’s meeting with",
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 50,
@@ -1282,15 +2118,15 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 94,
-      "title": "NZ cops spied on woman who was lured into a relationship with an undercover cop in UK scandal",
+      "rank": 144,
+      "title": "NZ cops spied on woman who was lured into relationship with undercover UK officer",
       "url": "https://stuff.co.nz/nz-news/361068680/new-zealand-helped-spy-activist-papers-show-former-police-commissioner-worked-case",
       "source": "stuff.co.nz",
-      "card_text": "NZ cops spied on woman who was lured into a relationship with an undercover cop in UK scandal",
+      "card_text": "NZ cops spied on woman who was lured into relationship with undercover UK officer",
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 112,
@@ -1513,7 +2349,7 @@
       "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
     },
     {
-      "rank": 63,
+      "rank": 145,
       "title": "'Acrid' smell: Large fire breaks out at RV repairs business in Auckland's Rosedale",
       "url": "https://rnz.co.nz/news/emergencies_local/3094947/acrid-smell-large-fire-breaks-out-at-rv-repairs-business-in-auckland-s-rosedale",
       "source": "rnz.co.nz",
@@ -1521,7 +2357,7 @@
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
+      "last_seen_at_utc": "2026-12-09T01:30:59.374775+00:00"
     },
     {
       "rank": 127,
@@ -2346,820 +3182,6 @@
       "first_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "discovered_at_utc": "2026-12-08T06:53:58.319000+00:00",
       "last_seen_at_utc": "2026-12-08T06:53:58.319000+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 1,
-      "title": "Severe gales hit morning commute as 125kph gusts recorded in Wellington",
-      "url": "https://stuff.co.nz/nz-news/361068258/severe-gales-heavy-rain-week-makes-stormy-start",
-      "source": "stuff.co.nz",
-      "card_text": "Severe gales hit morning commute as 125kph gusts recorded in Wellington",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 2,
-      "title": "Punched, bitten and bruised: Preschool teachers pick up the pieces as 3600 children with behavioural needs await assessments",
-      "url": "https://thepress.co.nz/nz-news/361128332/punched-bitten-and-bruised-preschool-teachers-pick-pieces-3600-children-await-assessments-complex",
-      "source": "thepress.co.nz",
-      "card_text": "Punched, bitten and bruised: Preschool teachers pick up the pieces as 3600 children with behavioural needs await assessments",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 49,
-      "title": "The $100m plan to close NZ’s disability housing gap",
-      "url": "https://newsroom.co.nz/2026/12/08/the-100m-plan-to-close-nzs-disability-housing-gap",
-      "source": "newsroom.co.nz",
-      "card_text": "The $100m plan to close NZ’s disability housing gap",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 4,
-      "title": "Serious criminals excluded from default abuse in care redress despite opposing advice",
-      "url": "https://rnz.co.nz/news/politics/3075761/serious-criminals-excluded-from-default-abuse-in-care-redress-despite-opposing-advice",
-      "source": "rnz.co.nz",
-      "card_text": "Serious criminals excluded from default abuse in care redress despite opposing advice",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 144,
-      "title": "New York Times buys Auckland’s Letterboxd for US$330m in all-cash deal",
-      "url": "https://nzherald.co.nz/business/new-york-times-buys-aucklands-letterboxd-for-us330m-in-all-cash-deal/4VFZBE2SOFBDTBUWAJTNPPX7QU",
-      "source": "nzherald.co.nz",
-      "card_text": "New York Times buys Auckland’s Letterboxd for US$330m in all-cash deal",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
-    },
-    {
-      "rank": 6,
-      "title": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
-      "url": "https://bbc.co.uk/news/articles/cwj05vd72g18o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 7,
-      "title": "MP travel perks restored with unlimited taxpayer-funded trips for families",
-      "url": "https://newstalkzb.co.nz/news/politics/mp-travel-perks-restored-with-unlimited-taxpayer-funded-trips-for-families",
-      "source": "newstalkzb.co.nz",
-      "card_text": "MP travel perks restored with unlimited taxpayer-funded trips for families",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 8,
-      "title": "‘Bogus’ companies targeted in crackdown on laundering through construction scheme",
-      "url": "https://businessdesk.co.nz/infrastructure/bogus-companies-targeted-in-crackdown-on-laundering-through-construction-scheme/ZQQNOOVPD5B4NADGIYCQA35X7A",
-      "source": "businessdesk.co.nz",
-      "card_text": "‘Bogus’ companies targeted in crackdown on laundering through construction scheme",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 9,
-      "title": "Otago teacher who choked and threatened his wife wants to return to teaching",
-      "url": "https://odt.co.nz/otago/otago-teacher-who-choked-and-threatened-his-wife-wants-to-return-to-teaching-se011393",
-      "source": "odt.co.nz",
-      "card_text": "Otago teacher who choked and threatened his wife wants to return to teaching",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 10,
-      "title": "Breakfast briefing: Wall Street in retreat",
-      "url": "https://interest.co.nz/economy/141418/musks-merger-us-inflation-expectations-ease-china-buys-more-gold-sees-its-bond",
-      "source": "interest.co.nz",
-      "card_text": "Breakfast briefing: Wall Street in retreat",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 11,
-      "title": "Wellington – do you want the good news or the bad news first?",
-      "url": "https://thespinoff.co.nz/society/08-12-2026/wellington-do-you-want-the-good-news-or-the-bad-news-first",
-      "source": "thespinoff.co.nz",
-      "card_text": "Wellington – do you want the good news or the bad news first?",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 12,
-      "title": "King Charles Joins Call for Safer AI Rules",
-      "url": "https://kiwikidsnews.co.nz/king-charles-joins-call-for-safer-ai-rules",
-      "source": "kiwikidsnews.co.nz",
-      "card_text": "King Charles Joins Call for Safer AI Rules",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 13,
-      "title": "West Papuan leaders agree on six-point ‘reconciliation and reunification’ deal in Vanuatu",
-      "url": "https://asiapacificreport.nz/2026/12/08/west-papuan-leaders-agree-on-six-point-reconciliation-and-reunification-deal-in-vanuatu",
-      "source": "asiapacificreport.nz",
-      "card_text": "West Papuan leaders agree on six-point ‘reconciliation and reunification’ deal in Vanuatu",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 14,
-      "title": "Japan commits TOP$65 million to upgrade Nukuʻalofa seawall and strengthen tsunami protection",
-      "url": "https://kanivatonga.co.nz/2026/12/japan-commits-top65-million-to-upgrade-nuku%ca%bbalofa-seawall-and-strengthen-tsunami-protection",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Japan commits TOP$65 million to upgrade Nukuʻalofa seawall and strengthen tsunami protection",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 18,
-      "title": "Canterbury mayors push back on rates-capping bill",
-      "url": "https://thepress.co.nz/nz-news/361130340/canterbury-mayors-push-back-rates-capping-bill",
-      "source": "thepress.co.nz",
-      "card_text": "Canterbury mayors push back on rates-capping bill",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 19,
-      "title": "MP travel perks: Unlimited taxpayer-funded domestic trips restored under new rules",
-      "url": "https://nzherald.co.nz/nz/mp-travel-perks-unlimited-taxpayer-funded-domestic-trips-restored-under-new-rules/MXAHC3RXJJHD3NJJV2PY43UHQ4",
-      "source": "nzherald.co.nz",
-      "card_text": "MP travel perks: Unlimited taxpayer-funded domestic trips restored under new rules",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 20,
-      "title": "Nick Smith is a ratepayer hero",
-      "url": "https://kiwiblog.co.nz/2026/12/nick_smith_is_a_ratepayer_hero.html",
-      "source": "kiwiblog.co.nz",
-      "card_text": "Nick Smith is a ratepayer hero Kiwiblog Today 7:00 am",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 21,
-      "title": "Full Show Podcast: 08 December 2026",
-      "url": "https://newstalkzb.co.nz/on-air/early-edition-with-ryan-bridge/audio/full-show-podcast-08-december-2026",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Full Show Podcast: 08 December 2026 Newstalk ZB Today 6:07 am",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 22,
-      "title": "Inland Revenue’s crypto probe uncovers extra $33m in tax owing",
-      "url": "https://newsroom.co.nz/2026/12/08/inland-revenues-crypto-probe-uncovers-an-additional-33m-in-tax-owing",
-      "source": "newsroom.co.nz",
-      "card_text": "Inland Revenue’s crypto probe uncovers extra $33m in tax owing",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 23,
-      "title": "New York Times buys Kiwi founded social media site for $610m",
-      "url": "https://thepress.co.nz/business/361130849/new-york-times-buys-kiwi-founded-social-media-site-610-million",
-      "source": "thepress.co.nz",
-      "card_text": "New York Times buys Kiwi founded social media site for $610m",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 24,
-      "title": "A Hollywood-worthy plot behind Kiwi film app’s US$330m sale",
-      "url": "https://stuff.co.nz/business/361068259/kiwi-founded-letterboxd-be-bought-new-york-times-us330m-deal",
-      "source": "stuff.co.nz",
-      "card_text": "A Hollywood-worthy plot behind Kiwi film app’s US$330m sale",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 25,
-      "title": "Retail power: The independents strike back as wholesale prices fall",
-      "url": "https://businessdesk.co.nz/energy/retail-power-the-independents-strike-back-as-wholesale-prices-fall/UIHMYYAVXZH6ZN3SV3YCRUYFEA",
-      "source": "businessdesk.co.nz",
-      "card_text": "Retail power: The independents strike back as wholesale prices fall",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 26,
-      "title": "Japan expands security ties with the Pacific Islands",
-      "url": "https://rnz.co.nz/news/pacific/3076263/japan-expands-security-ties-with-the-pacific-islands",
-      "source": "rnz.co.nz",
-      "card_text": "Japan expands security ties with the Pacific Islands",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 29,
-      "title": "No 1-ranked Silver Ferns headline Pool A in Netball World Cup draw",
-      "url": "https://odt.co.nz/sport/netball/no-1-ranked-silver-ferns-headline-pool-a-in-netball-world-cup-draw-jod9zp19",
-      "source": "odt.co.nz",
-      "card_text": "No 1-ranked Silver Ferns headline Pool A in Netball World Cup draw",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 30,
-      "title": "Retired rugby stars on post-footy mental, financial and physical battles",
-      "url": "https://nzherald.co.nz/nz/retired-rugby-stars-on-post-footy-mental-financial-and-physical-battles/premium/VGC3MPXFFFAOPEX5M5VN2R43PA",
-      "source": "nzherald.co.nz",
-      "card_text": "Retired rugby stars on post-footy mental, financial and physical battles",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 31,
-      "title": "Opportunity knocks: Black Caps batter’s chance to join the greats by starring in Australia",
-      "url": "https://thepress.co.nz/sport/361130281/rachin-ravindra-can-build-already-impressive-test-record-starring-australia-black-caps",
-      "source": "thepress.co.nz",
-      "card_text": "Opportunity knocks: Black Caps batter’s chance to join the greats by starring in Australia",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 32,
-      "title": "NZ Rugby’s main front of jersey sponsor leaving after six years",
-      "url": "https://stuff.co.nz/sport/361068247/nz-rugbys-main-front-jersey-sponsor-leaving-after-six-years",
-      "source": "stuff.co.nz",
-      "card_text": "NZ Rugby’s main front of jersey sponsor leaving after six years",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 33,
-      "title": "‘Absolutely outrageous’: ACC spend on external lawyers for reviews trebles, to $5.3m",
-      "url": "https://thepress.co.nz/nz-news/361128747/outrageous-acc-spending-external-lawyers-reviews-triples-5-million",
-      "source": "thepress.co.nz",
-      "card_text": "‘Absolutely outrageous’: ACC spend on external lawyers for reviews trebles, to $5.3m",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 34,
-      "title": "Property Insider: Southern Cross and Epsom residents strike agreement on $150m Brightside hospital expansion",
-      "url": "https://nzherald.co.nz/property/property-insider-southern-cross-and-epsom-residents-strike-agreement-on-150m-brightside-hospital-expansion/premium/TK6PY7TAVZE2XIR5WG3WKFQSZM",
-      "source": "nzherald.co.nz",
-      "card_text": "Property Insider: Southern Cross and Epsom residents strike agreement on $150m Brightside hospital expansion",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 35,
-      "title": "Need a repeat contraceptive pill? Here's how a pharmacist may be able to help",
-      "url": "https://stuff.co.nz/health/361066004/need-repeat-contraceptive-pill-heres-how-pharmacist-may-be-able-help",
-      "source": "stuff.co.nz",
-      "card_text": "Need a repeat contraceptive pill? Here's how a pharmacist may be able to help",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 125,
-      "title": "Canterbury council hasn't declined any dairy farming applications since rule change",
-      "url": "https://rnz.co.nz/news/environment/3076279/canterbury-council-hasn-t-declined-any-dairy-farming-applications-since-rule-change",
-      "source": "rnz.co.nz",
-      "card_text": "Canterbury council hasn't declined any dairy farming applications since rule change",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
-    },
-    {
-      "rank": 37,
-      "title": "‘Collateral damage’: fast-track panel pushes Santana to buy neighbouring properties",
-      "url": "https://odt.co.nz/otago/wanaka/collateral-damage-fast-track-panel-pushes-santana-to-buy-neighbouring-properties-uq3r91f2",
-      "source": "odt.co.nz",
-      "card_text": "‘Collateral damage’: fast-track panel pushes Santana to buy neighbouring properties",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 38,
-      "title": "Shane Jones: Caretaker Associate Finance Minister on Santana Minerals getting provisional fast track approval for gold mine in Otago",
-      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/shane-jones-caretaker-associate-finance-minister-on-santana-minerals-getting-provisional-fast-track-approval-for-gold-mine-in-otago",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Shane Jones: Caretaker Associate Finance Minister on Santana Minerals getting provisional fast track approval for gold mine in Otago",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 39,
-      "title": "AI used to write new $177m school tests",
-      "url": "https://newsroom.co.nz/2026/12/08/govt-confirms-use-of-ai-to-write-new-177m-school-tests",
-      "source": "newsroom.co.nz",
-      "card_text": "AI used to write new $177m school tests Teachers and principals raise alarms over ‘abysmal’ written texts, late reports and scrapped data as schools weigh the $177m Smart assessment rollout Newsroom Today 5:00 am Education",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 50,
-      "title": "Wellington ratepayers could face 11 percent rates hike",
-      "url": "https://rnz.co.nz/news/regions_wellington/3075805/wellington-ratepayers-could-face-11-percent-rates-hike",
-      "source": "rnz.co.nz",
-      "card_text": "Wellington ratepayers could face 11 percent rates hike",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 41,
-      "title": "NZTA withholds information over Auckland Transport’s dealings with beleaguered $1.36b national ticketing system",
-      "url": "https://thepress.co.nz/politics/361129733/nzta-withholding-information-over-ats-dealings-136b-national-ticketing-system",
-      "source": "thepress.co.nz",
-      "card_text": "NZTA withholds information over Auckland Transport’s dealings with beleaguered $1.36b national ticketing system",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 42,
-      "title": "Climate adaptation 'not really something that a council's balance sheet can do' - councillor",
-      "url": "https://rnz.co.nz/news/environment_climate/3076285/climate-adaptation-not-really-something-that-a-council-s-balance-sheet-can-do-councillor",
-      "source": "rnz.co.nz",
-      "card_text": "Climate adaptation 'not really something that a council's balance sheet can do' - councillor",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 43,
-      "title": "Shadow of the Guru: Chris Butler urged followers to give up to half their wealth to Science of Identity Foundation",
-      "url": "https://nzherald.co.nz/nz/shadow-of-the-guru-chris-butler-urged-followers-to-give-up-to-half-their-wealth-to-science-of-identity-foundation/K2G3ES6VWJE4PPZWGF7PLEXY44",
-      "source": "nzherald.co.nz",
-      "card_text": "Shadow of the Guru: Chris Butler urged followers to give up to half their wealth to Science of Identity Foundation",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 129,
-      "title": "Council narrowly approves Peninsula Connection ‘compromise’, cutting funding for 3.2km section",
-      "url": "https://odt.co.nz/news/dunedin/council-narrowly-approves-peninsula-connection-compromise-cutting-funding-for-32km-section-nz931671",
-      "source": "odt.co.nz",
-      "card_text": "Council narrowly approves Peninsula Connection ‘compromise’, cutting funding for 3.2km section",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "time_status": "confirmed_first_observed",
-      "last_seen_at_utc": "2026-12-08T19:46:15.732693+00:00"
-    },
-    {
-      "rank": 45,
-      "title": "StraitNZ sale part of Morgan Stanley asset sale from US$5.5b fund",
-      "url": "https://businessdesk.co.nz/infrastructure/straitnz-sale-part-of-morgan-stanley-asset-sale-from-us55b-fund/RPWNITBH3BGALGQB3IZAVNBGLY",
-      "source": "businessdesk.co.nz",
-      "card_text": "StraitNZ sale part of Morgan Stanley asset sale from US$5.5b fund",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 46,
-      "title": "Cook Islands government unveils $2.5m cost-of-living and fuel support package",
-      "url": "https://rnz.co.nz/news/pacific/3076462/cook-islands-government-unveils-2-point-5m-cost-of-living-and-fuel-support-package",
-      "source": "rnz.co.nz",
-      "card_text": "Cook Islands government unveils $2.5m cost-of-living and fuel support package",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 47,
-      "title": "What we know about New York subway killing of chef Liang Jie Cai",
-      "url": "https://bbc.co.uk/news/articles/cj5y175vxe9ko?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "What we know about New York subway killing of chef Liang Jie Cai",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 48,
-      "title": "Time to stress test online exams rather than making the tests stressful",
-      "url": "https://newsroom.co.nz/2026/12/08/time-to-stress-test-online-exams-rather-than-making-the-tests-stressful",
-      "source": "newsroom.co.nz",
-      "card_text": "Time to stress test online exams rather than making the tests stressful",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 49,
-      "title": "It was an idyllic country lane, locals say, until this man arrived",
-      "url": "https://stuff.co.nz/home-property/361066258/it-was-idyllic-country-lane-locals-say-until-man-arrived",
-      "source": "stuff.co.nz",
-      "card_text": "It was an idyllic country lane, locals say, until this man arrived",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 50,
-      "title": "The granny flat revolution that hasn’t quite happened",
-      "url": "https://thepress.co.nz/business/361121762/granny-flat-revolution-hasnt-quite-happened",
-      "source": "thepress.co.nz",
-      "card_text": "The granny flat revolution that hasn’t quite happened",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 57,
-      "title": "Risk of losing hoiho ‘forever’ prompts Opera to fundraise for improved facility",
-      "url": "https://odt.co.nz/news/dunedin/risk-of-losing-hoiho-forever-prompts-opera-to-fundraise-for-improved-facility-ticdujdu",
-      "source": "odt.co.nz",
-      "card_text": "Risk of losing hoiho ‘forever’ prompts Opera to fundraise for improved facility",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 58,
-      "title": "Mevo collapse: Fireseed Capital funding backtrack triggered administration",
-      "url": "https://businessdesk.co.nz/government/law-regulations/mevo-collapse-fireseed-capital-funding-backtrack-triggered-administration/3TOV5MY6NRDKRGOA2PVOZ4MSHU",
-      "source": "businessdesk.co.nz",
-      "card_text": "Mevo collapse: Fireseed Capital funding backtrack triggered administration",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 59,
-      "title": "Mayor hopes to keep rates rise under 10%",
-      "url": "https://odt.co.nz/news/dunedin/mayor-hopes-to-keep-rates-rise-under-10-x7iwvc00",
-      "source": "odt.co.nz",
-      "card_text": "Mayor hopes to keep rates rise under 10%",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 61,
-      "title": "Housing market: Residential property values fall in Auckland and Wellington, increase in Christchurch",
-      "url": "https://newstalkzb.co.nz/news/business/housing-market-residential-property-values-fall-in-auckland-and-wellington-increase-in-christchurch",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Housing market: Residential property values fall in Auckland and Wellington, increase in Christchurch",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 62,
-      "title": "Timeline of review into exam tech glitches revealed",
-      "url": "https://thepress.co.nz/nz-news/361129427/timeline-review-exam-tech-glitches-revealed",
-      "source": "thepress.co.nz",
-      "card_text": "Timeline of review into exam tech glitches revealed",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 66,
-      "title": "Germany's 'White Tiger' online predator sentenced to over nine years",
-      "url": "https://bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Germany's 'White Tiger' online predator sentenced to over nine years",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 69,
-      "title": "Curio Bay campground open for summer after delay and false start",
-      "url": "https://odt.co.nz/news/southland/curio-bay-campground-open-for-summer-after-delay-and-false-start-u4nfg8kl",
-      "source": "odt.co.nz",
-      "card_text": "Curio Bay campground open for summer after delay and false start",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 74,
-      "title": "OpenAI boss says US government wants closer ties with AI firms over security risks",
-      "url": "https://bbc.co.uk/news/articles/c60mdjxzvrero?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "OpenAI boss says US government wants closer ties with AI firms over security risks",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 76,
-      "title": "KiwiSaver 'panic switchers' missed out, Westpac says",
-      "url": "https://rnz.co.nz/news/personal-finance/3076297/kiwisaver-panic-switchers-missed-out-westpac-says",
-      "source": "rnz.co.nz",
-      "card_text": "KiwiSaver 'panic switchers' missed out, Westpac says",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 77,
-      "title": "Mystery pipe leaves authorities scratching their heads",
-      "url": "https://rnz.co.nz/news/regions_taranaki/3076286/mystery-pipe-leaves-authorities-scratching-their-heads",
-      "source": "rnz.co.nz",
-      "card_text": "Mystery pipe leaves authorities scratching their heads",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 78,
-      "title": "Anthony Goddard’s companies enter voluntary liquidation owing more than $2.58m",
-      "url": "https://nzherald.co.nz/bay-of-plenty-times/news/anthony-goddards-companies-enter-voluntary-liquidation-owing-more-than-258m/premium/BF4MGWHIIZDWNCKRXDHK25DGBI",
-      "source": "nzherald.co.nz",
-      "card_text": "Anthony Goddard’s companies enter voluntary liquidation owing more than $2.58m",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 79,
-      "title": "Balance of the sexes behind remarkable kākā comeback: Doc",
-      "url": "https://odt.co.nz/news/southland/balance-of-the-sexes-behind-remarkable-kaka-comeback-doc-e79qn5ui",
-      "source": "odt.co.nz",
-      "card_text": "Balance of the sexes behind remarkable kākā comeback: Doc",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 80,
-      "title": "Deans wraps up busy season with solid world short course champs",
-      "url": "https://odt.co.nz/sport/deans-wraps-up-busy-season-with-solid-world-short-course-champs-yz6887wm",
-      "source": "odt.co.nz",
-      "card_text": "Deans wraps up busy season with solid world short course champs",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 81,
-      "title": "Election 2026: How the public service can help parties during negotiations to form Government",
-      "url": "https://nzherald.co.nz/nz/politics/election-2026-how-the-public-service-can-help-parties-during-negotiations-to-form-government/premium/AAPJQTC6ZJALRJOYPJOGZHEP5A",
-      "source": "nzherald.co.nz",
-      "card_text": "Election 2026: How the public service can help parties during negotiations to form Government",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 82,
-      "title": "Inside the Government’s tech delivery drive",
-      "url": "https://businessdesk.co.nz/technology/inside-the-governments-tech-delivery-drive/GXSICTETZ5B2XDJBT6ZKJBTYFE",
-      "source": "businessdesk.co.nz",
-      "card_text": "Inside the Government’s tech delivery drive",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 83,
-      "title": "OCR: Fed hike could blunt any Reserve Bank of New Zealand lift of the battered NZ dollar",
-      "url": "https://businessdesk.co.nz/economy/ocr-fed-hike-could-blunt-any-reserve-bank-of-new-zealand-lift-of-the-battered-nz-dollar/TZ4HFGRVWVH4HGZ7OZM5CJ5FIM",
-      "source": "businessdesk.co.nz",
-      "card_text": "OCR: Fed hike could blunt any Reserve Bank of New Zealand lift of the battered NZ dollar",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 84,
-      "title": "Economists despair over frontrunners for finance minister",
-      "url": "https://newsroom.co.nz/2026/12/08/economists-despair-over-frontrunners-for-finance-minister",
-      "source": "newsroom.co.nz",
-      "card_text": "Economists despair over frontrunners for finance minister",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 85,
-      "title": "Supermarkets accused of ‘clipping the ticket’ with Christmas food appeals",
-      "url": "https://thepress.co.nz/nz-news/361129632/supermarkets-accused-clipping-ticket-christmas-food-appeals",
-      "source": "thepress.co.nz",
-      "card_text": "Supermarkets accused of ‘clipping the ticket’ with Christmas food appeals",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 86,
-      "title": "Parents fight school rezoning that would send kids across a state highway",
-      "url": "https://thepress.co.nz/nz-news/361129875/parents-fight-school-re-zoning-would-send-kids-across-state-highway",
-      "source": "thepress.co.nz",
-      "card_text": "Parents fight school rezoning that would send kids across a state highway",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 87,
-      "title": "Nigeria declared free of Ebola after 42-day monitoring period",
-      "url": "https://bbc.co.uk/news/articles/c8e39dwndrelo?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Nigeria declared free of Ebola after 42-day monitoring period",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 92,
-      "title": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
-      "url": "https://bbc.co.uk/news/articles/cmq5v9qpz638o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 93,
-      "title": "One of last WW2 Navajo Code Talkers dies",
-      "url": "https://bbc.co.uk/news/articles/cqvg20m43ld3o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "One of last WW2 Navajo Code Talkers dies",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 100,
-      "title": "South Africa's ports face fresh disruption after cyber threat",
-      "url": "https://bbc.co.uk/news/articles/c3y0x1q0yl8go?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "South Africa's ports face fresh disruption after cyber threat",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 103,
-      "title": "Senegal protesters demand easier access to EU visas after migrant boat tragedy",
-      "url": "https://bbc.co.uk/news/articles/crly59jz31y0o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Senegal protesters demand easier access to EU visas after migrant boat tragedy",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 111,
-      "title": "Mike Collins: NZ Rugby Chief Rugby Officer on the release of the All Blacks' 2027 schedule",
-      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/mike-collins-nz-rugby-chief-rugby-officer-on-the-release-of-the-all-blacks-2027-schedule",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Mike Collins: NZ Rugby Chief Rugby Officer on the release of the All Blacks' 2027 schedule",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 115,
-      "title": "‘Not a surprise’ Fletcher Building couldn’t sell residential division",
-      "url": "https://thepress.co.nz/business/361130318/not-surprise-fletcher-building-couldnt-sell-residential-division",
-      "source": "thepress.co.nz",
-      "card_text": "‘Not a surprise’ Fletcher Building couldn’t sell residential division",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 132,
-      "title": "Woman allegedly dragged out of Uber and assaulted by driver in Wellington",
-      "url": "https://stuff.co.nz/nz-news/361068077/woman-allegedly-dragged-out-uber-and-assaulted-driver-wellington",
-      "source": "stuff.co.nz",
-      "card_text": "Woman allegedly dragged out of Uber and assaulted by driver in Wellington",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 139,
-      "title": "South continues to buck trend as national house prices on track for fourth annual fall in five years",
-      "url": "https://odt.co.nz/business/south-continues-to-buck-trend-as-national-house-prices-on-track-for-fourth-annual-fall-in-five-years-v7p4i567",
-      "source": "odt.co.nz",
-      "card_text": "South continues to buck trend as national house prices on track for fourth annual fall in five years",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
-      "time_status": "confirmed_first_observed"
-    },
-    {
-      "rank": 140,
-      "title": "‘Just me being stupid’: Liam Lawson apologises for penalty",
-      "url": "https://stuff.co.nz/sport/361068044/liam-lawson-apologises-penalty-it-wont-dent-racing-bulls-party",
-      "source": "stuff.co.nz",
-      "card_text": "‘Just me being stupid’: Liam Lawson apologises for penalty",
-      "first_seen_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "discovered_at_utc": "2026-12-07T19:57:30.093000+00:00",
-      "last_seen_at_utc": "2026-12-08T06:53:58.319122+00:00",
       "time_status": "confirmed_first_observed"
     }
   ],
