@@ -8,9 +8,8 @@ on:
       - ".github/workflows/newsibly-radar.yml"
       - "tests/**"
   schedule:
-    # Run every 15 minutes. GitHub scheduled events are best-effort, so
-    # staggered triggers provide additional recovery opportunities.
-    - cron: "7,22,37,52 * * * *"
+    # Run every 6 hours. GitHub scheduled events are best-effort.
+    - cron: "7 */6 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -40,7 +39,7 @@ jobs:
           for name, data in defaults.items():
               path = Path(name)
               if not path.exists():
-                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
           PY
 
       - name: Set up Python
@@ -61,10 +60,10 @@ jobs:
         id: collect
         continue-on-error: true
         run: |
-          python newsibly_reader.py \
-            --limit 1000 \
-            --max-scroll-rounds 120 \
-            --stagnant-rounds 6 \
+          python newsibly_reader.py \\
+            --limit 1000 \\
+            --max-scroll-rounds 120 \\
+            --stagnant-rounds 6 \\
             --retries 3
 
       - name: Commit successful data and health heartbeat
