@@ -8,7 +8,10 @@ on:
       - ".github/workflows/newsibly-radar.yml"
       - "tests/**"
   schedule:
-    # Hourly at minute 37 UTC; GitHub scheduled events remain best-effort.
+    # Two staggered hourly triggers reduce the chance that one missed
+    # GitHub scheduled event leaves the collector stale for several hours.
+    # GitHub scheduled events remain best-effort.
+    - cron: "7 * * * *"
     - cron: "37 * * * *"
   workflow_dispatch: {}
 
