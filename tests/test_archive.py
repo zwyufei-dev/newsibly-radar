@@ -20,7 +20,7 @@ class NewsiblyStateTests(unittest.TestCase):
             url="https://newsibly.nz/?mode=latest",
         )
 
-    def test_published_date_controls_24h_archive_not_first_seen(self):
+    def test_first_seen_time_controls_24h_archive(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             args = self.args(root)
@@ -28,10 +28,10 @@ class NewsiblyStateTests(unittest.TestCase):
             recent = now - timedelta(hours=3)
             old = now - timedelta(hours=30)
             items = [
-                {"title": "A recently published article with a long title",
-                 "url": "https://example.com/recent", "published_at_utc": recent.isoformat()},
-                {"title": "An older article newly discovered with a long title",
-                 "url": "https://example.com/older", "published_at_utc": old.isoformat()},
+                {"title": "A recently discovered article with a long title",
+                 "url": "https://example.com/recent", "first_seen_at_utc": recent.isoformat()},
+                {"title": "An older discovered article with a long title",
+                 "url": "https://example.com/older", "first_seen_at_utc": old.isoformat()},
             ]
             update_state(items, now, args, [], "feed_stable_after_stagnant_rounds")
             archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
@@ -84,10 +84,50 @@ class NewsiblyStateTests(unittest.TestCase):
                 "rank": 1,
             }], now, args, [], "feed_stable_after_stagnant_rounds")
             archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            self.assertEqual(archive["count"], 0)
-            self.assertEqual(archive["uncertain_count"], 1)
-            self.assertEqual(archive["uncertain_items"][0]["time_status"], "publication_date_unknown")
+            self.assertEqual(archive["count"], 1)
+            self.assertEqual(archive["items"][0]["url"], "https://example.com/new-story")
+            self.assertEqual(archive["uncertain_count"], 0)
 
+
+
+    def test_similar_headline_with_different_url_is_one_story(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = self.args(root)
+            first = datetime(2026, 12, 8, 1, tzinfo=timezone.utc)
+            now = datetime(2026, 12, 8, 8, tzinfo=timezone.utc)
+            old = {
+                "title": "Council approves major Christchurch housing development",
+                "url": "https://example.com/first-version",
+                "first_seen_at_utc": first.isoformat(),
+                "last_seen_at_utc": first.isoformat(),
+            }
+            (root / "index.json").write_text(json.dumps({"items": [old]}), encoding="utf-8")
+            update_state([{
+                "title": "Council approves major Christchurch housing development!",
+                "url": "https://another.example/news-rewrite",
+                "rank": 1,
+            }], now, args, [], "feed_stable_after_stagnant_rounds")
+            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
+            self.assertEqual(index["count"], 1)
+            self.assertEqual(archive["count"], 1)
+            self.assertEqual(index["items"][0]["first_seen_at_utc"], first.isoformat())
+            self.assertEqual(index["items"][0]["url"], "https://example.com/first-version")
+            self.assertEqual(len(index["items"][0]["title_variants"]), 2)
+
+    def test_headline_similarity_helper(self):
+        from newsibly_reader import title_similarity
+        self.assertGreaterEqual(
+            title_similarity("Westpac payments fault hits businesses",
+                             "Westpac payments fault hits businesses!"),
+            0.90,
+        )
+        self.assertLess(
+            title_similarity("Westpac payments fault hits businesses",
+                             "Council approves new housing project"),
+            0.90,
+        )
 
     def test_unknown_legacy_snapshot_is_not_relabelled_as_new(self):
         with tempfile.TemporaryDirectory() as folder:
