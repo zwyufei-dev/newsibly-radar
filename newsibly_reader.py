@@ -302,7 +302,7 @@ def update_state(items, now, args, endpoints, stop_reason):
             # Preserve the first-seen URL/title as canonical identity, but
             # refresh useful current metadata without changing first-seen time.
             for key, value in item.items():
-                if key not in ("title", "title_variants", "first_seen_at_utc",
+                if key not in ("title", "title_variants", "url", "first_seen_at_utc",
                                "discovered_at_utc", "last_seen_at_utc",
                                "published_at_utc", "time_status"):
                     if value not in (None, ""):
@@ -352,7 +352,7 @@ def update_state(items, now, args, endpoints, stop_reason):
             new_count += 1
         if record is not None:
             record["last_seen_at_utc"] = stamp(now)
-            if parse_time(record.get("first_seen_at_utc")) is None:
+            if is_new and parse_time(record.get("first_seen_at_utc")) is None:
                 record["first_seen_at_utc"] = stamp(now)
                 record["discovered_at_utc"] = stamp(now)
 
