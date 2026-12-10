@@ -9,6 +9,7 @@ on:
       - "tests/**"
   schedule:
     # Run every 6 hours. GitHub scheduled events are best-effort.
+    # Keep this workflow file on the default branch so GitHub can register the schedule.
     - cron: "7 */6 * * *"
   workflow_dispatch: {}
 
