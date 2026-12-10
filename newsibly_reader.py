@@ -123,6 +123,49 @@ def enrich_published_dates(items, workers=12):
     return items
 
 
+def backfill_recent_unknown(records, now, max_age_hours=48, workers=12):
+    """Recheck only recently observed records whose original publication time is unknown."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    cutoff = now - timedelta(hours=max_age_hours)
+    candidates, seen_urls = [], set()
+    for record in records:
+        if parse_time(record.get("published_at_utc")) is not None:
+            continue
+        url = record.get("url")
+        if not url:
+            continue
+        key = normalize_url(url)
+        if key in seen_urls:
+            continue
+        observed = (parse_time(record.get("last_seen_at_utc"))
+                    or parse_time(record.get("first_seen_at_utc"))
+                    or parse_time(record.get("discovered_at_utc")))
+        if observed is None or observed < cutoff or observed > now:
+            continue
+        seen_urls.add(key)
+        candidates.append(dict(record))
+
+    resolved = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch_published_at, item["url"]): item for item in candidates}
+        for future in as_completed(futures):
+            item = futures[future]
+            try:
+                published = future.result()
+            except Exception:
+                published = None
+            item["published_at_utc"] = published
+            item["time_status"] = "published_time" if published else "unknown_publication_time"
+            if published:
+                resolved += 1
+    return candidates, {
+        "backfill_checked_count": len(candidates),
+        "backfill_resolved_count": resolved,
+        "backfill_remaining_count": len(candidates) - resolved,
+    }
+
+
 def normalize_url(url):
     p = urlparse(url.strip())
     query = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
@@ -337,8 +380,10 @@ def update_state(items, now, args, endpoints, stop_reason):
         last_candidates = [x for x in last_candidates if x is not None]
         if last_candidates:
             record["last_seen_at_utc"] = stamp(max(last_candidates))
-        record["published_at_utc"] = None
-        record["time_status"] = "first_seen_time"
+        published = (parse_time(item.get("published_at_utc"))
+                     or parse_time(record.get("published_at_utc")))
+        record["published_at_utc"] = stamp(published) if published else None
+        record["time_status"] = "published_time" if published else "unknown_publication_time"
         return record, is_new
 
     # Load historical records first so their original first-seen timestamps win.
@@ -373,16 +418,16 @@ def update_state(items, now, args, endpoints, stop_reason):
 
     archive = [
         x for x in history
-        if parse_time(x.get("first_seen_at_utc")) is not None
-        and cutoff <= parse_time(x.get("first_seen_at_utc")) <= now
+        if parse_time(x.get("published_at_utc")) is not None
+        and cutoff <= parse_time(x.get("published_at_utc")) <= now
     ]
     uncertain = [
         x for x in history
-        if parse_time(x.get("first_seen_at_utc")) is None
+        if parse_time(x.get("published_at_utc")) is None
         and parse_time(x.get("last_seen_at_utc")) is not None
-        and parse_time(x.get("last_seen_at_utc")) >= cutoff
+        and now - timedelta(hours=48) <= parse_time(x.get("last_seen_at_utc")) <= now
     ]
-    archive.sort(key=lambda x: x["first_seen_at_utc"], reverse=True)
+    archive.sort(key=lambda x: x["published_at_utc"], reverse=True)
     uncertain.sort(key=lambda x: x.get("last_seen_at_utc", ""), reverse=True)
 
     latest = {"source": "Newsibly", "feed_url": args.url, "mode": "latest50",
@@ -393,7 +438,7 @@ def update_state(items, now, args, endpoints, stop_reason):
              "deduplication": "normalized_headline_similarity",
              "title_similarity_threshold": TITLE_MATCH_THRESHOLD,
              "updated_at_utc": stamp(now), "count": len(history), "items": history}
-    archived = {"source": "Newsibly", "window": "rolling_24_hours_first_seen",
+    archived = {"source": "Newsibly", "window": "rolling_24_hours_published_at",
                 "deduplication": "normalized_headline_similarity",
                 "updated_at_utc": stamp(now), "count": len(archive),
                 "uncertain_count": len(uncertain), "items": archive,
@@ -427,7 +472,22 @@ def main():
     try:
         items, endpoints, reason = scrape(args.url, args.limit, args.max_scroll_rounds,
                                           args.stagnant_rounds, args.retries)
-        result = update_state(items, now_utc(), args, endpoints, reason)
+        run_time = now_utc()
+        # Resolve original publication timestamps for all newly scraped stories.
+        enrich_published_dates(items)
+        # Revisit only unknown stories observed in the last 48 hours; confirmed
+        # records and older unknown records are deliberately not fetched again.
+        old_archive = load_json(args.archive, {"items": [], "uncertain_items": []})
+        old_index = load_json(args.index, {"items": []})
+        old_latest = load_json(args.latest, {"items": []})
+        historical = (old_index.get("items", [])
+                      + old_archive.get("items", [])
+                      + old_archive.get("uncertain_items", [])
+                      + old_latest.get("items", []))
+        backfilled, backfill_stats = backfill_recent_unknown(historical, run_time)
+        result = update_state(items + backfilled, run_time, args, endpoints, reason)
+        result.update(backfill_stats)
+        save_json(args.health, result)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except Exception as exc:
         save_json(args.health, {"source": "Newsibly", "status": "failed",
