@@ -29,9 +29,11 @@ class NewsiblyStateTests(unittest.TestCase):
             old = now - timedelta(hours=30)
             items = [
                 {"title": "A recently discovered article with a long title",
-                 "url": "https://example.com/recent", "first_seen_at_utc": recent.isoformat()},
+                 "url": "https://example.com/recent", "first_seen_at_utc": recent.isoformat(),
+                 "published_at_utc": (now - timedelta(hours=2)).isoformat()},
                 {"title": "An older discovered article with a long title",
-                 "url": "https://example.com/older", "first_seen_at_utc": old.isoformat()},
+                 "url": "https://example.com/older", "first_seen_at_utc": old.isoformat(),
+                 "published_at_utc": (now - timedelta(hours=30)).isoformat()},
             ]
             update_state(items, now, args, [], "feed_stable_after_stagnant_rounds")
             archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
@@ -81,6 +83,7 @@ class NewsiblyStateTests(unittest.TestCase):
             update_state([{
                 "title": "A new story with a sufficiently long title",
                 "url": "https://example.com/new-story",
+                "published_at_utc": (now - timedelta(minutes=30)).isoformat(),
                 "rank": 1,
             }], now, args, [], "feed_stable_after_stagnant_rounds")
             archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
@@ -106,6 +109,7 @@ class NewsiblyStateTests(unittest.TestCase):
             update_state([{
                 "title": "Council approves major Christchurch housing development!",
                 "url": "https://another.example/news-rewrite",
+                "published_at_utc": (now - timedelta(hours=1)).isoformat(),
                 "rank": 1,
             }], now, args, [], "feed_stable_after_stagnant_rounds")
             index = json.loads((root / "index.json").read_text(encoding="utf-8"))
@@ -128,6 +132,46 @@ class NewsiblyStateTests(unittest.TestCase):
                              "Council approves new housing project"),
             0.90,
         )
+
+    def test_backfill_checks_recent_unknown_only_and_preserves_confirmed(self):
+        from unittest.mock import patch
+        from newsibly_reader import backfill_recent_unknown
+        now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+        records = [
+            {"title": "Recent unknown story title", "url": "https://example.com/recent",
+             "last_seen_at_utc": (now - timedelta(hours=10)).isoformat(),
+             "published_at_utc": None},
+            {"title": "Already confirmed story title", "url": "https://example.com/known",
+             "last_seen_at_utc": (now - timedelta(hours=3)).isoformat(),
+             "published_at_utc": (now - timedelta(hours=2)).isoformat()},
+            {"title": "Stale unknown story title", "url": "https://example.com/stale",
+             "last_seen_at_utc": (now - timedelta(hours=60)).isoformat(),
+             "published_at_utc": None},
+        ]
+        with patch("newsibly_reader.fetch_published_at",
+                   return_value=(now - timedelta(hours=8)).isoformat()) as fetch:
+            checked, stats = backfill_recent_unknown(records, now)
+        self.assertEqual(len(checked), 1)
+        self.assertEqual(checked[0]["url"], "https://example.com/recent")
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(stats["backfill_checked_count"], 1)
+        self.assertEqual(stats["backfill_resolved_count"], 1)
+        self.assertEqual(stats["backfill_remaining_count"], 0)
+
+    def test_backfill_failure_keeps_timestamp_unknown(self):
+        from unittest.mock import patch
+        from newsibly_reader import backfill_recent_unknown
+        now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+        records = [{
+            "title": "Recent unknown story title",
+            "url": "https://example.com/recent",
+            "last_seen_at_utc": (now - timedelta(hours=2)).isoformat(),
+            "published_at_utc": None,
+        }]
+        with patch("newsibly_reader.fetch_published_at", side_effect=RuntimeError("offline")):
+            checked, stats = backfill_recent_unknown(records, now)
+        self.assertIsNone(checked[0]["published_at_utc"])
+        self.assertEqual(stats["backfill_remaining_count"], 1)
 
     def test_unknown_legacy_snapshot_is_not_relabelled_as_new(self):
         with tempfile.TemporaryDirectory() as folder:

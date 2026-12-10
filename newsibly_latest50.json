@@ -2,361 +2,411 @@
   "source": "Newsibly",
   "feed_url": "https://newsibly.nz/?mode=latest",
   "mode": "latest50",
-  "retrieved_at_utc": "2026-12-09T19:55:47.267436+00:00",
+  "retrieved_at_utc": "2026-12-10T08:36:19.125433+00:00",
   "count": 50,
   "items": [
     {
       "rank": 1,
-      "title": "Conservation minister warned budget cuts risked local extinctions, irreversible loss",
-      "url": "https://newsroom.co.nz/2026/12/10/doc-warned-budget-cut-demands-risked-local-extinctions-irreversible-loss",
-      "source": "newsroom.co.nz",
-      "card_text": "Conservation minister warned budget cuts risked local extinctions, irreversible loss"
+      "title": "Fire and Emergency launches national response to fires across the country",
+      "url": "https://rnz.co.nz/news/emergencies_national/3148881/fire-and-emergency-launches-national-response-to-fires-across-the-country",
+      "source": "rnz.co.nz",
+      "card_text": "Fire and Emergency launches national response to fires across the country",
+      "published_at_utc": null
     },
     {
       "rank": 2,
-      "title": "Air NZ engine shuts down across Tasman, investigator finds issue in over 13,000 planes globally",
-      "url": "https://thepress.co.nz/nz-news/361130855/air-nz-engine-stops-11000m-above-tasman-sea-global-ramifications",
-      "source": "thepress.co.nz",
-      "card_text": "Air NZ engine shuts down across Tasman, investigator finds issue in over 13,000 planes globally"
+      "title": "Southern storm live updates: Canterbury fire contained as dangerous winds threaten tornadoes on West Coast",
+      "url": "https://nzherald.co.nz/nz/christchurch/southern-storm-live-updates-hundreds-of-lightning-strikes-winds-above-200kmh-and-more-rain-to-come/QF5BOUQLKFHV3MBOJFLEQOVHTE",
+      "source": "nzherald.co.nz",
+      "card_text": "Southern storm live updates: Canterbury fire contained as dangerous winds threaten tornadoes on West Coast",
+      "published_at_utc": "2026-12-10T07:15:20.331000+00:00"
     },
     {
       "rank": 3,
-      "title": "Councillors back $579m programme for South Dunedin flood protection",
-      "url": "https://odt.co.nz/news/dunedin/councillors-back-579m-programme-for-south-dunedin-flood-protection-yn5h3pe3",
-      "source": "odt.co.nz",
-      "card_text": "Councillors back $579m programme for South Dunedin flood protection"
+      "title": "Watch: Former police commissioner Andrew Coster linked to covert UK spying operation in NZ | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=bUQQlc8wR0c",
+      "source": "youtube.com",
+      "card_text": "Watch: Former police commissioner Andrew Coster linked to covert UK spying operation in NZ | Stuff.co.nz",
+      "published_at_utc": null
     },
     {
       "rank": 4,
-      "title": "‘Would we like to see more pass through to depositors? Yes, we would’",
-      "url": "https://interest.co.nz/personal-finance/141466/%E2%80%98higher-deposit-rates-would-just-improve-transmission-monetary-policy%E2%80%99",
-      "source": "interest.co.nz",
-      "card_text": "‘Would we like to see more pass through to depositors? Yes, we would’"
+      "title": "Fakafanua attends royal audience amid mounting questions over bridge land allegations",
+      "url": "https://kanivatonga.co.nz/2026/12/fakafanua-attends-royal-audience-amid-mounting-questions-over-bridge-land-allegations",
+      "source": "kanivatonga.co.nz",
+      "card_text": "Fakafanua attends royal audience amid mounting questions over bridge land allegations",
+      "published_at_utc": "2026-12-10T06:01:54+00:00"
     },
     {
       "rank": 5,
-      "title": "Tracing the victims of one of Russia's deadliest attacks on Ukraine",
-      "url": "https://bbc.co.uk/news/videos/c6x294k2jp8do?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Tracing the victims of one of Russia's deadliest attacks on Ukraine"
+      "title": "Convicted killer back in custody after armed police end four-day manhunt",
+      "url": "https://stuff.co.nz/nz-news/361069565/convicted-killer-back-custody-after-armed-police-end-four-day-manhunt",
+      "source": "stuff.co.nz",
+      "card_text": "Convicted killer back in custody after armed police end four-day manhunt",
+      "published_at_utc": "2026-12-10T01:46:12+00:00"
     },
     {
       "rank": 6,
-      "title": "The Victor Browns Bay investors seek $18m from developer Victor Jia",
-      "url": "https://businessdesk.co.nz/property/the-victor-browns-bay-investors-seek-18m-from-developer-victor-jia/Q6TBAP32AJH6DOGW5OPFJU3I7A",
-      "source": "businessdesk.co.nz",
-      "card_text": "The Victor Browns Bay investors seek $18m from developer Victor Jia"
+      "title": "Meanwhile, in Gaza, children are dying of hunger, cold and drowning",
+      "url": "https://asiapacificreport.nz/2026/12/10/meanwhile-in-gaza-children-are-dying-of-hunger-cold-and-drowning",
+      "source": "asiapacificreport.nz",
+      "card_text": "Meanwhile, in Gaza, children are dying of hunger, cold and drowning",
+      "published_at_utc": "2026-12-10T11:42:15+00:00"
     },
     {
       "rank": 7,
-      "title": "At the ICC, photojournalist Raffy Lerma confronts Rodrigo Duterte over horrors of the drug war",
-      "url": "https://asiapacificreport.nz/2026/12/10/at-the-icc-journalist-raffy-lerma-confronts-rodrigo-duterte-with-horrors-of-the-drug-war",
-      "source": "asiapacificreport.nz",
-      "card_text": "At the ICC, photojournalist Raffy Lerma confronts Rodrigo Duterte over horrors of the drug war"
+      "title": "CDC Data Centres to host national supercomputer Mahuika in Auckland",
+      "url": "https://reseller.co.nz/article/4258905/cdc-data-centres-to-host-national-supercomputer-mahuika-in-auckland.html",
+      "source": "reseller.co.nz",
+      "card_text": "CDC Data Centres to host national supercomputer Mahuika in Auckland",
+      "published_at_utc": "2026-12-09T15:29:13+00:00"
     },
     {
       "rank": 8,
-      "title": "Widow alleges Fakafanua disregarded land agreement with late father Tūtoatasi, questions financial motives behind bridge realignment",
-      "url": "https://kanivatonga.co.nz/2026/12/widow-alleges-fakafanua-disregarded-land-agreement-with-late-father-tutoatasi-questions-financial-motives-behind-bridge-realignment",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Widow alleges Fakafanua disregarded land agreement with late father Tūtoatasi, questions financial motives behind bridge realignment"
+      "title": "They came back every 30 minutes: Inside an attack on a crypto exchange",
+      "url": "https://interest.co.nz/technology/141480/eli-hylands-christchurch-crypto-brokerage-flow-crypto-nz-details-two-weeks-spent",
+      "source": "interest.co.nz",
+      "card_text": "They came back every 30 minutes: Inside an attack on a crypto exchange",
+      "published_at_utc": null
     },
     {
       "rank": 9,
-      "title": "Watch: Election 2026: TVNZ 1News Leaders Debate October 6 2026",
-      "url": "https://youtube.com/watch?v=2gNEyySgIXQ",
-      "source": "youtube.com",
-      "card_text": "Watch: Election 2026: TVNZ 1News Leaders Debate October 6 2026"
+      "title": "Morgan’s call for protection",
+      "url": "https://cambridgenews.nz/2026/12/morgans-call-for-protection",
+      "source": "cambridgenews.nz",
+      "card_text": "Morgan’s call for protection Waipā Māori ward councillor Dale-Maree Morgan is calling on her council to protect Māori representation by exploring every lawful option to retain committee voting rights and introducing mandatory Te Tiriti training. The councillor, whose seat... Cambridge News Today 6:00 pm Politics",
+      "published_at_utc": "2026-12-10T05:00:06+00:00"
     },
     {
       "rank": 10,
-      "title": "Kawarau Gorge Trail Opening",
-      "url": "https://whatsoninvers.nz/kawarau-gorge-trail-opening",
-      "source": "whatsoninvers.nz",
-      "card_text": "Kawarau Gorge Trail Opening The Grade 3 trail includes two suspension bridges, four bluff bridges and a 13km backcountry section with no easy exit in an emergency other than by helicopter. What's On Invers Yesterday Rural"
+      "title": "Political impact of enrolment changes on the 2026 election result are examined – but prisoners have escaped scrutiny",
+      "url": "https://pointofordernz.wordpress.com/2026/12/10/political-impact-of-enrolment-changes-on-the-2026-election-result-are-examined-but-prisoners-have-escaped-scrutiny",
+      "source": "pointofordernz.wordpress.com",
+      "card_text": "Political impact of enrolment changes on the 2026 election result are examined – but prisoners have escaped scrutiny",
+      "published_at_utc": "2026-12-10T03:06:03+00:00"
     },
     {
       "rank": 11,
-      "title": "'Not good enough': Greens criticise Opportunity's climate bottom line",
-      "url": "https://rnz.co.nz/news/politics/3130287/not-good-enough-greens-criticise-opportunity-s-climate-bottom-line",
-      "source": "rnz.co.nz",
-      "card_text": "'Not good enough': Greens criticise Opportunity's climate bottom line"
+      "title": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
+      "url": "https://bbc.co.uk/news/articles/c64gn0jqnp09o?at_campaign=rss&at_medium=RSS",
+      "source": "bbc.co.uk",
+      "card_text": "More kids on Instagram and TikTok than before Australia's social media ban, survey shows",
+      "published_at_utc": "2026-12-09T11:01:36.968000+00:00"
     },
     {
       "rank": 12,
-      "title": "Council unanimously backs $82m for South D work to correct investment ‘injustice’: Simms",
-      "url": "https://odt.co.nz/news/dunedin/council-unanimously-backs-82m-for-south-d-work-to-correct-investment-injustice-simms-o4oxf808",
-      "source": "odt.co.nz",
-      "card_text": "Council unanimously backs $82m for South D work to correct investment ‘injustice’: Simms"
+      "title": "US tech firm Merlin’s plan to wind down NZ operation puts Kerikeri autonomous test flights in doubt",
+      "url": "https://businessdesk.co.nz/news/us-tech-firm-merlins-plan-to-wind-down-nz-operation-puts-kerikeri-autonomous-test-flights-in-doubt/MXKUAZISLRBKNC5NS466BIDROU",
+      "source": "businessdesk.co.nz",
+      "card_text": "US tech firm Merlin’s plan to wind down NZ operation puts Kerikeri autonomous test flights in doubt",
+      "published_at_utc": "2026-12-10T00:11:01.429000+00:00"
     },
     {
       "rank": 13,
-      "title": "Taxpayer-funded pay for Dirty Politics strategist kept secret",
-      "url": "https://thepress.co.nz/politics/361130516/taxpayer-funded-pay-dirty-politics-strategist-kept-secret",
-      "source": "thepress.co.nz",
-      "card_text": "Taxpayer-funded pay for Dirty Politics strategist kept secret"
+      "title": "One Year Into the Social Media Ban",
+      "url": "https://goodoil.news/one-year-into-the-social-media-ban",
+      "source": "goodoil.news",
+      "card_text": "One Year Into the Social Media Ban A new study suggests most teens are still scrolling. The Good Oil Today 12:30 pm World",
+      "published_at_utc": "2026-12-09T23:30:00+00:00"
     },
     {
       "rank": 14,
-      "title": "Luxon blocked US critical minerals deal, says Jones",
-      "url": "https://newsroom.co.nz/2026/12/10/luxon-blocked-us-critical-minerals-deal-says-jones",
-      "source": "newsroom.co.nz",
-      "card_text": "Luxon blocked US critical minerals deal, says Jones"
+      "title": "Crown Law hacked in cyber attack, confidential legal advice accessed",
+      "url": "https://nzherald.co.nz/nz/crown-law-hacked-in-cyber-attack-confidential-legal-advice-accessed/VQVD4FTTCJAYDHRD3X75NJVXN4",
+      "source": "nzherald.co.nz",
+      "card_text": "Crown Law hacked in cyber attack, confidential legal advice accessed",
+      "published_at_utc": "2026-12-10T03:46:45.550000+00:00"
     },
     {
       "rank": 15,
-      "title": "Carter Holt Harvey set to cut about 70 more jobs at Kinleith mill",
-      "url": "https://nzherald.co.nz/rotorua-daily-post/news/carter-holt-harvey-set-to-cut-about-70-more-jobs-at-kinleith-mill/WKTTB3A6U5CYTCVBNO4ML7I5MU",
-      "source": "nzherald.co.nz",
-      "card_text": "Carter Holt Harvey set to cut about 70 more jobs at Kinleith mill"
+      "title": "Big step forward for coalition talks",
+      "url": "https://odt.co.nz/news/national/opportunity-and-national-building-good-relationship-mx0tobi1",
+      "source": "odt.co.nz",
+      "card_text": "Big step forward for coalition talks Otago Daily Times Today 3:18 pm",
+      "published_at_utc": "2026-12-10T02:18:45.170000+00:00"
     },
     {
       "rank": 16,
-      "title": "Only invest in bitcoin what you can 'afford to lose completely', experts warn",
-      "url": "https://rnz.co.nz/news/personal-finance/3131478/only-invest-in-bitcoin-what-you-can-afford-to-lose-completely-experts-warn",
+      "title": "Aucklanders get say on general rates as mayor's long-term plan proposal passes through debate",
+      "url": "https://rnz.co.nz/news/regions_auckland/3149065/aucklanders-get-say-on-general-rates-as-mayor-s-long-term-plan-proposal-passes-through-debate",
       "source": "rnz.co.nz",
-      "card_text": "Only invest in bitcoin what you can 'afford to lose completely', experts warn"
+      "card_text": "Aucklanders get say on general rates as mayor's long-term plan proposal passes through debate",
+      "published_at_utc": null
     },
     {
       "rank": 17,
-      "title": "Interest in NZ data centre development surges as Transpower fields inquiries covering 6,000MW in connections",
-      "url": "https://businessdesk.co.nz/energy/interest-in-nz-data-centre-development-surges-as-transpower-fields-inquiries-covering-6000mw-in-connections/HE2G5JSVD5FZDEAWOKD2MGLRVM",
-      "source": "businessdesk.co.nz",
-      "card_text": "Interest in NZ data centre development surges as Transpower fields inquiries covering 6,000MW in connections"
+      "title": "Woolworths extends member discounts to all as online services remain offline",
+      "url": "https://thepress.co.nz/business/361133141/woolworths-extends-member-discounts-all-loyalty-app-and-online-shopping-remain-offline",
+      "source": "thepress.co.nz",
+      "card_text": "Woolworths extends member discounts to all as online services remain offline",
+      "published_at_utc": null
     },
     {
       "rank": 18,
-      "title": "Russian military claims troops are closing in on a major Ukrainian city as Putin vows more advances",
-      "url": "https://stuff.co.nz/world-news/361069148/russia-hammers-2-ukrainian-regions-us-mediators-seek-pr",
-      "source": "stuff.co.nz",
-      "card_text": "Russian military claims troops are closing in on a major Ukrainian city as Putin vows more advances"
+      "title": "Households to get automatic power plan check-ups",
+      "url": "https://rnz.co.nz/news/personal-finance/3146232/households-to-get-automatic-power-plan-check-ups",
+      "source": "rnz.co.nz",
+      "card_text": "Households to get automatic power plan check-ups",
+      "published_at_utc": null
     },
     {
       "rank": 19,
-      "title": "Widow accuses Fakafanua of disregarding land agreement with late father Tūtoatasi and altering bridge route for financial gain",
-      "url": "https://kanivatonga.co.nz/2026/12/widow-accuses-fakafanua-of-disregarding-land-agreement-with-late-father-tutoatasi-and-altering-bridge-route-for-financial-gain",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Widow accuses Fakafanua of disregarding land agreement with late father Tūtoatasi and altering bridge route for financial gain"
+      "title": "Carolyn Young: Retail NZ CEO on the increase of high-profile cyber attacks impacting the retail sector",
+      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/carolyn-young-retail-nz-ceo-on-the-increase-of-high-profile-cyber-attacks-impacting-the-retail-sector",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Carolyn Young: Retail NZ CEO on the increase of high-profile cyber attacks impacting the retail sector",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 20,
-      "title": "Pacific’s nuclear-free treaty ‘more vital than ever’ on 40th anniversary, says Baron Waqa",
-      "url": "https://asiapacificreport.nz/2026/12/09/pacifics-nuclear-free-treaty-more-vital-than-ever-on-40th-anniversary-says-baron-waqa",
+      "title": "Fijian PM Rabuka disputes tax avoidance claims after confidential documents leak",
+      "url": "https://asiapacificreport.nz/2026/12/10/fijian-pm-rabuka-disputes-tax-avoidance-claims-after-confidential-documents-leak",
       "source": "asiapacificreport.nz",
-      "card_text": "Pacific’s nuclear-free treaty ‘more vital than ever’ on 40th anniversary, says Baron Waqa"
+      "card_text": "Fijian PM Rabuka disputes tax avoidance claims after confidential documents leak",
+      "published_at_utc": "2026-12-10T18:57:32+00:00"
     },
     {
       "rank": 21,
-      "title": "Former Man Utd and Tottenham star ends career after second on-field heart issue",
-      "url": "https://stuff.co.nz/sport/361069194/denmark-soccer-great-christian-eriksen-ends-career-34-aft",
-      "source": "stuff.co.nz",
-      "card_text": "Former Man Utd and Tottenham star ends career after second on-field heart issue"
+      "title": "Enda Brady: UK correspondent on Andrew Tate facing four more sexual offence charges",
+      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/enda-brady-uk-correspondent-on-andrew-tate-facing-four-more-sexual-offence-charges",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Enda Brady: UK correspondent on Andrew Tate facing four more sexual offence charges",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 22,
-      "title": "Stars to be axed as domestic comp looks set for five-team future",
-      "url": "https://odt.co.nz/sport/netball/stars-to-be-axed-as-domestic-comp-looks-set-for-five-team-future-u24o6jvp",
+      "title": "Australia calls for global response to wave of AI-fuelled hacks",
+      "url": "https://odt.co.nz/news/world/australia-calls-for-global-response-to-wave-of-ai-fuelled-hacks-m79jgr43",
       "source": "odt.co.nz",
-      "card_text": "Stars to be axed as domestic comp looks set for five-team future"
+      "card_text": "Australia calls for global response to wave of AI-fuelled hacks",
+      "published_at_utc": "2026-12-10T01:38:31.282000+00:00"
     },
     {
       "rank": 23,
-      "title": "'Run it straight' promoter eyes New Zealand return despite opposition",
-      "url": "https://rnz.co.nz/news/sport/3130288/run-it-straight-promoter-eyes-new-zealand-return-despite-opposition",
-      "source": "rnz.co.nz",
-      "card_text": "'Run it straight' promoter eyes New Zealand return despite opposition"
+      "title": "Australian media mogul pleads guilty to falsely imprisoning his wife, but escapes assault charges",
+      "url": "https://stuff.co.nz/world-news/361069606/antony-catalano-pleads-guilty-falsely-imprisoning-his-wife-escapes-assault-charges",
+      "source": "stuff.co.nz",
+      "card_text": "Australian media mogul pleads guilty to falsely imprisoning his wife, but escapes assault charges",
+      "published_at_utc": "2026-12-10T02:40:50+00:00"
     },
     {
       "rank": 24,
-      "title": "New Zealand’s international cyber security ranking ‘unacceptable’, Cabinet told, as attacks surge",
-      "url": "https://nzherald.co.nz/nz/politics/new-zealands-international-cyber-security-ranking-unacceptable-cabinet-told-as-attacks-surge/NEIKED5TAVAZRL3TSWSELZABBQ",
-      "source": "nzherald.co.nz",
-      "card_text": "New Zealand’s international cyber security ranking ‘unacceptable’, Cabinet told, as attacks surge"
+      "title": "Ben Goodale: Quantum Jump CEO on NZR's new partnership with Emirates",
+      "url": "https://newstalkzb.co.nz/on-air/sportstalk/audio/ben-goodale-quantum-jump-ceo-on-nzrs-new-partnership-with-emirates",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Ben Goodale: Quantum Jump CEO on NZR's new partnership with Emirates",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 25,
-      "title": "Rapid rise of AI quantum has alarm bells ringing",
-      "url": "https://newsroom.co.nz/2026/12/10/rapid-rise-of-ai-quantum-has-alarm-bells-ringing",
-      "source": "newsroom.co.nz",
-      "card_text": "Rapid rise of AI quantum has alarm bells ringing"
+      "title": "Former All Black Akira Ioane’s Japanese club investigating incident after assault video emerges",
+      "url": "https://nzherald.co.nz/sport/rugby/all-blacks/former-all-black-akira-ioanes-japanese-club-investigating-incident-after-assault-video-emerges/LFXG4WSDBVHUXEHVB4XW5PTC54",
+      "source": "nzherald.co.nz",
+      "card_text": "Former All Black Akira Ioane’s Japanese club investigating incident after assault video emerges",
+      "published_at_utc": "2026-12-10T06:32:26.409000+00:00"
     },
     {
       "rank": 26,
-      "title": "Waste of space: astronomer fears plan to launch million satellites will obscure southern skies",
-      "url": "https://odt.co.nz/news/dunedin/waste-of-space-astronomer-fears-plan-to-launch-1-million-satellites-will-obscure-southern-skies-jzew6xi1",
-      "source": "odt.co.nz",
-      "card_text": "Waste of space: astronomer fears plan to launch million satellites will obscure southern skies"
+      "title": "White Ferns beat Bangladesh by 64 runs on DLS after rain arrives in Nelson",
+      "url": "https://stuff.co.nz/sport/361068194/live-white-ferns-v-bangladesh-first-t20",
+      "source": "stuff.co.nz",
+      "card_text": "White Ferns beat Bangladesh by 64 runs on DLS after rain arrives in Nelson",
+      "published_at_utc": "2026-12-10T06:43:56+00:00"
     },
     {
       "rank": 27,
-      "title": "TikTok first company to be fined under Australia's social media ban",
-      "url": "https://bbc.co.uk/news/articles/c64gn0jqnp09o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "TikTok first company to be fined under Australia's social media ban"
+      "title": "Crown Law hacked late last month",
+      "url": "https://thepress.co.nz/nz-news/361133309/crown-law-hacked-late-last-month",
+      "source": "thepress.co.nz",
+      "card_text": "Crown Law hacked late last month The Press Today 6:51 pm",
+      "published_at_utc": null
     },
     {
       "rank": 28,
-      "title": "ACC cost-cutting pushing patients onto public surgery waiting lists, private hospitals group says",
-      "url": "https://rnz.co.nz/news/health/3130005/acc-cost-cutting-pushing-patients-onto-public-surgery-waiting-lists-private-hospitals-group-says",
-      "source": "rnz.co.nz",
-      "card_text": "ACC cost-cutting pushing patients onto public surgery waiting lists, private hospitals group says"
+      "title": "Jan Thornborough: former Cyber Security Centre cyber resilience head on the growing wave of high-profile cyber attacks",
+      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/jan-thornborough-former-cyber-security-centre-cyber-resilience-head-on-the-growing-wave-of-high-profile-cyber-attacks",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Jan Thornborough: former Cyber Security Centre cyber resilience head on the growing wave of high-profile cyber attacks",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 29,
-      "title": "Rotorua: New cafe Manaaki to open with access to mental health, wellbeing support",
-      "url": "https://nzherald.co.nz/rotorua-daily-post/news/rotorua-new-cafe-manaaki-to-open-with-access-to-mental-health-wellbeing-support/SQZECF3LBBCJJBICL7GEAP6RTY",
-      "source": "nzherald.co.nz",
-      "card_text": "Rotorua: New cafe Manaaki to open with access to mental health, wellbeing support"
+      "title": "Cyber chiefs issue urgent warning over ‘critical’ Microsoft flaw",
+      "url": "https://stuff.co.nz/business/361069444/cyber-chiefs-issue-urgent-warning-over-critical-microsoft-fl",
+      "source": "stuff.co.nz",
+      "card_text": "Cyber chiefs issue urgent warning over ‘critical’ Microsoft flaw",
+      "published_at_utc": "2026-12-09T22:43:07+00:00"
     },
     {
       "rank": 30,
-      "title": "Dunedin parents fear cell tower noise will trigger son’s epilepsy",
-      "url": "https://odt.co.nz/news/dunedin/dunedin-parents-fear-cell-tower-noise-will-trigger-sons-epilepsy-qcma2rx4",
-      "source": "odt.co.nz",
-      "card_text": "Dunedin parents fear cell tower noise will trigger son’s epilepsy"
+      "title": "Specialist paramedics win reprieve until coroner reports back on mosque attacks",
+      "url": "https://rnz.co.nz/news/health/3148812/specialist-paramedics-win-reprieve-until-coroner-reports-back-on-mosque-attacks",
+      "source": "rnz.co.nz",
+      "card_text": "Specialist paramedics win reprieve until coroner reports back on mosque attacks",
+      "published_at_utc": null
     },
     {
       "rank": 31,
-      "title": "Gynaecologist accused of unnecessary surgeries in Australia was subject of NZ complaint",
-      "url": "https://stuff.co.nz/nz-news/361069040/gynaecologist-accused-unnecessary-surgeries-australia-was-subject-nz-complaint",
-      "source": "stuff.co.nz",
-      "card_text": "Gynaecologist accused of unnecessary surgeries in Australia was subject of NZ complaint"
+      "title": "Chris Roberts: Private Surgical Hospitals Association CEO on the impact of ACC cost-cutting putting patients onto public surgery wait-lists",
+      "url": "https://newstalkzb.co.nz/on-air/heather-du-plessis-allan-drive/audio/chris-roberts-private-surgical-hospitals-association-ceo-on-the-impact-of-acc-cost-cutting-putting-patients-onto-public-surgery-wait-lists",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Chris Roberts: Private Surgical Hospitals Association CEO on the impact of ACC cost-cutting putting patients onto public surgery wait-lists",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 32,
-      "title": "Iran war, China security risks flagged in Cook Strait ferry briefings",
-      "url": "https://thepress.co.nz/politics/361130610/iran-war-china-security-risks-flagged-cook-strait-ferry-briefings",
-      "source": "thepress.co.nz",
-      "card_text": "Iran war, China security risks flagged in Cook Strait ferry briefings"
+      "title": "Watch: Gynecologist accused of removing reproductive organs unnecessarily | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=xwOHG8NdgBk",
+      "source": "youtube.com",
+      "card_text": "Watch: Gynecologist accused of removing reproductive organs unnecessarily | Stuff.co.nz",
+      "published_at_utc": null
     },
     {
       "rank": 33,
-      "title": "Operation Wainwright alleges 164 shell companies set up under names of illegal migrants or overseas citizens",
-      "url": "https://nzherald.co.nz/nz/operation-wainwright-alleges-164-shell-companies-set-up-under-names-of-illegal-migrants-or-overseas-citizens/premium/TNPNJANAVJCSDOHONOFQASNC3I",
-      "source": "nzherald.co.nz",
-      "card_text": "Operation Wainwright alleges 164 shell companies set up under names of illegal migrants or overseas citizens"
+      "title": "From challenging Western nursing standards in Tonga to shaping global healthcare: Tuʻipulotu awarded honorary doctorate",
+      "url": "https://kanivatonga.co.nz/2026/12/from-challenging-western-nursing-standards-in-tonga-to-shaping-global-healthcare-tu%ca%bbipulotu-awarded-honorary-doctorate",
+      "source": "kanivatonga.co.nz",
+      "card_text": "From challenging Western nursing standards in Tonga to shaping global healthcare: Tuʻipulotu awarded honorary doctorate",
+      "published_at_utc": "2026-12-10T06:50:20+00:00"
     },
     {
       "rank": 34,
-      "title": "Tokelau issues severe weather advisory as tropical cyclone threat looms",
-      "url": "https://rnz.co.nz/news/pacific/3131800/tokelau-issues-severe-weather-advisory-as-tropical-cyclone-threat-looms",
-      "source": "rnz.co.nz",
-      "card_text": "Tokelau issues severe weather advisory as tropical cyclone threat looms"
+      "title": "Auckland councillors agree on Long-term Plan with 135 job cuts and higher fees",
+      "url": "https://nzherald.co.nz/nz/auckland-councillors-agree-on-long-term-plan-with-135-job-cuts-and-higher-fees/ZFHHEDHBSZBEXKK7UXGTO3VVZ4",
+      "source": "nzherald.co.nz",
+      "card_text": "Auckland councillors agree on Long-term Plan with 135 job cuts and higher fees",
+      "published_at_utc": "2026-12-10T04:44:22.994000+00:00"
     },
     {
       "rank": 35,
-      "title": "‘Bank managers are pushing it’: Canterbury approaching 1 million cows",
-      "url": "https://thepress.co.nz/business/361129402/bank-managers-are-pushing-it-canterbury-approaching-1-million-cows",
-      "source": "thepress.co.nz",
-      "card_text": "‘Bank managers are pushing it’: Canterbury approaching 1 million cows"
+      "title": "Vehicle hitting power pole may have sparked devastating Swannanoa fire",
+      "url": "https://chrislynchmedia.com/news-items/vehicle-hitting-power-pole-may-have-sparked-devastating-swannanoa-fire",
+      "source": "chrislynchmedia.com",
+      "card_text": "Vehicle hitting power pole may have sparked devastating Swannanoa fire",
+      "published_at_utc": "2026-12-10T06:38:34+00:00"
     },
     {
       "rank": 36,
-      "title": "Road funding from government is a ‘pittance’, mayor says",
-      "url": "https://odt.co.nz/otago/road-funding-from-government-is-a-pittance-mayor-says-m4vuxiib",
-      "source": "odt.co.nz",
-      "card_text": "Road funding from government is a ‘pittance’, mayor says"
+      "title": "Convicted killer Bodi McKee arrested in Auckland after allegedly breaching bail",
+      "url": "https://newstalkzb.co.nz/news/national/convicted-killer-bodi-mckee-arrested-in-auckland-after-allegedly-breaching-bail",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Convicted killer Bodi McKee arrested in Auckland after allegedly breaching bail",
+      "published_at_utc": "2026-12-10T00:00:00+00:00"
     },
     {
       "rank": 37,
-      "title": "Treasury and NIFFCo clash over surplus capital claims",
-      "url": "https://businessdesk.co.nz/infrastructure/treasury-and-niffco-clash-over-surplus-capital-claims/XSHQEDKR2BE53LVL6DGMLQXJIQ",
-      "source": "businessdesk.co.nz",
-      "card_text": "Treasury and NIFFCo clash over surplus capital claims"
+      "title": "High winds tip trucks on Canterbury highway",
+      "url": "https://odt.co.nz/canterbury/north-canterbury/high-winds-tip-trucks-on-canterbury-highway-qlflmkg0",
+      "source": "odt.co.nz",
+      "card_text": "High winds tip trucks on Canterbury highway",
+      "published_at_utc": "2026-12-10T06:30:36.648000+00:00"
     },
     {
       "rank": 38,
-      "title": "Breakfast briefing: US economic data weakens further",
-      "url": "https://interest.co.nz/economy/141460/us-data-weakens-atlanta-feds-gdpnow-tracks-sharply-lower-canada-cuts-japan-and",
-      "source": "interest.co.nz",
-      "card_text": "Breakfast briefing: US economic data weakens further"
+      "title": "Fake refugee claims, alleged kidnap plot and stolen benefits court documents show",
+      "url": "https://rnz.co.nz/news/crime-and-justice/3148379/fake-refugee-claims-alleged-kidnap-plot-and-stolen-benefits-court-documents-show",
+      "source": "rnz.co.nz",
+      "card_text": "Fake refugee claims, alleged kidnap plot and stolen benefits court documents show",
+      "published_at_utc": null
     },
     {
       "rank": 39,
-      "title": "Kirsten Patterson: Institute of Directors Chief Executive on cyber security for businesses",
-      "url": "https://newstalkzb.co.nz/on-air/early-edition-with-ryan-bridge/audio/kirsten-patterson-institute-of-directors-chief-executive-on-cyber-security-for-businesses",
-      "source": "newstalkzb.co.nz",
-      "card_text": "Kirsten Patterson: Institute of Directors Chief Executive on cyber security for businesses"
+      "title": "Watch: Auckland blaze requires gear backup from 140km away due to aging fleet | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=Tzg9CASUTxY",
+      "source": "youtube.com",
+      "card_text": "Watch: Auckland blaze requires gear backup from 140km away due to aging fleet | Stuff.co.nz",
+      "published_at_utc": null
     },
     {
       "rank": 40,
-      "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
-      "url": "https://bbc.co.uk/news/articles/c54gn4yvp32jo?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party"
+      "title": "Quarry worries and Iran War fuel $5m Spring Creek stopbank blowout",
+      "url": "https://thepress.co.nz/nz-news/361132670/quarry-worries-and-iran-war-fuel-5m-spring-creek-stopbank-blowout",
+      "source": "thepress.co.nz",
+      "card_text": "Quarry worries and Iran War fuel $5m Spring Creek stopbank blowout",
+      "published_at_utc": null
     },
     {
       "rank": 41,
-      "title": "Opportunity offers Luxon a welcome ‘handbrake’ on coalition’s Treaty policies",
-      "url": "https://newsroom.co.nz/2026/12/10/opportunity-may-be-luxons-welcome-handbrake-on-coalitions-treaty-policies",
-      "source": "newsroom.co.nz",
-      "card_text": "Opportunity offers Luxon a welcome ‘handbrake’ on coalition’s Treaty policies"
+      "title": "What happened Thursday",
+      "url": "https://interest.co.nz/economy/141478/review-things-you-need-know-you-sign-thursday-ocr-fully-passed-through-mortgage",
+      "source": "interest.co.nz",
+      "card_text": "What happened Thursday A review of things you need to know before you sign off on Thursday; OCR fully passed through to mortgage clients, partially to savers, immigration rising, truckometer mixed, tourism up modestly, renewables rule, swaps dip, NZD dips, & more Interest Today 3:59 pm Business",
+      "published_at_utc": null
     },
     {
       "rank": 42,
-      "title": "The White Ferns who will usher in a new era after greats’ departures",
-      "url": "https://thepress.co.nz/sport/361130310/new-dawn-looms-white-ferns-first-home-series-legendary-trios-retirements",
-      "source": "thepress.co.nz",
-      "card_text": "The White Ferns who will usher in a new era after greats’ departures"
+      "title": "China supplies Tonga Police with drones and drug-detection equipment following earlier requests for anti-narcotics assistance",
+      "url": "https://kanivatonga.co.nz/2026/12/china-supplies-tonga-police-with-drones-and-drug-detection-equipment-following-earlier-requests-for-anti-narcotics-assistance",
+      "source": "kanivatonga.co.nz",
+      "card_text": "China supplies Tonga Police with drones and drug-detection equipment following earlier requests for anti-narcotics assistance",
+      "published_at_utc": "2026-12-10T02:30:35+00:00"
     },
     {
       "rank": 43,
-      "title": "Westpac payments meltdown empties business accounts as one worker is paid 54 times",
-      "url": "https://chrislynchmedia.com/news-items/westpac-payments-meltdown-empties-business-accounts-as-one-worker-is-paid-54-times",
-      "source": "chrislynchmedia.com",
-      "card_text": "Westpac payments meltdown empties business accounts as one worker is paid 54 times"
+      "title": "Why this super El Niño is raising new questions about our changing climate",
+      "url": "https://bbc.co.uk/news/articles/cv36g2y2pl0po?at_campaign=rss&at_medium=RSS",
+      "source": "bbc.co.uk",
+      "card_text": "Why this super El Niño is raising new questions about our changing climate",
+      "published_at_utc": "2026-12-10T00:27:23.842000+00:00"
     },
     {
       "rank": 44,
-      "title": "Haʻapai 13 MP arrested and remanded in custody on 16 electoral fraud charges",
-      "url": "https://kanivatonga.co.nz/2026/12/ha%ca%bbapai-13-mp-arrested-and-remanded-in-custody-on-16-electoral-fraud-charges",
-      "source": "kanivatonga.co.nz",
-      "card_text": "Haʻapai 13 MP arrested and remanded in custody on 16 electoral fraud charges"
+      "title": "Commerce Commission weighs broadband code amid calls for greater transparency",
+      "url": "https://reseller.co.nz/article/4258769/commerce-commission-weighs-broadband-code-amid-calls-for-greater-transparency.html",
+      "source": "reseller.co.nz",
+      "card_text": "Commerce Commission weighs broadband code amid calls for greater transparency",
+      "published_at_utc": "2026-12-09T09:50:27+00:00"
     },
     {
       "rank": 45,
-      "title": "Controversial NZ ‘free speech’ court fight to drag into next year",
-      "url": "https://asiapacificreport.nz/2026/12/09/controversial-nz-free-speech-court-fight-to-drag-into-the-new-year",
-      "source": "asiapacificreport.nz",
-      "card_text": "Controversial NZ ‘free speech’ court fight to drag into next year"
+      "title": "SOPI 2026: Huge Surge in Primary Export Returns",
+      "url": "https://ruralnewsgroup.co.nz/rural-news/rural-general-news/sopi-2026-huge-surge-in-primary-export-returns",
+      "source": "ruralnewsgroup.co.nz",
+      "card_text": "SOPI 2026: Huge Surge in Primary Export Returns",
+      "published_at_utc": null
     },
     {
       "rank": 46,
-      "title": "Ministry of Foreign Affairs and Trade, Woolworths suffer cyber incidents",
-      "url": "https://reseller.co.nz/article/4258311/ministry-of-foreign-affairs-and-trade-suffer-woolworths-cyber-incidents.html",
-      "source": "reseller.co.nz",
-      "card_text": "Ministry of Foreign Affairs and Trade, Woolworths suffer cyber incidents"
+      "title": "‘Hopes are not enough’: The climate ruling that could derail coalition talks",
+      "url": "https://newsroom.co.nz/2026/12/10/hope-is-not-a-plan-says-judge-in-climate-ruling-that-could-derail-coalition-talks",
+      "source": "newsroom.co.nz",
+      "card_text": "‘Hopes are not enough’: The climate ruling that could derail coalition talks",
+      "published_at_utc": "2026-12-09T16:00:00+00:00"
     },
     {
       "rank": 47,
-      "title": "Fossilflation Continues To Drive Interest Rates Higher",
-      "url": "https://scoop.co.nz/stories/PA2612/S00019/fossilflation-continues-to-drive-interest-rates-higher.htm",
-      "source": "scoop.co.nz",
-      "card_text": "Fossilflation Continues To Drive Interest Rates Higher"
+      "title": "Bridge cost fears aired",
+      "url": "https://cambridgenews.nz/2026/12/bridge-cost-fears-aired",
+      "source": "cambridgenews.nz",
+      "card_text": "Bridge cost fears aired Cambridge wants a new bridge to the mid-west of the central business district, but ratepayers do not want to pay up to $220 million for it. That’s the sentiment of 140 submitters who raised 708... Cambridge News Today 11:00 am Transport",
+      "published_at_utc": "2026-12-09T22:00:07+00:00"
     },
     {
       "rank": 48,
-      "title": "Check, clean, dry - Iwi ask visitors to protect lakes from invasive clams",
-      "url": "https://rnz.co.nz/news/te-ao-maori/3131477/check-clean-dry-iwi-ask-visitors-to-protect-lakes-from-invasive-clams",
-      "source": "rnz.co.nz",
-      "card_text": "Check, clean, dry - Iwi ask visitors to protect lakes from invasive clams"
+      "title": "Whakatōhea Mussels loses $7.7m as Crown cash keeps company afloat",
+      "url": "https://businessdesk.co.nz/news/whakatohea-mussels-loses-77m-as-crown-cash-keeps-company-afloat/QATWPRSZQBC4XJ6ISD5IK2HDZQ",
+      "source": "businessdesk.co.nz",
+      "card_text": "Whakatōhea Mussels loses $7.7m as Crown cash keeps company afloat",
+      "published_at_utc": "2026-12-09T21:01:55.471000+00:00"
     },
     {
       "rank": 49,
-      "title": "More households using heat pumps to cool homes in summer",
-      "url": "https://rnz.co.nz/news/environment/3129979/more-households-using-heat-pumps-to-cool-homes-in-summer",
-      "source": "rnz.co.nz",
-      "card_text": "More households using heat pumps to cool homes in summer"
+      "title": "Quick Hit: NZTA Spent $148m Planning a Crossing It No Longer Runs",
+      "url": "https://goodoil.news/quick-hit-nzta-spent-148m-planning-a-crossing-it-no-longer-runs",
+      "source": "goodoil.news",
+      "card_text": "Quick Hit: NZTA Spent $148m Planning a Crossing It No Longer Runs",
+      "published_at_utc": "2026-12-09T19:15:00+00:00"
     },
     {
       "rank": 50,
-      "title": "'You've been heard' - budget boost backed for South Dunedin stormwater upgrades",
-      "url": "https://rnz.co.nz/news/regions/3119886/you-ve-been-heard-budget-boost-backed-for-south-dunedin-stormwater-upgrades",
-      "source": "rnz.co.nz",
-      "card_text": "'You've been heard' - budget boost backed for South Dunedin stormwater upgrades"
+      "title": "Nelson flood review suggests automatic triggers for rescue teams",
+      "url": "https://thepress.co.nz/nz-news/361132659/flood-review-suggests-automatic-triggers-rescue-teams",
+      "source": "thepress.co.nz",
+      "card_text": "Nelson flood review suggests automatic triggers for rescue teams",
+      "published_at_utc": null
     }
   ],
-  "items_extracted_for_archive": 122,
+  "items_extracted_for_archive": 492,
   "json_endpoints_observed": [
     "https://newsibly.nz/api/home?stage=initial",
     "https://newsibly.nz/api/home?stage=next",
