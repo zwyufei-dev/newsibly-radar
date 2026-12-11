@@ -80,6 +80,37 @@ class NewsiblyStateTests(unittest.TestCase):
             parse_published_date(html), "2026-12-07T09:30:00+00:00"
         )
 
+    def test_publication_date_parser_supports_meta_microdata_and_generic_time(self):
+        from newsibly_reader import parse_published_date
+
+        cases = [
+            (
+                '<meta name="publishDate" content="2026-12-07T22:30:00+13:00">',
+                "2026-12-07T09:30:00+00:00",
+            ),
+            (
+                '<div itemprop="datePublished" content="2026-12-07T22:30:00+13:00"></div>',
+                "2026-12-07T09:30:00+00:00",
+            ),
+            (
+                '<article><time datetime="2026-12-07T22:30:00+13:00">Published</time></article>',
+                "2026-12-07T09:30:00+00:00",
+            ),
+            (
+                '<script>window.__DATA__ = {"publishedAt":"2026-12-07T22:30:00+13:00"};</script>',
+                "2026-12-07T09:30:00+00:00",
+            ),
+        ]
+        for html, expected in cases:
+            with self.subTest(html=html):
+                self.assertEqual(parse_published_date(html), expected)
+
+    def test_publication_date_parser_does_not_use_modified_time(self):
+        from newsibly_reader import parse_published_date
+
+        html = '<time class="article-updated" datetime="2026-12-07T22:30:00+13:00">Updated</time>'
+        self.assertIsNone(parse_published_date(html))
+
     def test_url_normalization_removes_tracking(self):
         self.assertEqual(
             normalize_url("https://EXAMPLE.com/story?id=7&utm_source=x#top"),
@@ -209,7 +240,7 @@ class NewsiblyStateTests(unittest.TestCase):
 
         with patch(
             "newsibly_reader.resolve_dates",
-            return_value=({"https://example.com/recent": (now - timedelta(hours=8)).isoformat()}, 0),
+            return_value=({"https://example.com/recent": (now - timedelta(hours=8)).isoformat()}, 0, {}),
         ) as fetch:
             stats = resolve_publication_times(registry, [], now, args)
 
@@ -235,7 +266,7 @@ class NewsiblyStateTests(unittest.TestCase):
 
         with patch(
             "newsibly_reader.resolve_dates",
-            return_value=({"https://example.com/recent": None}, 1),
+            return_value=({"https://example.com/recent": None}, 1, {}),
         ):
             stats = resolve_publication_times(registry, [], now, args)
 
