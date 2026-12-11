@@ -38,8 +38,16 @@ HEADERS = {
 IGNORED_TITLES = {"latest", "top stories", "my region", "search", "apply filter",
                   "clear filters", "raw feed", "home", "about", "login"}
 ARTICLE_PATHS = ("/article", "/news", "/story", "/stories")
-PUBLISHED_META_KEYS = ("article:published_time", "og:published_time", "parsely-pub-date",
-                       "datePublished", "dateCreated", "DC.date.issued", "pubdate")
+PUBLISHED_META_KEYS = {
+    "article:published_time", "og:published_time", "parsely-pub-date",
+    "datepublished", "datecreated", "dc.date.issued", "pubdate",
+    "publishdate", "publish_date", "publication_date", "dcterms.created",
+    "sailthru.date", "article:published", "date"
+}
+PUBLISHED_JSON_KEYS = {
+    "datepublished", "datecreated", "publishedat", "publishdate",
+    "publicationdate", "datepublishedoriginal"
+}
 
 # Headline matching
 TITLE_MATCH_THRESHOLD = 0.90
@@ -103,64 +111,118 @@ def normalize_url(url):
 # --------------------------------------------------------------------------
 # Publication date extraction
 # --------------------------------------------------------------------------
-def parse_published_date(html):
-    """Extract an original publication timestamp from article metadata."""
+def _parse_date_candidate(raw):
+    """Parse common ISO, RFC and publisher display-date formats."""
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        value = float(raw)
+        if value > 10_000_000_000:
+            value /= 1000
+        try:
+            return datetime.fromtimestamp(value, timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            return None
+    text = clean(str(raw))
+    if not text:
+        return None
+    dt = parse_time(text, NZ_TZ)
+    if dt is not None:
+        return dt
+    try:
+        parsed = parsedate_to_datetime(text)
+        if parsed and parsed.tzinfo:
+            return parsed.astimezone(timezone.utc)
+    except (TypeError, ValueError, IndexError, OverflowError):
+        pass
+    for fmt in (
+        "%d %B %Y %I:%M%p", "%d %B %Y %I:%M %p",
+        "%B %d, %Y %I:%M%p", "%B %d, %Y %I:%M %p",
+        "%d %b %Y %I:%M%p", "%d %b %Y %I:%M %p",
+        "%Y-%m-%d %H:%M", "%d %B %Y", "%B %d, %Y",
+        "%d %b %Y", "%b %d, %Y",
+    ):
+        try:
+            return datetime.strptime(text, fmt).replace(tzinfo=NZ_TZ).astimezone(timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+def parse_published_date(html, url=""):
+    """Extract original publication time from common publisher markup."""
     soup = BeautifulSoup(html, PARSER)
     candidates = []
 
-    meta = {}
+    # Explicit publication metadata; never use modified/updated metadata.
     for node in soup.find_all("meta"):
-        content = node.get("content")
+        content = node.get("content") or node.get("value")
         if not content:
             continue
-        for attr in ("property", "name", "itemprop"):
-            key = node.get(attr)
-            if key:
-                meta.setdefault(key.lower(), content)
-    for key in PUBLISHED_META_KEYS:
-        if meta.get(key.lower()):
-            candidates.append(meta[key.lower()])
+        keys = {str(node.get(attr, "")).strip().lower()
+                for attr in ("property", "name", "itemprop", "http-equiv")}
+        if keys & PUBLISHED_META_KEYS:
+            candidates.append(content)
 
+    # JSON-LD and embedded application state.
     def walk_jsonld(value):
         if isinstance(value, dict):
-            for key in ("datePublished", "dateCreated"):
-                if value.get(key):
-                    candidates.append(value[key])
-            for child in value.values():
+            for key, child in value.items():
+                normalized = str(key).replace("_", "").replace("-", "").lower()
+                if normalized in PUBLISHED_JSON_KEYS:
+                    candidates.append(child)
                 walk_jsonld(child)
         elif isinstance(value, list):
             for child in value:
                 walk_jsonld(child)
 
-    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
-        try:
-            walk_jsonld(json.loads(script.string or script.get_text()))
-        except (TypeError, ValueError):
+    for script in soup.find_all("script"):
+        script_text = script.string or script.get_text()
+        if not script_text:
             continue
+        if script.get("type", "").lower() == "application/ld+json":
+            try:
+                walk_jsonld(json.loads(script_text))
+            except (TypeError, ValueError):
+                pass
+        for match in re.finditer(
+            r"""["'](?:datePublished|dateCreated|publishedAt|publishDate|publicationDate)["']\s*:\s*["']([^"']{8,40})["']""",
+            script_text, re.IGNORECASE
+        ):
+            candidates.append(match.group(1))
 
+    # Microdata can be on meta, time, span or div.
+    for node in soup.find_all(attrs={"itemprop": re.compile(r"datePublished|dateCreated", re.I)}):
+        value = node.get("content") or node.get("datetime") or node.get("data-datetime")
+        if value:
+            candidates.append(value)
+        elif node.get_text(" ", strip=True):
+            candidates.append(node.get_text(" ", strip=True))
+
+    # Generic publication time; skip explicit modified/updated elements.
     for node in soup.find_all("time", attrs={"datetime": True}):
-        if node.get("itemprop") in ("datePublished", "dateCreated"):
-            candidates.append(node["datetime"])
+        marker = " ".join([
+            str(node.get("class", "")), str(node.get("id", "")),
+            str(node.parent.get("class", "") if node.parent else ""),
+            str(node.parent.get("id", "") if node.parent else ""),
+            str(node.get("itemprop", "")),
+        ]).lower()
+        if any(word in marker for word in ("modified", "updated", "comment", "review")):
+            continue
+        candidates.append(node["datetime"])
+
+    # Publisher data attributes.
+    for attr in ("data-published", "data-published-at"):
+        for node in soup.find_all(attrs={attr: True}):
+            candidates.append(node.get(attr))
 
     future_limit = now_utc() + timedelta(days=1)
     for raw in candidates:
-        if not isinstance(raw, str):
-            continue
-        # Naive timestamps on a NZ site are almost always NZ local time.
-        dt = parse_time(clean(raw), NZ_TZ)
-        if dt is None:
-            try:
-                dt = parsedate_to_datetime(raw)
-            except (TypeError, ValueError, IndexError, OverflowError):
-                continue
-            if dt is None or dt.tzinfo is None:
-                continue
-            dt = dt.astimezone(timezone.utc)
-        if dt > future_limit:  # obviously wrong metadata
+        dt = _parse_date_candidate(raw)
+        if dt is None or dt > future_limit:
             continue
         return stamp(dt)
     return None
-
 
 def fetch_published_at(url, timeout=12):
     """Return (published_iso_or_None, fetch_ok)."""
@@ -174,17 +236,17 @@ def fetch_published_at(url, timeout=12):
             html = raw.decode(charset, errors="replace")
         except LookupError:
             html = raw.decode("utf-8", errors="replace")
-        return parse_published_date(html), True
+        return parse_published_date(html, url), True
     except Exception as exc:
         logging.debug("Publication date unavailable for %s: %s", url, exc)
         return None, False
 
 
 def resolve_dates(urls, workers):
-    """Fetch publication dates concurrently. Returns ({url: iso|None}, failed_count)."""
-    results, failed = {}, 0
+    """Return dates, request failures, and successful-fetch/no-date counts by host."""
+    results, failed, no_date_by_source = {}, 0, defaultdict(int)
     if not urls:
-        return results, failed
+        return results, failed, {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_published_at, u): u for u in urls}
         for future in as_completed(futures):
@@ -194,8 +256,15 @@ def resolve_dates(urls, workers):
             except Exception:
                 published, ok = None, False
             results[url] = published
-            failed += 0 if ok else 1
-    return results, failed
+            if not ok:
+                failed += 1
+            elif not published:
+                host = urlparse(url).netloc.lower()
+                if host.startswith("www."):
+                    host = host[4:]
+                no_date_by_source[host or "unknown"] += 1
+    return results, failed, dict(sorted(no_date_by_source.items(),
+                                        key=lambda item: item[1], reverse=True))
 
 
 # --------------------------------------------------------------------------
@@ -527,7 +596,7 @@ def resolve_publication_times(registry, items, now, args):
     candidates = [r for _, r in candidates[:args.backfill_limit]]
 
     urls = sorted(need_urls | {r["url"] for r in candidates})
-    results, failed = resolve_dates(urls, args.workers)
+    results, failed, no_date_by_source = resolve_dates(urls, args.workers)
 
     for item in need:
         item["published_at_utc"] = results.get(item["url"])
@@ -545,6 +614,9 @@ def resolve_publication_times(registry, items, now, args):
         "date_fetch_skipped_known": cached,
         "date_fetch_attempted": len(urls),
         "date_fetch_failed": failed,
+        "date_parse_no_date": sum(no_date_by_source.values()),
+        "date_parse_no_date_by_source": no_date_by_source,
+        "date_fetch_success_with_date": sum(1 for value in results.values() if value),
         "backfill_checked_count": len(candidates),
         "backfill_resolved_count": resolved,
         "backfill_remaining_count": len(candidates) - resolved,
