@@ -280,7 +280,7 @@ def _thepress_body_text(value):
         node.decompose()
     paragraphs = []
     for node in soup.find_all(["p", "h2", "h3", "li", "blockquote"]):
-        text = clean(node.get_text(" ", strip=True))
+        text = re.sub(r"\\s+([,.;:!?])", r"\\1", clean(node.get_text(" ", strip=True)))
         if text and (not paragraphs or text != paragraphs[-1]):
             paragraphs.append(text)
     if not paragraphs:
