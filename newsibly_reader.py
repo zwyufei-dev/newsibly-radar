@@ -272,7 +272,7 @@ THEPRESS_STORY_CACHE = {}
 def _thepress_body_text(value):
     """Convert The Press' contentBody.body HTML into clean, paragraph-separated text."""
     if isinstance(value, list):
-        value = "\\n".join(str(part) for part in value)
+        value = "\n".join(str(part) for part in value)
     if not isinstance(value, str) or not value.strip():
         return ""
     soup = BeautifulSoup(value, PARSER)
@@ -286,7 +286,7 @@ def _thepress_body_text(value):
     if not paragraphs:
         text = clean(soup.get_text(" ", strip=True))
         return text
-    return "\\n\\n".join(paragraphs)
+    return "\n\n".join(paragraphs)
 
 
 def fetch_thepress_story(url, timeout=12):
