@@ -211,10 +211,20 @@ def parse_published_date(html, url=""):
             continue
         candidates.append(node["datetime"])
 
-    # Publisher data attributes.
-    for attr in ("data-published", "data-published-at"):
+    # Publisher data attributes, including common CMS variants.
+    for attr in ("data-published", "data-published-at", "data-pubdate", "data-date-published"):
         for node in soup.find_all(attrs={attr: True}):
             candidates.append(node.get(attr))
+
+    # Human-readable publication labels (do not use arbitrary dates elsewhere in the article).
+    labelled_date = re.search(
+        r"(?is)(?:published|posted|first published)\\s*[:：|–-]?\\s*"
+        r"((?:\\d{1,2}\\s+)?[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}"
+        r"(?:\\s+(?:at\\s+)?\\d{1,2}:\\d{2}\\s*(?:am|pm)?)?)",
+        soup.get_text(" ", strip=True)
+    )
+    if labelled_date:
+        candidates.append(labelled_date.group(1))
 
     future_limit = now_utc() + timedelta(days=1)
     for raw in candidates:
