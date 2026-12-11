@@ -322,14 +322,21 @@ def scrape(url, limit, rounds, stagnant_required, retries, block_assets=True):
 # JSON IO
 # --------------------------------------------------------------------------
 def load_json(path, default):
+    """Load state without silently replacing damaged history with empty data.
+
+    Missing files may use defaults (first run); unreadable or malformed
+    existing files must fail the run so the previous state is preserved.
+    """
     try:
         with Path(path).open(encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except FileNotFoundError:
         return default
-    except (OSError, json.JSONDecodeError):
-        logging.exception("Cannot read %s", path)
-        return default
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Cannot safely read state file {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"Invalid state file {path}: expected a JSON object")
+    return data
 
 
 def save_json(path, data, compact=False):
