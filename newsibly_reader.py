@@ -234,9 +234,51 @@ def parse_published_date(html, url=""):
         return stamp(dt)
     return None
 
+def is_youtube_url(url):
+    """YouTube URLs are intentionally excluded from publication-date fetching."""
+    host = (urlparse(url).hostname or "").lower()
+    return host == "youtu.be" or host == "youtube.com" or host.endswith(".youtube.com")
+
+
+def parse_thepress_api_date(payload, url):
+    """Extract The Press' original publication date from its story API payload."""
+    host = (urlparse(url).hostname or "").lower()
+    if host != "thepress.co.nz" and host != "www.thepress.co.nz":
+        return None
+    published = payload.get("publishedDate") if isinstance(payload, dict) else None
+    dt = _parse_date_candidate(published)
+    if dt is None:
+        return None
+    if dt > now_utc() + timedelta(days=1):
+        return None
+    return stamp(dt)
+
+
+def thepress_api_url(url):
+    """Build The Press story JSON endpoint from a canonical article URL."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host not in {"thepress.co.nz", "www.thepress.co.nz"}:
+        return None
+    match = re.search(r"/(\\d{6,})(?:/|$)", parsed.path)
+    if not match:
+        return None
+    return f"https://www.thepress.co.nz/api/v1.0/the-press/story/{match.group(1)}"
+
+
 def fetch_published_at(url, timeout=12):
     """Return (published_iso_or_None, fetch_ok)."""
     try:
+        api_url = thepress_api_url(url)
+        if api_url:
+            api_headers = dict(HEADERS)
+            api_headers["Accept"] = "application/json"
+            with urlopen(Request(api_url, headers=api_headers), timeout=timeout) as response:
+                if "json" not in response.headers.get("Content-Type", "").lower():
+                    return None, True
+                payload = json.loads(response.read(2_000_000).decode("utf-8", errors="replace"))
+            return parse_thepress_api_date(payload, url), True
+
         with urlopen(Request(url, headers=HEADERS), timeout=timeout) as response:
             if "html" not in response.headers.get("Content-Type", "").lower():
                 return None, True
@@ -580,8 +622,12 @@ def load_registry(args, now):
 
 def resolve_publication_times(registry, items, now, args):
     """Fetch dates only where needed: new stories + recent unknown records."""
-    need, cached = [], 0
+    need, cached, youtube_skipped = [], 0, set()
     for item in items:
+        item_url = item.get("url", "")
+        if is_youtube_url(item_url):
+            youtube_skipped.add(item_url)
+            continue
         record = registry.find(clean(item.get("title", "")))
         known = parse_time(record.get("published_at_utc")) if record else None
         if known is not None:  # already known -> no HTTP request
@@ -595,6 +641,9 @@ def resolve_publication_times(registry, items, now, args):
     candidates = []
     for record in registry.records:
         url = record.get("url")
+        if is_youtube_url(url or ""):
+            youtube_skipped.add(url)
+            continue
         if not url or url in need_urls or parse_time(record.get("published_at_utc")) is not None:
             continue
         observed = (parse_time(record.get("last_seen_at_utc"))
@@ -622,6 +671,7 @@ def resolve_publication_times(registry, items, now, args):
         logging.warning("%s/%s publication-date fetches failed", failed, len(urls))
     return {
         "date_fetch_skipped_known": cached,
+        "date_fetch_skipped_youtube": len(youtube_skipped),
         "date_fetch_attempted": len(urls),
         "date_fetch_failed": failed,
         "date_parse_no_date": sum(no_date_by_source.values()),
