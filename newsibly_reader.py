@@ -265,9 +265,8 @@ def _scrape_once(url, limit, rounds, stagnant_required, block_assets):
             response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
             if response and response.status >= 400:
                 raise RuntimeError("Newsibly HTTP " + str(response.status))
-            try:  # wait for the feed to render instead of a fixed 7s sleep
-                page.wait_for_function("document.querySelectorAll('a[href]').length >= 20",
-                                       timeout=15000)
+            try:  # Use locator waiting; string-based wait_for_function is blocked by site CSP.
+                page.locator("a[href]").nth(19).wait_for(state="attached", timeout=15000)
             except PlaywrightTimeout:
                 pass
             page.wait_for_timeout(1000)
@@ -287,12 +286,13 @@ def _scrape_once(url, limit, rounds, stagnant_required, block_assets):
                 if stagnant >= stagnant_required:
                     reason = "feed_stable_after_stagnant_rounds"
                     break
-                anchors = page.evaluate("document.querySelectorAll('a[href]').length")
-                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                try:  # continue as soon as new links appear
-                    page.wait_for_function(
-                        "n => document.querySelectorAll('a[href]').length > n",
-                        arg=anchors, timeout=2000)
+                anchors = page.locator("a[href]").count()
+                # Keyboard scrolling avoids evaluating JavaScript strings under strict CSP.
+                page.keyboard.press("End")
+                try:  # Wait for an additional link using a locator, not page JS evaluation.
+                    page.locator("a[href]").nth(anchors).wait_for(
+                        state="attached", timeout=2000
+                    )
                 except PlaywrightTimeout:
                     pass
                 page.wait_for_timeout(300)
