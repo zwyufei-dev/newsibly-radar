@@ -5,9 +5,17 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from newsibly_reader import normalize_url, update_state
+
+from newsibly_reader import (
+    Registry,
+    load_json,
+    normalize_url,
+    resolve_publication_times,
+    update_state,
+)
 
 
 class NewsiblyStateTests(unittest.TestCase):
@@ -18,33 +26,59 @@ class NewsiblyStateTests(unittest.TestCase):
             index=str(root / "index.json"),
             health=str(root / "health.json"),
             url="https://newsibly.nz/?mode=latest",
+            fuzzy_days=14,
+            backfill_hours=48,
+            backfill_limit=200,
+            workers=4,
         )
 
-    def test_first_seen_time_controls_24h_archive(self):
+    def registry(self, now):
+        return Registry(now - timedelta(days=14))
+
+    def read(self, path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def test_first_seen_and_publication_time_control_24h_archive(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             args = self.args(root)
             now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+            registry = self.registry(now)
             recent = now - timedelta(hours=3)
             old = now - timedelta(hours=30)
             items = [
-                {"title": "A recently discovered article with a long title",
-                 "url": "https://example.com/recent", "first_seen_at_utc": recent.isoformat(),
-                 "published_at_utc": (now - timedelta(hours=2)).isoformat()},
-                {"title": "An older discovered article with a long title",
-                 "url": "https://example.com/older", "first_seen_at_utc": old.isoformat(),
-                 "published_at_utc": (now - timedelta(hours=30)).isoformat()},
+                {
+                    "title": "A recently discovered article with a long title",
+                    "url": "https://example.com/recent",
+                    "first_seen_at_utc": recent.isoformat(),
+                    "published_at_utc": (now - timedelta(hours=2)).isoformat(),
+                },
+                {
+                    "title": "An older discovered article with a long title",
+                    "url": "https://example.com/older",
+                    "first_seen_at_utc": old.isoformat(),
+                    "published_at_utc": (now - timedelta(hours=30)).isoformat(),
+                },
             ]
-            update_state(items, now, args, [], "feed_stable_after_stagnant_rounds")
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
+            result = update_state(
+                registry, items, now, args, [], "feed_stable_after_stagnant_rounds", {}
+            )
+            archive = self.read(root / "archive.json")
             self.assertEqual(archive["count"], 1)
             self.assertEqual(archive["items"][0]["url"], "https://example.com/recent")
             self.assertEqual(archive["uncertain_count"], 0)
+            self.assertEqual(result["archive24h_count"], 1)
 
     def test_publication_metadata_extraction(self):
         from newsibly_reader import parse_published_date
-        html = '<html><head><meta property="article:published_time" content="2026-12-07T22:30:00+13:00"></head></html>'
-        self.assertEqual(parse_published_date(html), "2026-12-07T09:30:00+00:00")
+
+        html = (
+            '<html><head><meta property="article:published_time" '
+            'content="2026-12-07T22:30:00+13:00"></head></html>'
+        )
+        self.assertEqual(
+            parse_published_date(html), "2026-12-07T09:30:00+00:00"
+        )
 
     def test_url_normalization_removes_tracking(self):
         self.assertEqual(
@@ -65,12 +99,14 @@ class NewsiblyStateTests(unittest.TestCase):
                 "discovered_at_utc": old.isoformat(),
                 "last_seen_at_utc": old.isoformat(),
             }
-            (root / "archive.json").write_text(
-                json.dumps({"items": [old_record]}), encoding="utf-8"
+            registry = self.registry(now)
+            registry.add(old_record, trusted=True)
+            update_state(
+                registry, [dict(old_record, rank=1)], now, args, [],
+                "feed_stable_after_stagnant_rounds", {}
             )
-            update_state([dict(old_record, rank=1)], now, args, [], "feed_stable_after_stagnant_rounds")
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+            archive = self.read(root / "archive.json")
+            index = self.read(root / "index.json")
             self.assertEqual(archive["count"], 0)
             self.assertEqual(index["count"], 1)
             self.assertEqual(index["items"][0]["first_seen_at_utc"], old.isoformat())
@@ -80,98 +116,132 @@ class NewsiblyStateTests(unittest.TestCase):
             root = Path(folder)
             args = self.args(root)
             now = datetime(2026, 12, 8, tzinfo=timezone.utc)
-            update_state([{
-                "title": "A new story with a sufficiently long title",
-                "url": "https://example.com/new-story",
-                "published_at_utc": (now - timedelta(minutes=30)).isoformat(),
-                "rank": 1,
-            }], now, args, [], "feed_stable_after_stagnant_rounds")
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
+            registry = self.registry(now)
+            update_state(
+                registry,
+                [{
+                    "title": "A new story with a sufficiently long title",
+                    "url": "https://example.com/new-story",
+                    "published_at_utc": (now - timedelta(minutes=30)).isoformat(),
+                    "rank": 1,
+                }],
+                now, args, [], "feed_stable_after_stagnant_rounds", {}
+            )
+            archive = self.read(root / "archive.json")
             self.assertEqual(archive["count"], 1)
             self.assertEqual(archive["items"][0]["url"], "https://example.com/new-story")
             self.assertEqual(archive["uncertain_count"], 0)
 
-
-
     def test_similar_headline_with_different_url_is_one_story(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            args = self.args(root)
-            first = datetime(2026, 12, 8, 1, tzinfo=timezone.utc)
-            now = datetime(2026, 12, 8, 8, tzinfo=timezone.utc)
-            old = {
-                "title": "Council approves major Christchurch housing development",
-                "url": "https://example.com/first-version",
-                "first_seen_at_utc": first.isoformat(),
-                "last_seen_at_utc": first.isoformat(),
-            }
-            (root / "index.json").write_text(json.dumps({"items": [old]}), encoding="utf-8")
-            update_state([{
-                "title": "Council approves major Christchurch housing development!",
-                "url": "https://another.example/news-rewrite",
-                "published_at_utc": (now - timedelta(hours=1)).isoformat(),
-                "rank": 1,
-            }], now, args, [], "feed_stable_after_stagnant_rounds")
-            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            self.assertEqual(index["count"], 1)
-            self.assertEqual(archive["count"], 1)
-            self.assertEqual(index["items"][0]["first_seen_at_utc"], first.isoformat())
-            self.assertEqual(index["items"][0]["url"], "https://example.com/first-version")
-            self.assertEqual(len(index["items"][0]["title_variants"]), 2)
+        now = datetime(2026, 12, 8, 8, tzinfo=timezone.utc)
+        first = datetime(2026, 12, 8, 1, tzinfo=timezone.utc)
+        registry = self.registry(now)
+        registry.add({
+            "title": "Council approves major Christchurch housing development",
+            "url": "https://example.com/first-version",
+            "first_seen_at_utc": first.isoformat(),
+            "last_seen_at_utc": first.isoformat(),
+        }, trusted=True)
 
-    def test_headline_similarity_helper(self):
-        from newsibly_reader import title_similarity
-        self.assertGreaterEqual(
-            title_similarity("Westpac payments fault hits businesses",
-                             "Westpac payments fault hits businesses!"),
-            0.90,
+        match = registry.find(
+            "Council approves major Christchurch housing development!"
         )
-        self.assertLess(
-            title_similarity("Westpac payments fault hits businesses",
-                             "Council approves new housing project"),
-            0.90,
+        self.assertIsNotNone(match)
+        merged, is_new = registry.add({
+            "title": "Council approves major Christchurch housing development!",
+            "url": "https://another.example/news-rewrite",
+            "published_at_utc": (now - timedelta(hours=1)).isoformat(),
+            "rank": 1,
+        }, observed=now)
+        self.assertFalse(is_new)
+        self.assertEqual(merged["url"], "https://example.com/first-version")
+        self.assertIn("https://another.example/news-rewrite", merged["url_variants"])
+        self.assertEqual(len(merged["title_variants"]), 2)
+        self.assertEqual(merged["first_seen_at_utc"], first.isoformat())
+
+    def test_registry_similarity_threshold_and_number_guard(self):
+        now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+        registry = self.registry(now)
+        registry.add({
+            "title": "Westpac payments fault hits businesses",
+            "url": "https://example.com/westpac",
+            "first_seen_at_utc": now.isoformat(),
+            "last_seen_at_utc": now.isoformat(),
+        }, trusted=True)
+        self.assertIsNotNone(
+            registry.find("Westpac payments fault hits businesses!")
+        )
+        self.assertIsNone(
+            registry.find("Council approves new housing project")
+        )
+        registry.add({
+            "title": "Council approves 12 new homes in Christchurch",
+            "url": "https://example.com/homes-12",
+            "first_seen_at_utc": now.isoformat(),
+            "last_seen_at_utc": now.isoformat(),
+        }, trusted=True)
+        self.assertIsNone(
+            registry.find("Council approves 13 new homes in Christchurch")
         )
 
     def test_backfill_checks_recent_unknown_only_and_preserves_confirmed(self):
-        from unittest.mock import patch
-        from newsibly_reader import backfill_recent_unknown
         now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
-        records = [
-            {"title": "Recent unknown story title", "url": "https://example.com/recent",
-             "last_seen_at_utc": (now - timedelta(hours=10)).isoformat(),
-             "published_at_utc": None},
-            {"title": "Already confirmed story title", "url": "https://example.com/known",
-             "last_seen_at_utc": (now - timedelta(hours=3)).isoformat(),
-             "published_at_utc": (now - timedelta(hours=2)).isoformat()},
-            {"title": "Stale unknown story title", "url": "https://example.com/stale",
-             "last_seen_at_utc": (now - timedelta(hours=60)).isoformat(),
-             "published_at_utc": None},
-        ]
-        with patch("newsibly_reader.fetch_published_at",
-                   return_value=(now - timedelta(hours=8)).isoformat()) as fetch:
-            checked, stats = backfill_recent_unknown(records, now)
-        self.assertEqual(len(checked), 1)
-        self.assertEqual(checked[0]["url"], "https://example.com/recent")
+        registry = self.registry(now)
+        registry.add({
+            "title": "Recent unknown story title",
+            "url": "https://example.com/recent",
+            "last_seen_at_utc": (now - timedelta(hours=10)).isoformat(),
+            "published_at_utc": None,
+        }, trusted=True)
+        registry.add({
+            "title": "Already confirmed story title",
+            "url": "https://example.com/known",
+            "last_seen_at_utc": (now - timedelta(hours=3)).isoformat(),
+            "published_at_utc": (now - timedelta(hours=2)).isoformat(),
+        }, trusted=True)
+        registry.add({
+            "title": "Stale unknown story title",
+            "url": "https://example.com/stale",
+            "last_seen_at_utc": (now - timedelta(hours=60)).isoformat(),
+            "published_at_utc": None,
+        }, trusted=True)
+        args = SimpleNamespace(backfill_hours=48, backfill_limit=200, workers=4)
+
+        with patch(
+            "newsibly_reader.resolve_dates",
+            return_value=({"https://example.com/recent": (now - timedelta(hours=8)).isoformat()}, 0),
+        ) as fetch:
+            stats = resolve_publication_times(registry, [], now, args)
+
         self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(fetch.call_args.args[0], ["https://example.com/recent"])
         self.assertEqual(stats["backfill_checked_count"], 1)
         self.assertEqual(stats["backfill_resolved_count"], 1)
         self.assertEqual(stats["backfill_remaining_count"], 0)
+        self.assertIsNotNone(registry.find("Recent unknown story title")["published_at_utc"])
+        self.assertIsNotNone(registry.find("Already confirmed story title")["published_at_utc"])
+        self.assertIsNone(registry.find("Stale unknown story title")["published_at_utc"])
 
     def test_backfill_failure_keeps_timestamp_unknown(self):
-        from unittest.mock import patch
-        from newsibly_reader import backfill_recent_unknown
         now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
-        records = [{
+        registry = self.registry(now)
+        record, _ = registry.add({
             "title": "Recent unknown story title",
             "url": "https://example.com/recent",
             "last_seen_at_utc": (now - timedelta(hours=2)).isoformat(),
             "published_at_utc": None,
-        }]
-        with patch("newsibly_reader.fetch_published_at", side_effect=RuntimeError("offline")):
-            checked, stats = backfill_recent_unknown(records, now)
-        self.assertIsNone(checked[0]["published_at_utc"])
+        }, trusted=True)
+        args = SimpleNamespace(backfill_hours=48, backfill_limit=200, workers=4)
+
+        with patch(
+            "newsibly_reader.resolve_dates",
+            return_value=({"https://example.com/recent": None}, 1),
+        ):
+            stats = resolve_publication_times(registry, [], now, args)
+
+        self.assertIsNone(record["published_at_utc"])
         self.assertEqual(stats["backfill_remaining_count"], 1)
+        self.assertEqual(stats["date_fetch_failed"], 1)
 
     def test_unknown_legacy_snapshot_is_not_relabelled_as_new(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -186,17 +256,34 @@ class NewsiblyStateTests(unittest.TestCase):
                 "last_seen_at_utc": (now - timedelta(hours=2)).isoformat(),
                 "time_status": "unknown_legacy",
             }
-            (root / "index.json").write_text(
-                json.dumps({"items": [legacy]}), encoding="utf-8"
+            registry = self.registry(now)
+            registry.add(legacy, trusted=True)
+            result = update_state(
+                registry, [dict(legacy, rank=1)], now, args, [],
+                "feed_stable_after_stagnant_rounds", {}
             )
-            result = update_state([dict(legacy, rank=1)], now, args, [], "feed_stable_after_stagnant_rounds")
-            archive = json.loads((root / "archive.json").read_text(encoding="utf-8"))
-            index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+            archive = self.read(root / "archive.json")
+            index = self.read(root / "index.json")
             self.assertEqual(result["newly_discovered_this_run"], 0)
             self.assertEqual(archive["count"], 0)
             self.assertEqual(archive["uncertain_count"], 1)
             self.assertIsNone(index["items"][0]["first_seen_at_utc"])
 
+    def test_load_json_uses_default_only_for_missing_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            missing = Path(folder) / "missing.json"
+            self.assertEqual(load_json(missing, {"items": []}), {"items": []})
+            broken = Path(folder) / "broken.json"
+            broken.write_text("{broken", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                load_json(broken, {"items": []})
+
+    def test_load_json_rejects_non_object_state(self):
+        with tempfile.TemporaryDirectory() as folder:
+            invalid = Path(folder) / "array.json"
+            invalid.write_text("[]", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                load_json(invalid, {})
 
 
 if __name__ == "__main__":
