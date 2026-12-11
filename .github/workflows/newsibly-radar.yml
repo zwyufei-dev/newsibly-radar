@@ -8,8 +8,7 @@ on:
       - ".github/workflows/newsibly-radar.yml"
       - "tests/**"
   schedule:
-    # Run every 6 hours. GitHub scheduled events are best-effort.
-    # Keep this workflow file on the default branch so GitHub can register the schedule.
+    # Every 6 hours (best-effort). Use "7 * * * *" for hourly.
     - cron: "7 */6 * * *"
   workflow_dispatch: {}
 
@@ -20,6 +19,9 @@ concurrency:
   group: newsibly-radar-collector
   cancel-in-progress: false
 
+env:
+  PYTHONUNBUFFERED: "1"
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -27,21 +29,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Initialize state files
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          defaults = {
-              "newsibly_seen_index.json": {"source": "Newsibly", "retention": "365_days", "count": 0, "items": []},
-              "newsibly_health.json": {"source": "Newsibly", "status": "not_run"},
-          }
-          for name, data in defaults.items():
-              path = Path(name)
-              if not path.exists():
-                  path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-          PY
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,36 +38,62 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install playwright beautifulsoup4
-          playwright install --with-deps chromium
+          pip install playwright beautifulsoup4 lxml
+          echo "PW_VERSION=$(pip show playwright | awk '/^Version/{print $2}')" >> "$GITHUB_ENV"
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PW_VERSION }}
+
+      - name: Install Chromium
+        run: playwright install --with-deps chromium
+
+      # Tests gate code changes only; a failing test must not stop scheduled data collection.
       - name: Run unit tests
+        if: github.event_name != 'schedule' && hashFiles('tests/**') != ''
         run: python -m unittest discover -s tests -v
 
       - name: Collect Newsibly feed
         id: collect
         continue-on-error: true
-        run: |
-          python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
+        timeout-minutes: 15
+        run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
 
-      - name: Commit successful data and health heartbeat
-        if: always()
+      # Only the generated state files are committed. On failure this still
+      # publishes the health heartbeat (the script preserves the other files).
+      - name: Commit state and health heartbeat
+        if: ${{ !cancelled() }}
         run: |
+          set -euo pipefail
+          files=$(git ls-files -m -o --exclude-standard -- 'newsibly_*.json')
+          if [ -z "$files" ]; then
+            echo "No state changes"
+            exit 0
+          fi
           git config user.name "Newsibly Radar"
           git config user.email "actions@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            # Rebase can conflict on generated JSON state files. Move the commit
-            # base to the newest main while keeping this run's working tree output.
+          state_dir="$RUNNER_TEMP/state"
+          mkdir -p "$state_dir"
+          for f in $files; do cp "$f" "$state_dir/"; done
+
+          for attempt in 1 2 3; do
+            # Move to the newest main (keeps any code pushed meanwhile), then
+            # re-apply only this run's state files on top.
             git fetch origin main
-            git reset --mixed origin/main
-            git add -A
-            if ! git diff --cached --quiet; then
-              git commit -m "Update Newsibly collection state"
-              git push origin HEAD:main
+            git reset --hard origin/main
+            cp "$state_dir"/*.json .
+            git add $files
+            git commit -m "Update Newsibly collection state" || exit 0
+            if git push origin HEAD:main; then
+              exit 0
             fi
-          fi
+            echo "Push failed (attempt $attempt), retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1
 
       - name: Fail workflow if collection failed
-        if: steps.collect.outcome != 'success'
+        if: steps.collect.outcome == 'failure'
         run: exit 1
