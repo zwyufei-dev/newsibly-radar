@@ -111,6 +111,45 @@ class NewsiblyStateTests(unittest.TestCase):
         html = '<time class="article-updated" datetime="2026-12-07T22:30:00+13:00">Updated</time>'
         self.assertIsNone(parse_published_date(html))
 
+    def test_thepress_story_api_parser_uses_published_date_only(self):
+        from newsibly_reader import parse_thepress_api_date, thepress_api_url
+
+        article_url = (
+            "https://www.thepress.co.nz/politics/361132429/"
+            "fished-gold-rush-orange-roughy-declared-endangered"
+        )
+        payload = {
+            "publishedDate": "2026-12-11T15:00:00Z",
+            "updatedDate": "2026-12-12T08:00:00Z",
+            "date": "2026-12-11T15:00:00Z",
+            "metadata": {"effectiveDate": "2026-12-11T15:00:00Z"},
+        }
+        self.assertEqual(
+            thepress_api_url(article_url),
+            "https://www.thepress.co.nz/api/v1.0/the-press/story/361132429",
+        )
+        self.assertEqual(
+            parse_thepress_api_date(payload, article_url),
+            "2026-12-11T15:00:00+00:00",
+        )
+        self.assertIsNone(
+            parse_thepress_api_date(
+                {"updatedDate": "2026-12-12T08:00:00Z"},
+                article_url,
+            )
+        )
+        self.assertIsNone(
+            parse_thepress_api_date(payload, "https://example.com/story/361132429")
+        )
+
+    def test_youtube_urls_are_excluded_from_date_resolution(self):
+        from newsibly_reader import is_youtube_url
+
+        self.assertTrue(is_youtube_url("https://www.youtube.com/watch?v=abc"))
+        self.assertTrue(is_youtube_url("https://youtu.be/abc"))
+        self.assertFalse(is_youtube_url("https://notyoutube.com/story"))
+        self.assertFalse(is_youtube_url("https://thepress.co.nz/news/123/story"))
+
     def test_url_normalization_removes_tracking(self):
         self.assertEqual(
             normalize_url("https://EXAMPLE.com/story?id=7&utm_source=x#top"),
