@@ -260,7 +260,7 @@ def thepress_api_url(url):
     host = (parsed.hostname or "").lower()
     if host not in {"thepress.co.nz", "www.thepress.co.nz"}:
         return None
-    match = re.search(r"/(\\d{6,})(?:/|$)", parsed.path)
+    match = re.search(r"/(\d{6,})(?:/|$)", parsed.path)
     if not match:
         return None
     return f"https://www.thepress.co.nz/api/v1.0/the-press/story/{match.group(1)}"
