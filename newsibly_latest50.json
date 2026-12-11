@@ -2,7 +2,7 @@
   "source": "Newsibly",
   "feed_url": "https://newsibly.nz/?mode=latest",
   "mode": "latest50",
-  "retrieved_at_utc": "2026-12-11T20:04:45.269303+00:00",
+  "retrieved_at_utc": "2026-12-11T21:04:13.533992+00:00",
   "count": 50,
   "items": [
     {
@@ -15,14 +15,22 @@
     },
     {
       "rank": 2,
-      "title": "At scene of Kyiv car bomb attack that killed Ukrainian military chiefs",
-      "url": "https://bbc.co.uk/news/videos/cqp86rd69d7ko?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "At scene of Kyiv car bomb attack that killed Ukrainian military chiefs",
-      "published_at_utc": "2026-12-11T16:43:48.422000+00:00"
+      "title": "Severe thunderstorm watch for north as snow, gales batter southern regions",
+      "url": "https://newstalkzb.co.nz/news/national/severe-thunderstorm-watch-for-north-as-snow-gales-batter-southern-regions",
+      "source": "newstalkzb.co.nz",
+      "card_text": "Severe thunderstorm watch for north as snow, gales batter southern regions",
+      "published_at_utc": "2026-12-11T11:00:00+00:00"
     },
     {
       "rank": 3,
+      "title": "Severe thunderstorm watch for north as snow, gales batter southern regions",
+      "url": "https://nzherald.co.nz/nz/severe-thunderstorm-watch-for-north-as-snow-gales-batter-southern-regions/UIJXP6FRR5CKJJYCIR4MWNVADU",
+      "source": "nzherald.co.nz",
+      "card_text": "Severe thunderstorm watch for north as snow, gales batter southern regions",
+      "published_at_utc": "2026-12-11T20:58:41.082000+00:00"
+    },
+    {
+      "rank": 4,
       "title": "‘Fished like a gold rush’: Orange roughy declared endangered",
       "url": "https://thepress.co.nz/politics/361132429/fished-gold-rush-orange-roughy-declared-endangered",
       "source": "thepress.co.nz",
@@ -30,20 +38,12 @@
       "published_at_utc": null
     },
     {
-      "rank": 4,
+      "rank": 5,
       "title": "‘Horrifying and gobsmacking’: Dunedin mayor’s shock as funding cut forces closure of housing for vulnerable youth",
       "url": "https://odt.co.nz/news/horrifying-and-gobsmacking-dunedin-mayors-shock-as-funding-cut-forces-closure-of-housing-for-vulnerable-youth-ksc693cw",
       "source": "odt.co.nz",
       "card_text": "‘Horrifying and gobsmacking’: Dunedin mayor’s shock as funding cut forces closure of housing for vulnerable youth",
       "published_at_utc": "2026-12-11T16:30:00+00:00"
-    },
-    {
-      "rank": 5,
-      "title": "Marshal Ahluwalia cash-for-work claims: Contractor says he paid more than $20k to secure work",
-      "url": "https://nzherald.co.nz/nz/auckland/marshal-ahluwalia-cash-for-work-claims-contractor-says-he-paid-more-than-20k-to-secure-work/premium/YIL53JSQDJDEHLOBRHDMBCTM3U",
-      "source": "nzherald.co.nz",
-      "card_text": "Marshal Ahluwalia cash-for-work claims: Contractor says he paid more than $20k to secure work",
-      "published_at_utc": "2026-12-11T16:00:00+00:00"
     },
     {
       "rank": 6,
@@ -55,14 +55,30 @@
     },
     {
       "rank": 7,
-      "title": "PNG capital's El Niño water crisis could last to next dry season",
-      "url": "https://rnz.co.nz/news/pacific/3170490/png-capital-s-el-nino-water-crisis-could-last-to-next-dry-season",
-      "source": "rnz.co.nz",
-      "card_text": "PNG capital's El Niño water crisis could last to next dry season",
-      "published_at_utc": "2026-12-11T17:29:02+00:00"
+      "title": "Saturday Weather And The Week Ahead",
+      "url": "https://whatsoninvers.nz/saturday-weather-and-the-week-ahead-3",
+      "source": "whatsoninvers.nz",
+      "card_text": "Saturday Weather And The Week Ahead An orange Strong Wind Warning is in place for Southland south of Lumsden from 6am to 11am today, with showers, some heavy, and gales gusting 110 km/h in the morning, and a high of 13. What's On Invers Today 7:15 am Weather",
+      "published_at_utc": "2026-12-11T18:15:04+00:00"
     },
     {
       "rank": 8,
+      "title": "Civil servant accused of being 'risk to national security' no longer employed by Public Service Commission",
+      "url": "https://rnz.co.nz/news/politics/3168933/civil-servant-accused-of-being-risk-to-national-security-no-longer-employed-by-public-service-commission",
+      "source": "rnz.co.nz",
+      "card_text": "Civil servant accused of being 'risk to national security' no longer employed by Public Service Commission",
+      "published_at_utc": "2026-12-11T18:13:17+00:00"
+    },
+    {
+      "rank": 9,
+      "title": "The housing crisis is so much more than a barriers-to-supply problem",
+      "url": "https://interest.co.nz/property/141488/aeron-davis-says-housing-derailed-our-economy-and-democracy-distorting-power-and",
+      "source": "interest.co.nz",
+      "card_text": "The housing crisis is so much more than a barriers-to-supply problem",
+      "published_at_utc": null
+    },
+    {
+      "rank": 10,
       "title": "Tailasa Pongia avoids life sentence for Auckland murder, but victim’s family left devastated",
       "url": "https://kanivatonga.co.nz/2026/12/tailasa-pongia-avoids-life-sentence-for-auckland-murder-but-victims-family-left-devastated",
       "source": "kanivatonga.co.nz",
@@ -70,31 +86,22 @@
       "published_at_utc": "2026-12-11T15:59:22+00:00"
     },
     {
-      "rank": 9,
-      "title": "Southland Flooding And Wind Warning",
-      "url": "https://whatsoninvers.nz/southland-flooding-and-wind-warning",
-      "source": "whatsoninvers.nz",
-      "card_text": "Southland Flooding And Wind Warning Orange wind warnings, road closures and boil-water advice for Southland, with updates from MetService, Invercargill City Council and Southland District. What's On Invers Yesterday Weather",
-      "published_at_utc": "2026-12-11T08:38:08+00:00"
-    },
-    {
-      "rank": 10,
-      "title": "Should have got life without parole",
-      "url": "https://kiwiblog.co.nz/2026/12/should_have_got_life_without_parole.html",
-      "source": "kiwiblog.co.nz",
-      "card_text": "Should have got life without parole The Post reports: Triple murderer Justin Jeffries, who used a “Thor mallet” to bludgeon this three victims to death, has been jailed for life with a minimum non parole period of 34 years. Justice Layne Harvey rejected Crown calls for Jeffries to be jailed for life without the possibility of parole – a sentence that […] The post Should have got life without parole first appeared on Kiwiblog . Kiwiblog Today 7:00 am Opinion",
-      "published_at_utc": "2026-12-11T18:00:00+00:00"
-    },
-    {
       "rank": 11,
-      "title": "Watch: Homes, livelihoods lost after fires ravage Hawke’s Bay, Canterbury communities | Stuff.co.nz",
-      "url": "https://youtube.com/watch?v=Yne5njG5t_k",
-      "source": "youtube.com",
-      "card_text": "Watch: Homes, livelihoods lost after fires ravage Hawke’s Bay, Canterbury communities | Stuff.co.nz",
-      "published_at_utc": null
+      "title": "Left in limbo without a league, Mystics coach now has two teams to build",
+      "url": "https://newsroom.co.nz/2026/12/12/left-in-limbo-without-a-league-winikerei-has-two-teams-to-build",
+      "source": "newsroom.co.nz",
+      "card_text": "Left in limbo without a league, Mystics coach now has two teams to build",
+      "published_at_utc": "2026-12-11T18:29:57+00:00"
     },
     {
       "rank": 12,
+      "title": "Watch: Homes, livelihoods lost after fires ravage Hawke’s Bay, Canterbury communities | Stuff.co.nz",
+      "url": "https://youtube.com/watch?v=Yne5njG5t_k",
+      "source": "youtube.com",
+      "card_text": "Watch: Homes, livelihoods lost after fires ravage Hawke’s Bay, Canterbury communities | Stuff.co.nz"
+    },
+    {
+      "rank": 13,
       "title": "AI giant delays development as concerns grow over catastrophic risks",
       "url": "https://chrislynchmedia.com/news-items/ai-giant-delays-development-as-concerns-grow-over-catastrophic-risks",
       "source": "chrislynchmedia.com",
@@ -102,7 +109,7 @@
       "published_at_utc": "2026-12-11T09:21:35+00:00"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "title": "Democracy Briefing: NZ was warned it wasn't ready for cyber attacks",
       "url": "https://democracyproject.org.nz/p/democracy-briefing-nz-was-warned",
       "source": "democracyproject.org.nz",
@@ -110,28 +117,19 @@
       "published_at_utc": "2026-12-11T07:31:27+00:00"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "Watch: Unlimited Taxpayer-Funded Flights for MP Families Sparks Outrage",
       "url": "https://youtube.com/watch?v=zVTVuevSWi0",
       "source": "youtube.com",
-      "card_text": "Watch: Unlimited Taxpayer-Funded Flights for MP Families Sparks Outrage",
-      "published_at_utc": null
-    },
-    {
-      "rank": 15,
-      "title": "A Wild Week in Cyberspace",
-      "url": "https://goodoil.news/a-wild-week-in-cyberspace",
-      "source": "goodoil.news",
-      "card_text": "A Wild Week in Cyberspace Some of Australia’s biggest companies hit by crims. The Good Oil Yesterday Technology",
-      "published_at_utc": "2026-12-11T03:00:00+00:00"
+      "card_text": "Watch: Unlimited Taxpayer-Funded Flights for MP Families Sparks Outrage"
     },
     {
       "rank": 16,
-      "title": "Civil servant accused of being 'risk to national security' no longer employed by Public Service Commission",
-      "url": "https://rnz.co.nz/news/politics/3168933/civil-servant-accused-of-being-risk-to-national-security-no-longer-employed-by-public-service-commission",
-      "source": "rnz.co.nz",
-      "card_text": "Civil servant accused of being 'risk to national security' no longer employed by Public Service Commission",
-      "published_at_utc": "2026-12-11T18:13:17+00:00"
+      "title": "Marshal Ahluwalia cash-for-work claims: Contractor says he paid more than $20k to secure work",
+      "url": "https://nzherald.co.nz/nz/auckland/marshal-ahluwalia-cash-for-work-claims-contractor-says-he-paid-more-than-20k-to-secure-work/premium/YIL53JSQDJDEHLOBRHDMBCTM3U",
+      "source": "nzherald.co.nz",
+      "card_text": "Marshal Ahluwalia cash-for-work claims: Contractor says he paid more than $20k to secure work",
+      "published_at_utc": "2026-12-11T16:00:00+00:00"
     },
     {
       "rank": 17,
@@ -151,11 +149,11 @@
     },
     {
       "rank": 19,
-      "title": "Labour Party releases Michael Wood share scandal emails late in the day",
-      "url": "https://nzherald.co.nz/nz/politics/labour-party-releases-michael-wood-share-scandal-emails-late-in-the-day/VJV6EDAQMBARLPCI5XFHWVAZZA",
-      "source": "nzherald.co.nz",
-      "card_text": "Labour Party releases Michael Wood share scandal emails late in the day",
-      "published_at_utc": "2026-12-11T04:23:28.998000+00:00"
+      "title": "My daughter 'asked if we were poor': Single parent benefit dispute goes to tribunal",
+      "url": "https://rnz.co.nz/news/politics/3159144/my-daughter-asked-if-we-were-poor-single-parent-benefit-dispute-goes-to-tribunal",
+      "source": "rnz.co.nz",
+      "card_text": "My daughter 'asked if we were poor': Single parent benefit dispute goes to tribunal",
+      "published_at_utc": "2026-12-11T01:59:06+00:00"
     },
     {
       "rank": 20,
@@ -183,19 +181,19 @@
     },
     {
       "rank": 23,
-      "title": "Africa's $10bn startup boom in question as firms close shop",
-      "url": "https://bbc.co.uk/news/articles/cw2030nv7e46o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Africa's $10bn startup boom in question as firms close shop",
-      "published_at_utc": "2026-12-11T04:57:17.123000+00:00"
+      "title": "‘Wonderful gift’: Trump says Putin has agreed to Ukraine ceasefires and prisoner exchange",
+      "url": "https://stuff.co.nz/world-news/361070291/putin-has-agreed-ukraine-ceasefires-says-trump",
+      "source": "stuff.co.nz",
+      "card_text": "‘Wonderful gift’: Trump says Putin has agreed to Ukraine ceasefires and prisoner exchange",
+      "published_at_utc": "2026-12-11T18:31:18+00:00"
     },
     {
       "rank": 24,
-      "title": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
-      "url": "https://bbc.co.uk/news/articles/cm782y0v445do?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Car bomb kills three senior Ukrainian military figures in centre of Kyiv",
-      "published_at_utc": "2026-12-11T11:28:38.242000+00:00"
+      "title": "PNG capital's El Niño water crisis could last to next dry season",
+      "url": "https://rnz.co.nz/news/pacific/3170490/png-capital-s-el-nino-water-crisis-could-last-to-next-dry-season",
+      "source": "rnz.co.nz",
+      "card_text": "PNG capital's El Niño water crisis could last to next dry season",
+      "published_at_utc": "2026-12-11T17:29:02+00:00"
     },
     {
       "rank": 25,
@@ -207,134 +205,14 @@
     },
     {
       "rank": 26,
-      "title": "Passports of royals and world leaders posted online, Nigeria confirms data breach",
-      "url": "https://stuff.co.nz/world-news/361070276/nigeria-confirms-data-breach-after-passports-royals-and-w",
+      "title": "Football Ferns to play in blockbuster opening match at next year’s World Cup",
+      "url": "https://stuff.co.nz/sport/361066159/football-ferns-face-hosts-brazil-north-korea-playoff-winner-2027-fifa-womens-world-cup",
       "source": "stuff.co.nz",
-      "card_text": "Passports of royals and world leaders posted online, Nigeria confirms data breach",
-      "published_at_utc": null
+      "card_text": "Football Ferns to play in blockbuster opening match at next year’s World Cup",
+      "published_at_utc": "2026-12-11T17:42:41+00:00"
     },
     {
       "rank": 27,
-      "title": "Beanies on Thursday, 38 degrees on Sunday: Phoenix brace for extreme Sydney test",
-      "url": "https://stuff.co.nz/sport/361069800/wellington-phoenixs-top-table-clash-delayed-two-hours-amid-40c-sydney-forecast",
-      "source": "stuff.co.nz",
-      "card_text": "Beanies on Thursday, 38 degrees on Sunday: Phoenix brace for extreme Sydney test",
-      "published_at_utc": "2026-12-11T03:13:17+00:00"
-    },
-    {
-      "rank": 28,
-      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-      "url": "https://bbc.co.uk/news/articles/cmglr31p7w87o?at_campaign=rss&at_medium=RSS",
-      "source": "bbc.co.uk",
-      "card_text": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-      "published_at_utc": "2026-12-10T20:34:54.056000+00:00"
-    },
-    {
-      "rank": 29,
-      "title": "‘Not a crisis’: Govt pushes back as cyber experts raise alarm",
-      "url": "https://odt.co.nz/news/national/not-a-crisis-govt-pushes-back-as-cyber-experts-raise-alarm-gy0vyiqa",
-      "source": "odt.co.nz",
-      "card_text": "‘Not a crisis’: Govt pushes back as cyber experts raise alarm",
-      "published_at_utc": "2026-12-11T06:43:23.540000+00:00"
-    },
-    {
-      "rank": 30,
-      "title": "‘Is six-weekly enough to meet demand?’ Baxter continues to fight for permanent dermatology service in Dunedin",
-      "url": "https://odt.co.nz/news/dunedin/is-six-weekly-enough-to-meet-demand-baxter-continues-to-fight-for-permanent-dermatology-service-in-dunedin-rhftp79l",
-      "source": "odt.co.nz",
-      "card_text": "‘Is six-weekly enough to meet demand?’ Baxter continues to fight for permanent dermatology service in Dunedin",
-      "published_at_utc": "2026-12-11T16:30:00+00:00"
-    },
-    {
-      "rank": 31,
-      "title": "It’s the leading cause of disability in the world — yet the true picture of low back pain in NZ is a bit hazy",
-      "url": "https://stuff.co.nz/health/361069510/its-leading-cause-disability-world-yet-true-picture-low-back-pain-new-zealand-hazy",
-      "source": "stuff.co.nz",
-      "card_text": "It’s the leading cause of disability in the world — yet the true picture of low back pain in NZ is a bit hazy",
-      "published_at_utc": "2026-12-11T15:00:00+00:00"
-    },
-    {
-      "rank": 32,
-      "title": "The CEO who dreams of going out of business: Helen Robinson, Auckland City Mission – Money Talks",
-      "url": "https://nzherald.co.nz/business/the-ceo-who-dreams-of-going-out-of-business-helen-robinson-auckland-city-mission-money-talks/6ING5LE2JVFG7GKWTFNOOVLXC4",
-      "source": "nzherald.co.nz",
-      "card_text": "The CEO who dreams of going out of business: Helen Robinson, Auckland City Mission – Money Talks",
-      "published_at_utc": "2026-12-11T17:00:00+00:00"
-    },
-    {
-      "rank": 33,
-      "title": "Former WeCare patient says ‘wrong call’ led to 'unnecessary' catheter insertion",
-      "url": "https://thepress.co.nz/nz-news/361133387/ormer-wecare-patient-says-wrong-call-led-unnecessary-catheter-insertion",
-      "source": "thepress.co.nz",
-      "card_text": "Former WeCare patient says ‘wrong call’ led to 'unnecessary' catheter insertion",
-      "published_at_utc": null
-    },
-    {
-      "rank": 34,
-      "title": "Dairy expansion lays bare tensions between ECan and Government",
-      "url": "https://thepress.co.nz/business/361133082/dairy-expansion-lays-bare-tensions-between-ecan-and-government",
-      "source": "thepress.co.nz",
-      "card_text": "Dairy expansion lays bare tensions between ECan and Government",
-      "published_at_utc": null
-    },
-    {
-      "rank": 35,
-      "title": "The uncomfortable truth inside NZ’s new hate crime numbers",
-      "url": "https://stuff.co.nz/nz-news/361070036/uncomfortable-truth-inside-new-zealands-new-hate-crime-numbers",
-      "source": "stuff.co.nz",
-      "card_text": "The uncomfortable truth inside NZ’s new hate crime numbers",
-      "published_at_utc": "2026-12-11T14:45:00+00:00"
-    },
-    {
-      "rank": 36,
-      "title": "‘Utterly predatory’: Mosgiel sex offender jailed for crimes against three girls",
-      "url": "https://odt.co.nz/news/dunedin/utterly-predatory-mosgiel-sex-offender-jailed-for-crimes-against-three-girls-k89yoeje",
-      "source": "odt.co.nz",
-      "card_text": "‘Utterly predatory’: Mosgiel sex offender jailed for crimes against three girls",
-      "published_at_utc": "2026-12-11T16:30:00+00:00"
-    },
-    {
-      "rank": 37,
-      "title": "One in three of Tasman’s RSE workers’ accommodation non-compliant",
-      "url": "https://thepress.co.nz/nz-news/361131269/one-three-tasmans-rse-workers-accommodation-non-compliant",
-      "source": "thepress.co.nz",
-      "card_text": "One in three of Tasman’s RSE workers’ accommodation non-compliant",
-      "published_at_utc": null
-    },
-    {
-      "rank": 38,
-      "title": "Long-awaited Erebus memorial brings closure — but not for all of the victims' families",
-      "url": "https://odt.co.nz/canterbury/christchurch/long-awaited-erebus-memorial-brings-closure-but-not-for-all-of-the-victims-families-wueqt6gt",
-      "source": "odt.co.nz",
-      "card_text": "Long-awaited Erebus memorial brings closure — but not for all of the victims' families",
-      "published_at_utc": "2026-12-11T17:00:00+00:00"
-    },
-    {
-      "rank": 39,
-      "title": "Council plans to remove half of Kettle Park landfill as coastal erosion threatens",
-      "url": "https://odt.co.nz/news/dunedin/council-plans-to-remove-half-of-kettle-park-landfill-as-coastal-erosion-threatens-y21ssmtm",
-      "source": "odt.co.nz",
-      "card_text": "Council plans to remove half of Kettle Park landfill as coastal erosion threatens",
-      "published_at_utc": "2026-12-11T16:30:00+00:00"
-    },
-    {
-      "rank": 40,
-      "title": "More charges pending in shooting of police officer",
-      "url": "https://odt.co.nz/otago/queenstown/more-charges-pending-in-shooting-of-police-officer-xbcwqwgk",
-      "source": "odt.co.nz",
-      "card_text": "More charges pending in shooting of police officer",
-      "published_at_utc": "2026-12-11T16:30:00+00:00"
-    },
-    {
-      "rank": 41,
-      "title": "Michael Bennett hunting death: Sean Kavanagh sentenced to a year in prison",
-      "url": "https://nzherald.co.nz/rotorua-daily-post/news/michael-bennett-hunting-death-sean-kavanagh-sentenced-to-a-year-in-prison/premium/OQODHJPMKVCFXN7AHHU6OEXFVM",
-      "source": "nzherald.co.nz",
-      "card_text": "Michael Bennett hunting death: Sean Kavanagh sentenced to a year in prison",
-      "published_at_utc": "2026-12-11T16:03:00+00:00"
-    },
-    {
-      "rank": 42,
       "title": "NZ Rugby set for All Blacks re-signing blitz after Emirates deal",
       "url": "https://thepress.co.nz/sport/361133366/nz-rugby-poised-tie-down-jordie-barrett-will-jordan-and-other-key-all-blacks-after-historic-emirates",
       "source": "thepress.co.nz",
@@ -342,15 +220,151 @@
       "published_at_utc": null
     },
     {
-      "rank": 43,
-      "title": "Irish-backed pay day for Alliance's farmers",
-      "url": "https://rnz.co.nz/news/business/3167505/irish-backed-pay-day-for-alliance-s-farmers",
+      "rank": 28,
+      "title": "David Jones cyber breach: Kiwis’ names, puchase history accessed a day after PM warns ‘remain vigilant’",
+      "url": "https://nzherald.co.nz/nz/politics/david-jones-cyber-breach-kiwis-names-puchase-history-accessed-a-day-after-pm-warns-remain-vigilant/7CSHY5UV3BEW5INYOHHTSTTSVY",
+      "source": "nzherald.co.nz",
+      "card_text": "David Jones cyber breach: Kiwis’ names, puchase history accessed a day after PM warns ‘remain vigilant’",
+      "published_at_utc": "2026-12-11T19:36:26.924000+00:00"
+    },
+    {
+      "rank": 29,
+      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
+      "url": "https://bbc.co.uk/news/articles/cmglr31p7w87o?at_campaign=rss&at_medium=RSS",
+      "source": "bbc.co.uk",
+      "card_text": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
+      "published_at_utc": "2026-12-10T20:34:54.056000+00:00"
+    },
+    {
+      "rank": 30,
+      "title": "‘Not a crisis’: Govt pushes back as cyber experts raise alarm",
+      "url": "https://odt.co.nz/news/national/not-a-crisis-govt-pushes-back-as-cyber-experts-raise-alarm-gy0vyiqa",
+      "source": "odt.co.nz",
+      "card_text": "‘Not a crisis’: Govt pushes back as cyber experts raise alarm",
+      "published_at_utc": "2026-12-11T06:43:23.540000+00:00"
+    },
+    {
+      "rank": 31,
+      "title": "‘Is six-weekly enough to meet demand?’ Baxter continues to fight for permanent dermatology service in Dunedin",
+      "url": "https://odt.co.nz/news/dunedin/is-six-weekly-enough-to-meet-demand-baxter-continues-to-fight-for-permanent-dermatology-service-in-dunedin-rhftp79l",
+      "source": "odt.co.nz",
+      "card_text": "‘Is six-weekly enough to meet demand?’ Baxter continues to fight for permanent dermatology service in Dunedin",
+      "published_at_utc": "2026-12-11T16:30:00+00:00"
+    },
+    {
+      "rank": 32,
+      "title": "It’s the leading cause of disability in the world — yet the true picture of low back pain in NZ is a bit hazy",
+      "url": "https://stuff.co.nz/health/361069510/its-leading-cause-disability-world-yet-true-picture-low-back-pain-new-zealand-hazy",
+      "source": "stuff.co.nz",
+      "card_text": "It’s the leading cause of disability in the world — yet the true picture of low back pain in NZ is a bit hazy",
+      "published_at_utc": "2026-12-11T15:00:00+00:00"
+    },
+    {
+      "rank": 33,
+      "title": "The CEO who dreams of going out of business: Helen Robinson, Auckland City Mission – Money Talks",
+      "url": "https://nzherald.co.nz/business/the-ceo-who-dreams-of-going-out-of-business-helen-robinson-auckland-city-mission-money-talks/6ING5LE2JVFG7GKWTFNOOVLXC4",
+      "source": "nzherald.co.nz",
+      "card_text": "The CEO who dreams of going out of business: Helen Robinson, Auckland City Mission – Money Talks",
+      "published_at_utc": "2026-12-11T17:00:00+00:00"
+    },
+    {
+      "rank": 34,
+      "title": "Former WeCare patient says ‘wrong call’ led to 'unnecessary' catheter insertion",
+      "url": "https://thepress.co.nz/nz-news/361133387/ormer-wecare-patient-says-wrong-call-led-unnecessary-catheter-insertion",
+      "source": "thepress.co.nz",
+      "card_text": "Former WeCare patient says ‘wrong call’ led to 'unnecessary' catheter insertion",
+      "published_at_utc": null
+    },
+    {
+      "rank": 35,
+      "title": "Dairy expansion lays bare tensions between ECan and Government",
+      "url": "https://thepress.co.nz/business/361133082/dairy-expansion-lays-bare-tensions-between-ecan-and-government",
+      "source": "thepress.co.nz",
+      "card_text": "Dairy expansion lays bare tensions between ECan and Government",
+      "published_at_utc": null
+    },
+    {
+      "rank": 36,
+      "title": "The uncomfortable truth inside NZ’s new hate crime numbers",
+      "url": "https://stuff.co.nz/nz-news/361070036/uncomfortable-truth-inside-new-zealands-new-hate-crime-numbers",
+      "source": "stuff.co.nz",
+      "card_text": "The uncomfortable truth inside NZ’s new hate crime numbers",
+      "published_at_utc": "2026-12-11T14:45:00+00:00"
+    },
+    {
+      "rank": 37,
+      "title": "‘It started making noises and crying, I knew it was okay’: Dad was feeding month-old baby in room struck by car",
+      "url": "https://odt.co.nz/news/dunedin/baby-being-fed-as-car-crashed-through-wall-of-dunedin-house-left-with-blood-on-its-blanket-nsfzu9nq",
+      "source": "odt.co.nz",
+      "card_text": "‘It started making noises and crying, I knew it was okay’: Dad was feeding month-old baby in room struck by car",
+      "published_at_utc": "2026-12-11T16:30:00+00:00"
+    },
+    {
+      "rank": 38,
+      "title": "‘Utterly predatory’: Mosgiel sex offender jailed for crimes against three girls",
+      "url": "https://odt.co.nz/news/dunedin/utterly-predatory-mosgiel-sex-offender-jailed-for-crimes-against-three-girls-k89yoeje",
+      "source": "odt.co.nz",
+      "card_text": "‘Utterly predatory’: Mosgiel sex offender jailed for crimes against three girls",
+      "published_at_utc": "2026-12-11T16:30:00+00:00"
+    },
+    {
+      "rank": 39,
+      "title": "One in three of Tasman’s RSE workers’ accommodation non-compliant",
+      "url": "https://thepress.co.nz/nz-news/361131269/one-three-tasmans-rse-workers-accommodation-non-compliant",
+      "source": "thepress.co.nz",
+      "card_text": "One in three of Tasman’s RSE workers’ accommodation non-compliant",
+      "published_at_utc": null
+    },
+    {
+      "rank": 40,
+      "title": "Long-awaited Erebus memorial brings closure — but not for all of the victims' families",
+      "url": "https://odt.co.nz/canterbury/christchurch/long-awaited-erebus-memorial-brings-closure-but-not-for-all-of-the-victims-families-wueqt6gt",
+      "source": "odt.co.nz",
+      "card_text": "Long-awaited Erebus memorial brings closure — but not for all of the victims' families",
+      "published_at_utc": "2026-12-11T17:00:00+00:00"
+    },
+    {
+      "rank": 41,
+      "title": "Country Life: An hour from help, Wairarapa volunteer firefighters on the frontline",
+      "url": "https://rnz.co.nz/news/country/3173490/country-life-an-hour-from-help-wairarapa-volunteer-firefighters-on-the-frontline",
       "source": "rnz.co.nz",
-      "card_text": "Irish-backed pay day for Alliance's farmers",
-      "published_at_utc": "2026-12-11T02:56:00+00:00"
+      "card_text": "Country Life: An hour from help, Wairarapa volunteer firefighters on the frontline",
+      "published_at_utc": "2026-12-11T19:18:17+00:00"
+    },
+    {
+      "rank": 42,
+      "title": "Michael Bennett hunting death: Sean Kavanagh sentenced to a year in prison",
+      "url": "https://nzherald.co.nz/rotorua-daily-post/news/michael-bennett-hunting-death-sean-kavanagh-sentenced-to-a-year-in-prison/premium/OQODHJPMKVCFXN7AHHU6OEXFVM",
+      "source": "nzherald.co.nz",
+      "card_text": "Michael Bennett hunting death: Sean Kavanagh sentenced to a year in prison",
+      "published_at_utc": "2026-12-11T16:03:00+00:00"
+    },
+    {
+      "rank": 43,
+      "title": "Should have got life without parole",
+      "url": "https://kiwiblog.co.nz/2026/12/should_have_got_life_without_parole.html",
+      "source": "kiwiblog.co.nz",
+      "card_text": "Should have got life without parole The Post reports: Triple murderer Justin Jeffries, who used a “Thor mallet” to bludgeon this three victims to death, has been jailed for life with a minimum non parole period of 34 years. Justice Layne Harvey rejected Crown calls for Jeffries to be jailed for life without the possibility of parole – a sentence that […] The post Should have got life without parole first appeared on Kiwiblog . Kiwiblog Today 7:00 am Opinion",
+      "published_at_utc": "2026-12-11T18:00:00+00:00"
     },
     {
       "rank": 44,
+      "title": "Locals hit back after traveller claims he was robbed and beaten in small town",
+      "url": "https://stuff.co.nz/nz-news/361070227/locals-hit-back-after-traveller-claims-he-was-robbed-and-beaten-small-town",
+      "source": "stuff.co.nz",
+      "card_text": "Locals hit back after traveller claims he was robbed and beaten in small town",
+      "published_at_utc": "2026-12-11T15:00:00+00:00"
+    },
+    {
+      "rank": 45,
+      "title": "Southland Flooding And Wind Warning",
+      "url": "https://whatsoninvers.nz/southland-flooding-and-wind-warning",
+      "source": "whatsoninvers.nz",
+      "card_text": "Southland Flooding And Wind Warning Orange wind warnings, road closures and boil-water advice for Southland, with updates from MetService, Invercargill City Council and Southland District. What's On Invers Yesterday Weather",
+      "published_at_utc": "2026-12-11T08:38:08+00:00"
+    },
+    {
+      "rank": 46,
       "title": "Eritreans flee to the mountains as military call-up intensifies",
       "url": "https://bbc.co.uk/news/articles/cm894225d17zo?at_campaign=rss&at_medium=RSS",
       "source": "bbc.co.uk",
@@ -358,7 +372,7 @@
       "published_at_utc": "2026-12-11T08:02:42.398000+00:00"
     },
     {
-      "rank": 45,
+      "rank": 47,
       "title": "Death of former Tonga Chief Justice Nigel Hampton recalls landmark battle for kingdom’s democracy",
       "url": "https://kanivatonga.co.nz/2026/12/death-of-former-tonga-chief-justice-nigel-hampton-recalls-landmark-battle-for-kingdoms-democracy",
       "source": "kanivatonga.co.nz",
@@ -366,7 +380,7 @@
       "published_at_utc": "2026-12-11T03:58:52+00:00"
     },
     {
-      "rank": 46,
+      "rank": 48,
       "title": "New Israeli government ‘operating in shadow of genocide’, says analyst",
       "url": "https://asiapacificreport.nz/2026/12/11/new-israeli-government-operating-in-shadow-of-genocide-says-analyst",
       "source": "asiapacificreport.nz",
@@ -374,39 +388,23 @@
       "published_at_utc": "2026-12-11T15:56:49+00:00"
     },
     {
-      "rank": 47,
-      "title": "Three major banks have increased mortgage test rates since the RBNZ started OCR increases",
-      "url": "https://interest.co.nz/banking/141497/three-new-zealand%E2%80%99s-largest-banks-have-raised-their-mortgage-serviceability-test",
-      "source": "interest.co.nz",
-      "card_text": "Three major banks have increased mortgage test rates since the RBNZ started OCR increases",
-      "published_at_utc": null
+      "rank": 49,
+      "title": "A Wild Week in Cyberspace",
+      "url": "https://goodoil.news/a-wild-week-in-cyberspace",
+      "source": "goodoil.news",
+      "card_text": "A Wild Week in Cyberspace Some of Australia’s biggest companies hit by crims. The Good Oil Yesterday Technology",
+      "published_at_utc": "2026-12-11T03:00:00+00:00"
     },
     {
-      "rank": 48,
+      "rank": 50,
       "title": "NCSC recommends ‘assume breach’ mindset as AI-driven cyber attacks accelerate",
       "url": "https://reseller.co.nz/article/4259438/ncsc-recommends-assume-breach-mindset-as-ai-driven-cyber-attacks-accelerate.html",
       "source": "reseller.co.nz",
       "card_text": "NCSC recommends ‘assume breach’ mindset as AI-driven cyber attacks accelerate",
       "published_at_utc": "2026-12-10T10:47:19+00:00"
-    },
-    {
-      "rank": 49,
-      "title": "New Zealand is in breach of its Paris Accord obligations",
-      "url": "https://thestandard.nz/new-zealand-is-in-breach-of-its-paris-accord-obligations",
-      "source": "thestandard.nz",
-      "card_text": "New Zealand is in breach of its Paris Accord obligations",
-      "published_at_utc": "2026-12-10T21:08:47+00:00"
-    },
-    {
-      "rank": 50,
-      "title": "Blood on baby’s blanket after car smashes into Dunedin house",
-      "url": "https://odt.co.nz/news/dunedin/baby-being-fed-as-car-crashed-through-wall-of-dunedin-house-left-with-blood-on-its-blanket-nsfzu9nq",
-      "source": "odt.co.nz",
-      "card_text": "Blood on baby’s blanket after car smashes into Dunedin house",
-      "published_at_utc": "2026-12-11T16:30:00+00:00"
     }
   ],
-  "items_extracted_for_archive": 139,
+  "items_extracted_for_archive": 136,
   "json_endpoints_observed": [
     "https://newsibly.nz/api/home?stage=initial",
     "https://newsibly.nz/api/home?stage=next",
