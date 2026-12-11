@@ -218,9 +218,9 @@ def parse_published_date(html, url=""):
 
     # Human-readable publication labels (do not use arbitrary dates elsewhere in the article).
     labelled_date = re.search(
-        r"(?is)(?:published|posted|first published)\\s*[:：|–-]?\\s*"
-        r"((?:\\d{1,2}\\s+)?[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+\\d{4}"
-        r"(?:\\s+(?:at\\s+)?\\d{1,2}:\\d{2}\\s*(?:am|pm)?)?)",
+        r"(?is)(?:published|posted|first published)\s*[:：|–-]?\s*"
+        r"((?:\d{1,2}\s+)?[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}"
+        r"(?:\s+(?:at\s+)?\d{1,2}:\d{2}\s*(?:am|pm)?)?)",
         soup.get_text(" ", strip=True)
     )
     if labelled_date:
