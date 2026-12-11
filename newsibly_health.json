@@ -1,7 +1,20 @@
 {
   "source": "Newsibly",
-  "status": "failed",
-  "last_attempt_at_utc": "2026-12-11T19:30:13.627463+00:00",
-  "error": "Scrape failed after retries: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'sha256-/mDpw9OCdSdqNC6WXCZloin3as3A/lf+vqbdXuf5mnw=' 'sha256-AbUlFS1/XfvKMKigtjmrvuTG5BRwPFNDKUVBhwLX4x0=' 'sha256-GulYp8sZRnR9ajx8TSOr1wPp+mJBXSL5++VBrU1tupQ=' 'sha256-G+hKKjpI5a5qGEHFb30PwN9ttkcz31poMvUIrNHYX8Q=' https://static.cloudflareinsights.com https://www.googletagmanager.com\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:377:30), <anonymous>:4:60)\n    at next (eval at evaluate (:377:30), <anonymous>:29:33)",
-  "note": "Previous latest/archive/index files preserved."
-}\n
+  "status": "success",
+  "last_attempt_at_utc": "2026-12-11T19:32:55.433667+00:00",
+  "last_success_at_utc": "2026-12-11T19:32:55.433667+00:00",
+  "latest_count": 50,
+  "items_extracted": 139,
+  "newly_discovered_this_run": 51,
+  "archive24h_count": 116,
+  "archive24h_uncertain_count": 196,
+  "history_index_count": 1088,
+  "pagination_stop_reason": "feed_stable_after_stagnant_rounds",
+  "pagination_complete": true,
+  "date_fetch_skipped_known": 60,
+  "date_fetch_attempted": 233,
+  "date_fetch_failed": 2,
+  "backfill_checked_count": 154,
+  "backfill_resolved_count": 0,
+  "backfill_remaining_count": 154
+}
