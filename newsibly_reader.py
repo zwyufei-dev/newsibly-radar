@@ -240,12 +240,22 @@ def is_youtube_url(url):
     return host == "youtu.be" or host == "youtube.com" or host.endswith(".youtube.com")
 
 
+def _as_dict(value):
+    """Normalize API fields that may be either an object or a one-item list."""
+    if isinstance(value, dict):
+        return value
+    if isinstance(value, list):
+        return next((entry for entry in value if isinstance(entry, dict)), {})
+    return {}
+
+
 def parse_thepress_api_date(payload, url):
     """Extract The Press' original publication date from its story API payload."""
     host = (urlparse(url).hostname or "").lower()
     if host != "thepress.co.nz" and host != "www.thepress.co.nz":
         return None
-    published = payload.get("publishedDate") if isinstance(payload, dict) else None
+    payload = _as_dict(payload)
+    published = payload.get("publishedDate")
     dt = _parse_date_candidate(published)
     if dt is None:
         return None
@@ -302,12 +312,19 @@ def fetch_thepress_story(url, timeout=12):
         if "json" not in response.headers.get("Content-Type", "").lower():
             return None
         payload = json.loads(response.read(5_000_000).decode("utf-8", errors="replace"))
-    content = payload.get("content") or {}
-    teaser = payload.get("teaser") or {}
-    content_body = content.get("contentBody") or {}
-    metadata = payload.get("metadata") or {}
-    author = payload.get("author") or {}
+    payload = _as_dict(payload)
+    content = _as_dict(payload.get("content"))
+    teaser = _as_dict(payload.get("teaser"))
+    content_body_value = content.get("contentBody") or {}
+    content_body = _as_dict(content_body_value)
+    metadata = _as_dict(payload.get("metadata"))
+    author = _as_dict(payload.get("author"))
     raw_body = content_body.get("body", "")
+    if not raw_body and isinstance(content_body_value, list):
+        raw_body = "\\n".join(
+            str(_as_dict(part).get("body") or "")
+            for part in content_body_value
+        )
     body = _thepress_body_text(raw_body)
     published = parse_thepress_api_date(payload, url)
     result = {
