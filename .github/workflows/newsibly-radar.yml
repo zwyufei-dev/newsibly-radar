@@ -61,6 +61,32 @@ jobs:
         timeout-minutes: 15
         run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
 
+      # A hard timeout can terminate Python before its own exception handler
+      # writes a failure status. Record that failure here so monitoring is truthful.
+      - name: Record collection failure heartbeat
+        if: steps.collect.outcome == 'failure'
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("newsibly_health.json")
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(data, dict):
+                  data = {}
+          except Exception:
+              data = {}
+          data.update({
+              "source": "Newsibly",
+              "status": "failed",
+              "last_attempt_at_utc": datetime.now(timezone.utc).isoformat(),
+              "error": data.get("error") or "Collection step failed or timed out; inspect GitHub Actions logs."
+          })
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
+
       # Only the generated state files are committed. On failure this still
       # publishes the health heartbeat (the script preserves the other files).
       - name: Commit state and health heartbeat
@@ -84,8 +110,12 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             cp "$state_dir"/*.json .
-            git add $files
-            git commit -m "Update Newsibly collection state" || exit 0
+            git add -- $files
+            if git diff --cached --quiet; then
+              echo "No staged state changes"
+              exit 0
+            fi
+            git commit -m "Update Newsibly collection state"
             if git push origin HEAD:main; then
               exit 0
             fi
