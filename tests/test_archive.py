@@ -145,6 +145,20 @@ class NewsiblyStateTests(unittest.TestCase):
             parse_thepress_api_date(payload, "https://example.com/story/361132429")
         )
 
+    def test_thepress_api_accepts_list_wrapped_story_payload(self):
+        from newsibly_reader import parse_thepress_api_date
+        payload = [{
+            "publishedDate": "2026-12-11T15:00:00Z",
+            "content": {"title": "List-wrapped title"},
+        }]
+        self.assertEqual(
+            parse_thepress_api_date(
+                payload,
+                "https://www.thepress.co.nz/politics/361132429/story",
+            ),
+            "2026-12-11T15:00:00+00:00",
+        )
+
     def test_youtube_urls_are_excluded_from_date_resolution(self):
         from newsibly_reader import is_youtube_url
 
