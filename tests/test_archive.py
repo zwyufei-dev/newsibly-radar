@@ -157,7 +157,7 @@ class NewsiblyStateTests(unittest.TestCase):
         html = "<p>First paragraph.</p><p>Second <strong>paragraph</strong>.</p>"
         self.assertEqual(
             _thepress_body_text(html),
-            "First paragraph.\\n\\nSecond paragraph.",
+            "First paragraph.\n\nSecond paragraph.",
         )
 
     def test_resolve_thepress_articles_enriches_feed_item_with_title_date_and_body(self):
@@ -168,7 +168,7 @@ class NewsiblyStateTests(unittest.TestCase):
         story = {
             "article_title": "Canonical API title",
             "published_at_utc": "2026-12-11T15:00:00+00:00",
-            "article_body": "Paragraph one.\\n\\nParagraph two.",
+            "article_body": "Paragraph one.\n\nParagraph two.",
             "article_author": "Andrea Vance",
             "article_section": "Politics",
             "article_content_status": "complete",
@@ -177,7 +177,7 @@ class NewsiblyStateTests(unittest.TestCase):
             stats = resolve_thepress_articles([item], Registry(datetime(2026, 12, 11, tzinfo=timezone.utc)), datetime(2026, 12, 11, tzinfo=timezone.utc), workers=1)
         self.assertEqual(item["article_title"], "Canonical API title")
         self.assertEqual(item["published_at_utc"], "2026-12-11T15:00:00+00:00")
-        self.assertEqual(item["article_body"], "Paragraph one.\\n\\nParagraph two.")
+        self.assertEqual(item["article_body"], "Paragraph one.\n\nParagraph two.")
         self.assertEqual(item["article_author"], "Andrea Vance")
         self.assertEqual(stats["thepress_articles_attempted"], 1)
         self.assertEqual(stats["thepress_articles_with_body"], 1)
