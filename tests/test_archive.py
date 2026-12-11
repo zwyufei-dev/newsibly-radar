@@ -15,6 +15,9 @@ from newsibly_reader import (
     normalize_url,
     resolve_publication_times,
     update_state,
+    _thepress_body_text,
+    fetch_thepress_story,
+    resolve_thepress_articles,
 )
 
 
@@ -149,6 +152,35 @@ class NewsiblyStateTests(unittest.TestCase):
         self.assertTrue(is_youtube_url("https://youtu.be/abc"))
         self.assertFalse(is_youtube_url("https://notyoutube.com/story"))
         self.assertFalse(is_youtube_url("https://thepress.co.nz/news/123/story"))
+
+    def test_thepress_body_html_is_saved_as_clean_paragraphs(self):
+        html = "<p>First paragraph.</p><p>Second <strong>paragraph</strong>.</p>"
+        self.assertEqual(
+            _thepress_body_text(html),
+            "First paragraph.\\n\\nSecond paragraph.",
+        )
+
+    def test_resolve_thepress_articles_enriches_feed_item_with_title_date_and_body(self):
+        item = {
+            "title": "Feed card title",
+            "url": "https://www.thepress.co.nz/politics/361132429/story-slug",
+        }
+        story = {
+            "article_title": "Canonical API title",
+            "published_at_utc": "2026-12-11T15:00:00+00:00",
+            "article_body": "Paragraph one.\\n\\nParagraph two.",
+            "article_author": "Andrea Vance",
+            "article_section": "Politics",
+            "article_content_status": "complete",
+        }
+        with patch("newsibly_reader.fetch_thepress_story", return_value=story):
+            stats = resolve_thepress_articles([item], workers=1)
+        self.assertEqual(item["article_title"], "Canonical API title")
+        self.assertEqual(item["published_at_utc"], "2026-12-11T15:00:00+00:00")
+        self.assertEqual(item["article_body"], "Paragraph one.\\n\\nParagraph two.")
+        self.assertEqual(item["article_author"], "Andrea Vance")
+        self.assertEqual(stats["thepress_articles_attempted"], 1)
+        self.assertEqual(stats["thepress_articles_with_body"], 1)
 
     def test_url_normalization_removes_tracking(self):
         self.assertEqual(
