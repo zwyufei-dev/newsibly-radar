@@ -321,7 +321,7 @@ def fetch_thepress_story(url, timeout=12):
     author = _as_dict(payload.get("author"))
     raw_body = content_body.get("body", "")
     if not raw_body and isinstance(content_body_value, list):
-        raw_body = "\\n".join(
+        raw_body = "\n".join(
             str(_as_dict(part).get("body") or "")
             for part in content_body_value
         )
