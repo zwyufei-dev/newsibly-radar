@@ -347,9 +347,27 @@ def fetch_published_at(url, timeout=12):
         return None, False
 
 
-def resolve_thepress_articles(items, workers):
-    """Enrich The Press feed items with canonical title, publish time and full body."""
-    targets = [item for item in items if thepress_api_url(item.get("url", ""))]
+def resolve_thepress_articles(items, registry, now, workers):
+    """Enrich feed items and recent archived The Press records with title, time and body."""
+    targets_by_url = {
+        item["url"]: item for item in items
+        if thepress_api_url(item.get("url", ""))
+    }
+    # Backfill recent Press records too, including stories no longer visible in the feed.
+    cutoff = now - timedelta(hours=48)
+    for record in registry.records:
+        url = record.get("url", "")
+        if not thepress_api_url(url) or record.get("article_body"):
+            continue
+        published = parse_time(record.get("published_at_utc"))
+        observed = (parse_time(record.get("last_seen_at_utc"))
+                    or parse_time(record.get("first_seen_at_utc")))
+        recent = (published is not None and published >= now - timedelta(hours=24)) or (
+            observed is not None and observed >= cutoff
+        )
+        if recent:
+            targets_by_url.setdefault(url, record)
+    targets = list(targets_by_url.values())
     if not targets:
         return {"thepress_articles_attempted": 0, "thepress_articles_with_body": 0,
                 "thepress_articles_failed": 0}
@@ -361,7 +379,8 @@ def resolve_thepress_articles(items, workers):
             try:
                 story = future.result()
             except Exception as exc:
-                logging.debug("The Press article content unavailable for %s: %s", item.get("url"), exc)
+                logging.warning("The Press API fetch failed for %s: %s: %s",
+                                item.get("url"), type(exc).__name__, exc)
                 story = None
             if story is None:
                 failed += 1
@@ -705,7 +724,7 @@ def load_registry(args, now):
 
 def resolve_publication_times(registry, items, now, args):
     """Fetch dates and The Press full text for new/recent feed stories."""
-    thepress_stats = resolve_thepress_articles(items, args.workers)
+    thepress_stats = resolve_thepress_articles(items, registry, now, args.workers)
     need, cached, youtube_skipped = [], 0, set()
     for item in items:
         item_url = item.get("url", "")
