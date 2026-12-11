@@ -174,7 +174,7 @@ class NewsiblyStateTests(unittest.TestCase):
             "article_content_status": "complete",
         }
         with patch("newsibly_reader.fetch_thepress_story", return_value=story):
-            stats = resolve_thepress_articles([item], workers=1)
+            stats = resolve_thepress_articles([item], Registry(datetime(2026, 12, 11, tzinfo=timezone.utc)), datetime(2026, 12, 11, tzinfo=timezone.utc), workers=1)
         self.assertEqual(item["article_title"], "Canonical API title")
         self.assertEqual(item["published_at_utc"], "2026-12-11T15:00:00+00:00")
         self.assertEqual(item["article_body"], "Paragraph one.\\n\\nParagraph two.")
