@@ -266,18 +266,71 @@ def thepress_api_url(url):
     return f"https://www.thepress.co.nz/api/v1.0/the-press/story/{match.group(1)}"
 
 
+THEPRESS_STORY_CACHE = {}
+
+
+def _thepress_body_text(value):
+    """Convert The Press' contentBody.body HTML into clean, paragraph-separated text."""
+    if isinstance(value, list):
+        value = "\\n".join(str(part) for part in value)
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    soup = BeautifulSoup(value, PARSER)
+    for node in soup.find_all(["script", "style", "noscript"]):
+        node.decompose()
+    paragraphs = []
+    for node in soup.find_all(["p", "h2", "h3", "li", "blockquote"]):
+        text = clean(node.get_text(" ", strip=True))
+        if text and (not paragraphs or text != paragraphs[-1]):
+            paragraphs.append(text)
+    if not paragraphs:
+        text = clean(soup.get_text(" ", strip=True))
+        return text
+    return "\\n\\n".join(paragraphs)
+
+
+def fetch_thepress_story(url, timeout=12):
+    """Fetch title, original publication time and full readable body from The Press story API."""
+    api_url = thepress_api_url(url)
+    if not api_url:
+        return None
+    if url in THEPRESS_STORY_CACHE:
+        return THEPRESS_STORY_CACHE[url]
+    headers = dict(HEADERS)
+    headers["Accept"] = "application/json"
+    with urlopen(Request(api_url, headers=headers), timeout=timeout) as response:
+        if "json" not in response.headers.get("Content-Type", "").lower():
+            return None
+        payload = json.loads(response.read(5_000_000).decode("utf-8", errors="replace"))
+    content = payload.get("content") or {}
+    teaser = payload.get("teaser") or {}
+    content_body = content.get("contentBody") or {}
+    metadata = payload.get("metadata") or {}
+    author = payload.get("author") or {}
+    raw_body = content_body.get("body", "")
+    body = _thepress_body_text(raw_body)
+    published = parse_thepress_api_date(payload, url)
+    result = {
+        "article_title": clean(content.get("title") or teaser.get("title") or ""),
+        "published_at_utc": published,
+        "article_body": body,
+        "article_author": clean(author.get("name") or author.get("displayName") or ""),
+        "article_section": clean(metadata.get("section") or ""),
+        "article_topics": metadata.get("topic") or [],
+        "article_content_status": "complete" if body else "body_missing",
+        "article_content_fetched_at_utc": stamp(now_utc()),
+    }
+    THEPRESS_STORY_CACHE[url] = result
+    return result
+
+
 def fetch_published_at(url, timeout=12):
     """Return (published_iso_or_None, fetch_ok)."""
     try:
         api_url = thepress_api_url(url)
         if api_url:
-            api_headers = dict(HEADERS)
-            api_headers["Accept"] = "application/json"
-            with urlopen(Request(api_url, headers=api_headers), timeout=timeout) as response:
-                if "json" not in response.headers.get("Content-Type", "").lower():
-                    return None, True
-                payload = json.loads(response.read(2_000_000).decode("utf-8", errors="replace"))
-            return parse_thepress_api_date(payload, url), True
+            story = fetch_thepress_story(url, timeout=timeout)
+            return (story or {}).get("published_at_utc"), story is not None
 
         with urlopen(Request(url, headers=HEADERS), timeout=timeout) as response:
             if "html" not in response.headers.get("Content-Type", "").lower():
@@ -292,6 +345,36 @@ def fetch_published_at(url, timeout=12):
     except Exception as exc:
         logging.debug("Publication date unavailable for %s: %s", url, exc)
         return None, False
+
+
+def resolve_thepress_articles(items, workers):
+    """Enrich The Press feed items with canonical title, publish time and full body."""
+    targets = [item for item in items if thepress_api_url(item.get("url", ""))]
+    if not targets:
+        return {"thepress_articles_attempted": 0, "thepress_articles_with_body": 0,
+                "thepress_articles_failed": 0}
+    succeeded = failed = with_body = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fetch_thepress_story, item["url"]): item for item in targets}
+        for future in as_completed(futures):
+            item = futures[future]
+            try:
+                story = future.result()
+            except Exception as exc:
+                logging.debug("The Press article content unavailable for %s: %s", item.get("url"), exc)
+                story = None
+            if story is None:
+                failed += 1
+                continue
+            succeeded += 1
+            for key, value in story.items():
+                if value not in (None, "", []):
+                    item[key] = value
+            if story.get("article_body"):
+                with_body += 1
+    return {"thepress_articles_attempted": len(targets),
+            "thepress_articles_with_body": with_body,
+            "thepress_articles_failed": failed}
 
 
 def resolve_dates(urls, workers):
@@ -621,7 +704,8 @@ def load_registry(args, now):
 
 
 def resolve_publication_times(registry, items, now, args):
-    """Fetch dates only where needed: new stories + recent unknown records."""
+    """Fetch dates and The Press full text for new/recent feed stories."""
+    thepress_stats = resolve_thepress_articles(items, args.workers)
     need, cached, youtube_skipped = [], 0, set()
     for item in items:
         item_url = item.get("url", "")
@@ -629,7 +713,8 @@ def resolve_publication_times(registry, items, now, args):
             youtube_skipped.add(item_url)
             continue
         record = registry.find(clean(item.get("title", "")))
-        known = parse_time(record.get("published_at_utc")) if record else None
+        known = (parse_time(item.get("published_at_utc"))
+                 or (parse_time(record.get("published_at_utc")) if record else None))
         if known is not None:  # already known -> no HTTP request
             item["published_at_utc"] = stamp(known)
             cached += 1
@@ -670,6 +755,7 @@ def resolve_publication_times(registry, items, now, args):
     if urls and failed / len(urls) > 0.5:
         logging.warning("%s/%s publication-date fetches failed", failed, len(urls))
     return {
+        **thepress_stats,
         "date_fetch_skipped_known": cached,
         "date_fetch_skipped_youtube": len(youtube_skipped),
         "date_fetch_attempted": len(urls),
