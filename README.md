@@ -48,3 +48,20 @@ GitHub 的 schedule 属于尽力调度，任何 cron 都不能保证平台永不
 ## 仓库维护
 
 Python 字节码、测试缓存、虚拟环境和本地临时文件均由 `.gitignore` 排除，不应提交到仓库。运行数据从固定 GitHub Release 下载；采集器每轮先恢复上一份快照，再更新并覆盖 Release 资产。首次迁移运行会从旧版 `main` JSON 文件引导初始化。
+
+## 大鱼交通视频雷达（独立模块）
+
+交通视频发现与 Newsibly 新闻采集完全独立，不改变现有新闻入口、频率或数据文件。
+
+- 程序：`traffic_radar.py`
+- 工作流：`.github/workflows/traffic-radar.yml`
+- 频率：每 6 小时一次，另支持手动运行
+- 数据：`traffic_latest.json`、`traffic_archive24h.json`、`traffic_seen_index.json`、`traffic_health.json`
+- 当前来源：Google News RSS 公开检索索引，按新西兰、澳大利亚及交通视频关键词组合搜索
+- 当前阶段：素材发现与候选筛选；不下载视频，不绕过登录，不虚构播放量、点赞量或授权状态
+- 注意：RSS 发布时间仅代表检索索引所给出的原文发布时间；Google News 可能返回媒体报道而非原始视频。正式选题前需打开链接核验视频画面、事件地点和转载许可。
+
+手动运行：GitHub → Actions → Traffic Video Radar → Run workflow。
+
+测试：`python -m unittest discover -s tests -p 'test_traffic_radar.py' -v`
+
