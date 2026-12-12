@@ -336,6 +336,23 @@ def thepress_api_url(url):
 
 
 THEPRESS_STORY_CACHE = {}
+THEPRESS_BODY_RETENTION_DAYS = 5
+
+
+def purge_expired_thepress_bodies(registry, now):
+    """Remove cached The Press full text after five days; keep story metadata."""
+    cutoff = now - timedelta(days=THEPRESS_BODY_RETENTION_DAYS)
+    removed = 0
+    for record in registry.records:
+        if not record.get("article_body") or not thepress_api_url(record.get("url", "")):
+            continue
+        fetched_at = parse_time(record.get("article_content_fetched_at_utc"))
+        # Legacy bodies without a fetch timestamp cannot be proven to be within retention.
+        if fetched_at is None or fetched_at < cutoff:
+            record.pop("article_body", None)
+            record["article_content_status"] = "expired"
+            removed += 1
+    return removed
 
 
 def _thepress_body_text(value):
@@ -841,6 +858,7 @@ def load_registry(args, now):
 
 def resolve_publication_times(registry, items, now, args):
     """Fetch dates and The Press full text for new/recent feed stories."""
+    purge_expired_thepress_bodies(registry, now)
     date_budget = max(1, getattr(args, "date_budget", 240))
     date_deadline = time.monotonic() + date_budget
     # Reserve most of the budget for generic publishers; The Press enrichment
