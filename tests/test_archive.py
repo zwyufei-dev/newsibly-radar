@@ -159,6 +159,18 @@ class NewsiblyStateTests(unittest.TestCase):
             "2026-12-11T15:00:00+00:00",
         )
 
+    def test_youtube_urls_are_excluded_from_feed_extraction(self):
+        from newsibly_reader import extract
+
+        html = """
+        <a href="https://www.youtube.com/watch?v=abc">A YouTube video link with a sufficiently long title</a>
+        <a href="https://youtu.be/abc">Another YouTube video link with a sufficiently long title</a>
+        <a href="https://m.youtube.com/watch?v=abc">Mobile YouTube video link with a sufficiently long title</a>
+        <a href="https://example.com/news/story">A regular news article with a sufficiently long title</a>
+        """
+        items = extract(html, "https://newsibly.nz/", limit=20)
+        self.assertEqual([item["url"] for item in items], ["https://example.com/news/story"])
+
     def test_youtube_urls_are_excluded_from_date_resolution(self):
         from newsibly_reader import is_youtube_url
 
