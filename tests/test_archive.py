@@ -414,5 +414,54 @@ class NewsiblyStateTests(unittest.TestCase):
                 load_json(invalid, {})
 
 
+    def test_interest_co_nz_uses_dedicated_byline_date_parser(self):
+        from newsibly_reader import parse_interest_date
+
+        cases = [
+            (
+                "12th Dec 26, 9:17am by Neil Sands",
+                "2026-12-11T20:17:00+00:00",
+            ),
+            (
+                "1st Dec 26, 12:05pm by Jane Reporter",
+                "2026-11-30T23:05:00+00:00",
+            ),
+            (
+                "2nd December 2026 by Jane Reporter",
+                "2026-12-01T11:00:00+00:00",
+            ),
+            (
+                "3rd Dec 26, 9:17am by Jane Reporter",
+                "2026-12-02T20:17:00+00:00",
+            ),
+        ]
+        for display_date, expected in cases:
+            html = (
+                '<html><body><article><div class="article-meta">'
+                f'<span class="submitted">{display_date}</span>'
+                '</div><p>Article body may contain other dates.</p></article></body></html>'
+            )
+            with self.subTest(display_date=display_date):
+                self.assertEqual(
+                    parse_interest_date(html, "https://www.interest.co.nz/banking/123/example"),
+                    expected,
+                )
+
+    def test_interest_co_nz_parser_rejects_other_domains_and_unlabelled_dates(self):
+        from newsibly_reader import parse_interest_date
+
+        html = (
+            '<article><div class="article-meta">'
+            '<span>Updated 12th Dec 26, 9:17am</span>'
+            '</div></article>'
+        )
+        self.assertIsNone(
+            parse_interest_date(html, "https://example.com/story")
+        )
+        self.assertIsNone(
+            parse_interest_date(html, "https://interest.co.nz/banking/123/story")
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
