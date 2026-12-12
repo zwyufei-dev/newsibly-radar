@@ -1,8 +1,8 @@
 {
   "source": "Newsibly",
   "status": "success",
-  "last_attempt_at_utc": "2026-12-12T19:44:22.708464+00:00",
-  "last_success_at_utc": "2026-12-12T19:44:22.708464+00:00",
+  "last_attempt_at_utc": "2026-12-12T19:47:27.580899+00:00",
+  "last_success_at_utc": "2026-12-12T19:47:27.580899+00:00",
   "latest_count": 50,
   "items_extracted": 78,
   "newly_discovered_this_run": 0,
@@ -15,18 +15,18 @@
   "thepress_articles_with_body": 6,
   "thepress_articles_failed": 0,
   "thepress_articles_deferred": 0,
-  "date_fetch_skipped_known": 75,
+  "date_fetch_skipped_known": 77,
   "date_fetch_skipped_youtube": 20,
-  "date_fetch_attempted": 27,
+  "date_fetch_attempted": 6,
   "date_fetch_failed": 2,
   "date_parse_no_date": 4,
   "date_parse_no_date_by_source": {
     "scoop.co.nz": 2,
-    "solaweb.co.nz": 1,
-    "beehive.govt.nz": 1
+    "beehive.govt.nz": 1,
+    "solaweb.co.nz": 1
   },
-  "date_fetch_success_with_date": 21,
-  "backfill_checked_count": 24,
-  "backfill_resolved_count": 19,
+  "date_fetch_success_with_date": 0,
+  "backfill_checked_count": 5,
+  "backfill_resolved_count": 0,
   "backfill_remaining_count": 5
 }
