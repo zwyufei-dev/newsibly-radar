@@ -337,6 +337,7 @@ def thepress_api_url(url):
 
 THEPRESS_STORY_CACHE = {}
 THEPRESS_BODY_RETENTION_DAYS = 5
+INDEX_RETENTION_DAYS = 20
 
 
 def purge_expired_thepress_bodies(registry, now):
@@ -932,7 +933,7 @@ def resolve_publication_times(registry, items, now, args):
 
 def update_state(registry, items, now, args, endpoints, stop_reason, extra):
     cutoff = now - timedelta(hours=24)
-    retention = now - timedelta(days=365)
+    retention = now - timedelta(days=INDEX_RETENTION_DAYS)
 
     new_count = 0
     for item in items:
@@ -968,7 +969,7 @@ def update_state(registry, items, now, args, endpoints, stop_reason, extra):
               "retrieved_at_utc": stamp(now), "count": min(50, len(items)),
               "items": items[:50], "items_extracted_for_archive": len(items),
               "json_endpoints_observed": endpoints}
-    index = {"source": "Newsibly", "retention": "365_days",
+    index = {"source": "Newsibly", "retention": f"{INDEX_RETENTION_DAYS}_days",
              "deduplication": "normalized_headline_similarity",
              "title_similarity_threshold": TITLE_MATCH_THRESHOLD,
              "short_title_threshold": SHORT_TITLE_THRESHOLD,
