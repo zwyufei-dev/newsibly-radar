@@ -9,10 +9,12 @@
 - `newsibly_seen_index.json`：所有来源新闻元数据保留 20 天，用于近期去重；到期记录从当前索引中清除。
 - `newsibly_health.json`：最近一次尝试、成功时间、数量、分页停止原因及错误信息。
 
-以上四个运行数据文件由 GitHub Release `newsibly-data-latest` 保存并滚动覆盖，不再作为每轮抓取的 Git 提交。固定下载地址：
+以上四个运行数据文件由 GitHub Release `newsibly-data-latest` 保存并滚动覆盖，不再作为每轮抓取的 Git 提交。采集器恢复状态时从 Release 下载资产；新闻雷达读取时则使用 GitHub Releases API 中的 UTF-8 文本镜像，避免读取工具无法下载二进制 Release 资产的问题：
 
-- 24 小时归档：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_archive24h.json`
-- 最近 50 条：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_latest50.json`
+- 24 小时归档 API：`https://api.github.com/repos/zwyufei-dev/newsibly-radar/releases/tags/newsibly-data-latest`（解析返回 JSON 的 `body` 字段，即完整归档 JSON）
+- 最近 50 条辅助 API：`https://api.github.com/repos/zwyufei-dev/newsibly-radar/releases/tags/newsibly-latest50-readable`（解析返回 JSON 的 `body` 字段，即完整 latest50 JSON）
+- 24 小时归档下载资产：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_archive24h.json`
+- 最近 50 条下载资产：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_latest50.json`
 - 去重索引：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_seen_index.json`
 - 运行状态：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_health.json`
 - The Press 正文仅保留 5 天；正文过期后清除正文内容，标题、链接、发布时间和作者等元数据仍按 20 天规则保留。
@@ -39,7 +41,7 @@ GitHub 的 schedule 属于尽力调度，任何 cron 都不能保证平台永不
 
 ## 时间语义与限制
 
-`published_at_utc` 来自媒体原文页面的发布时间元数据（优先使用 `datePublished`、`article:published_time` 等原始发布日期字段），是 24 小时归档的唯一时间依据。`first_seen_at_utc` 和 `last_seen_at_utc` 仅表示采集器观察时间，不得用于判断新闻是否属于过去 24 小时。无法从原文提取可靠发布时间的条目进入 `uncertain_items`，不进入正式 24 小时新闻列表。
+`published_at_utc` 来自媒体原文页面的发布时间元数据（优先使用 `datePublished`、`article:published_time` 等原始发布日期字段），是 24 小时归档的唯一时间依据。 `first_seen_at_utc` 和 `last_seen_at_utc` 仅表示采集器观察时间，不得用于判断新闻是否属于过去 24 小时。无法从原文提取可靠发布时间的条目进入 `uncertain_items`，不进入正式 24 小时新闻列表。
 
 采集器失败时保留上一轮 latest、archive 和 history 数据，只更新 health 错误记录。滚动抓取通过页面滚动和连续无新增轮数判断结束；如果达到抓取上限，会在健康记录中标注停止原因，不把它伪装成已完整翻页。
 
