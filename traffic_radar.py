@@ -72,7 +72,7 @@ def parse_date(value):
 
 
 def clean(value):
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 
 def normalize_url(url):
