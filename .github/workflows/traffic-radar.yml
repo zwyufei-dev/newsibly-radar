@@ -1,4 +1,5 @@
 name: Traffic Video Radar
+# Independent discovery workflow; Newsibly collection remains untouched.
 
 on:
   schedule:
