@@ -2,7 +2,7 @@
   "source": "Newsibly",
   "feed_url": "https://newsibly.nz/?mode=latest",
   "mode": "latest50",
-  "retrieved_at_utc": "2026-12-12T19:35:03.364615+00:00",
+  "retrieved_at_utc": "2026-12-12T19:40:28.601541+00:00",
   "count": 50,
   "items": [
     {
@@ -143,7 +143,7 @@
         "Interest rates"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:03.687047+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:28.865916+00:00"
     },
     {
       "rank": 17,
@@ -200,7 +200,7 @@
         "Cricket"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:03.679385+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:29.097847+00:00"
     },
     {
       "rank": 23,
@@ -357,7 +357,7 @@
         "The Post Auckland"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:04.229816+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:28.860545+00:00"
     },
     {
       "rank": 41,
@@ -430,7 +430,7 @@
         "Combat sports"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:03.699447+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:29.096777+00:00"
     },
     {
       "rank": 49,
@@ -451,7 +451,7 @@
         "South Island Life"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:03.681534+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:28.857330+00:00"
     },
     {
       "rank": 50,
@@ -473,7 +473,7 @@
         "Culture"
       ],
       "article_content_status": "complete",
-      "article_content_fetched_at_utc": "2026-12-12T19:35:03.697752+00:00"
+      "article_content_fetched_at_utc": "2026-12-12T19:40:28.864622+00:00"
     }
   ],
   "items_extracted_for_archive": 78,
