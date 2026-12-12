@@ -1,16 +1,18 @@
 name: Traffic Video Radar
-# Independent discovery workflow; Newsibly collection remains untouched.
+# Manual-only workflow. No schedule or push trigger.
 
 on:
-  schedule:
-    - cron: "19 */6 * * *"
-  workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths:
-      - "traffic_radar.py"
-      - "tests/test_traffic_radar*.py"
-      - ".github/workflows/traffic-radar.yml"
+  workflow_dispatch:
+    inputs:
+      lookback_hours:
+        description: "Discovery lookback window in hours"
+        required: true
+        default: "24"
+        type: choice
+        options:
+          - "24"
+          - "48"
+          - "72"
 
 permissions:
   contents: write
@@ -29,10 +31,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run unit tests
-        if: github.event_name != 'schedule'
         run: python -m unittest discover -s tests -p 'test_traffic_radar.py' -v
       - name: Discover public traffic-video candidates
-        run: python traffic_radar.py
+        env:
+          LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
+        run: python traffic_radar.py --lookback-hours "$LOOKBACK_HOURS"
       - name: Commit traffic radar data
         run: |
           git config user.name "github-actions[bot]"
