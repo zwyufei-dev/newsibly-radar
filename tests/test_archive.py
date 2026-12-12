@@ -251,6 +251,42 @@ class NewsiblyStateTests(unittest.TestCase):
             "https://example.com/story?id=7",
         )
 
+    def test_index_retains_all_source_metadata_for_twenty_days(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            args = self.args(root)
+            now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+            recent = now - timedelta(days=19)
+            expired = now - timedelta(days=20, seconds=1)
+            registry = self.registry(now)
+            registry.add({
+                "title": "Recent article metadata stays in the history index",
+                "url": "https://example.com/recent-metadata",
+                "first_seen_at_utc": recent.isoformat(),
+                "last_seen_at_utc": recent.isoformat(),
+                "published_at_utc": recent.isoformat(),
+                "article_author": "Recent author",
+            }, trusted=True)
+            registry.add({
+                "title": "Expired article metadata leaves the history index",
+                "url": "https://example.com/expired-metadata",
+                "first_seen_at_utc": expired.isoformat(),
+                "last_seen_at_utc": expired.isoformat(),
+                "published_at_utc": expired.isoformat(),
+                "article_author": "Expired author",
+            }, trusted=True)
+
+            update_state(
+                registry, [], now, args, [],
+                "feed_stable_after_stagnant_rounds", {}
+            )
+
+            index = self.read(root / "index.json")
+            self.assertEqual(index["retention"], "20_days")
+            self.assertEqual(index["count"], 1)
+            self.assertEqual(index["items"][0]["url"], "https://example.com/recent-metadata")
+            self.assertEqual(index["items"][0]["article_author"], "Recent author")
+
     def test_old_story_seen_again_does_not_reenter_24h_archive(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
