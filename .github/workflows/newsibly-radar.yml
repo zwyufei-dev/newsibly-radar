@@ -58,8 +58,8 @@ jobs:
       - name: Collect Newsibly feed
         id: collect
         continue-on-error: true
-        timeout-minutes: 15
-        run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
+        timeout-minutes: 18
+        run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3 --scrape-budget 480 --date-budget 240
 
       # A hard timeout can terminate Python before its own exception handler
       # writes a failure status. Record that failure here so monitoring is truthful.
@@ -84,7 +84,7 @@ jobs:
               "last_attempt_at_utc": datetime.now(timezone.utc).isoformat(),
               "error": data.get("error") or "Collection step failed or timed out; inspect GitHub Actions logs."
           })
-          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
 
       # Only the generated state files are committed. On failure this still
