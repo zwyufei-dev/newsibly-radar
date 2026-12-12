@@ -126,6 +126,42 @@ jobs:
               --latest=false
           fi
 
+      # GitHub's text fetch connector cannot download binary release assets.
+      # Mirror the compact JSON into UTF-8 release notes, which are readable
+      # through the GitHub Releases API without adding data commits to main.
+      - name: Publish text-readable API mirrors
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_TAG: newsibly-data-latest
+          LATEST50_TAG: newsibly-latest50-readable
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          for name in ("newsibly_archive24h.json", "newsibly_latest50.json"):
+              source = Path(name)
+              if not source.exists():
+                  raise SystemExit(f"Required API mirror source is missing: {name}")
+              payload = json.loads(source.read_text(encoding="utf-8"))
+              compact = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+              if len(compact) > 120000:
+                  raise SystemExit(f"{name} is too large for a safe GitHub Release notes mirror: {len(compact)} characters")
+              Path(f".{name}.api.txt").write_text(compact, encoding="utf-8")
+          PY
+
+          gh release edit "$DATA_TAG" --notes-file .newsibly_archive24h.json.api.txt
+          if gh release view "$LATEST50_TAG" >/dev/null 2>&1; then
+            gh release edit "$LATEST50_TAG" --notes-file .newsibly_latest50.json.api.txt
+          else
+            gh release create "$LATEST50_TAG" \
+              --title "Newsibly latest50 API mirror" \
+              --notes-file .newsibly_latest50.json.api.txt \
+              --latest=false
+          fi
+
       - name: Fail workflow if collection failed
         if: steps.collect.outcome == 'failure'
         run: exit 1
