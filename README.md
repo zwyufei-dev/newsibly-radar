@@ -8,6 +8,13 @@
 - `newsibly_archive24h.json`：媒体原文发布时间在滚动 24 小时内的新闻；无法确认发布时间的条目单独放入 `uncertain_items`。
 - `newsibly_seen_index.json`：所有来源新闻元数据保留 20 天，用于近期去重；到期记录从当前索引中清除。
 - `newsibly_health.json`：最近一次尝试、成功时间、数量、分页停止原因及错误信息。
+
+以上四个运行数据文件由 GitHub Release `newsibly-data-latest` 保存并滚动覆盖，不再作为每轮抓取的 Git 提交。固定下载地址：
+
+- 24 小时归档：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_archive24h.json`
+- 最近 50 条：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_latest50.json`
+- 去重索引：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_seen_index.json`
+- 运行状态：`https://github.com/zwyufei-dev/newsibly-radar/releases/download/newsibly-data-latest/newsibly_health.json`
 - The Press 正文仅保留 5 天；正文过期后清除正文内容，标题、链接、发布时间和作者等元数据仍按 20 天规则保留。
 
 ## 运行
@@ -38,4 +45,4 @@ GitHub 的 schedule 属于尽力调度，任何 cron 都不能保证平台永不
 
 ## 仓库维护
 
-Python 字节码、测试缓存、虚拟环境和本地临时文件均由 `.gitignore` 排除，不应提交到仓库。运行数据仍保存在 `main` 的 JSON 文件中，供新闻雷达直接读取。
+Python 字节码、测试缓存、虚拟环境和本地临时文件均由 `.gitignore` 排除，不应提交到仓库。运行数据从固定 GitHub Release 下载；采集器每轮先恢复上一份快照，再更新并覆盖 Release 资产。首次迁移运行会从旧版 `main` JSON 文件引导初始化。
