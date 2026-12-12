@@ -76,6 +76,32 @@ jobs:
         timeout-minutes: 18
         run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3 --scrape-budget 480 --date-budget 240
 
+      # A hard timeout can terminate Python before its own exception handler
+      # writes a failure status. Record that failure before publishing the snapshot.
+      - name: Record collection failure heartbeat
+        if: steps.collect.outcome == 'failure'
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          path = Path("newsibly_health.json")
+          try:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(data, dict):
+                  data = {}
+          except Exception:
+              data = {}
+          data.update({
+              "source": "Newsibly",
+              "status": "failed",
+              "last_attempt_at_utc": datetime.now(timezone.utc).isoformat(),
+              "error": data.get("error") or "Collection step failed or timed out; inspect GitHub Actions logs."
+          })
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
       # Publish the refreshed snapshot outside Git history. Replacing release
       # assets keeps one current copy rather than one commit per run.
       - name: Publish state snapshot to GitHub Release
