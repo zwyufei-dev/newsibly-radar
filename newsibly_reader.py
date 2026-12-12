@@ -11,7 +11,7 @@ import re
 import sys
 import time
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
@@ -364,79 +364,104 @@ def fetch_published_at(url, timeout=12):
         return None, False
 
 
-def resolve_thepress_articles(items, registry, now, workers):
-    """Enrich feed items and recent archived The Press records with title, time and body."""
-    targets_by_url = {
-        item["url"]: item for item in items
-        if thepress_api_url(item.get("url", ""))
-    }
-    # Backfill recent Press records too, including stories no longer visible in the feed.
+def _bounded_parallel_map(urls, workers, deadline, fetcher):
+    """Run concurrent fetches until deadline; preserve all completed results."""
+    results = {}
+    pool = ThreadPoolExecutor(max_workers=max(1, workers))
+    pending = {}
+    iterator = iter(urls)
+    try:
+        while len(pending) < max(1, workers) and time.monotonic() < deadline:
+            try:
+                url = next(iterator)
+            except StopIteration:
+                break
+            pending[pool.submit(fetcher, url, max(0.2, min(12.0, deadline-time.monotonic())))] = url
+        while pending and time.monotonic() < deadline:
+            done, _ = wait(tuple(pending), timeout=max(0.05, deadline-time.monotonic()),
+                           return_when=FIRST_COMPLETED)
+            if not done:
+                break
+            for future in done:
+                url = pending.pop(future)
+                try:
+                    results[url] = future.result()
+                except Exception as exc:
+                    logging.debug("Fetch failed for %s: %s", url, exc)
+                    results[url] = None
+                if time.monotonic() < deadline:
+                    try:
+                        nxt = next(iterator)
+                    except StopIteration:
+                        continue
+                    pending[pool.submit(fetcher, nxt,
+                        max(0.2, min(12.0, deadline-time.monotonic())))] = nxt
+    finally:
+        for future in pending:
+            future.cancel()
+        pool.shutdown(wait=False, cancel_futures=True)
+    return results, len(pending)
+
+
+def resolve_thepress_articles(items, registry, now, workers, deadline=None):
+    """Enrich The Press stories within the shared date-resolution budget."""
+    targets = {item["url"]: item for item in items if thepress_api_url(item.get("url", ""))}
     cutoff = now - timedelta(hours=48)
     for record in registry.records:
         url = record.get("url", "")
         if not thepress_api_url(url) or record.get("article_body"):
             continue
         published = parse_time(record.get("published_at_utc"))
-        observed = (parse_time(record.get("last_seen_at_utc"))
-                    or parse_time(record.get("first_seen_at_utc")))
-        recent = (published is not None and published >= now - timedelta(hours=24)) or (
-            observed is not None and observed >= cutoff
-        )
-        if recent:
-            targets_by_url.setdefault(url, record)
-    targets = list(targets_by_url.values())
-    if not targets:
+        observed = parse_time(record.get("last_seen_at_utc")) or parse_time(record.get("first_seen_at_utc"))
+        if ((published and published >= now-timedelta(hours=24)) or
+                (observed and observed >= cutoff)):
+            targets.setdefault(url, record)
+    urls = list(targets)
+    if not urls:
         return {"thepress_articles_attempted": 0, "thepress_articles_with_body": 0,
-                "thepress_articles_failed": 0}
-    succeeded = failed = with_body = 0
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(fetch_thepress_story, item["url"]): item for item in targets}
-        for future in as_completed(futures):
-            item = futures[future]
-            try:
-                story = future.result()
-            except Exception as exc:
-                logging.warning("The Press API fetch failed for %s: %s: %s",
-                                item.get("url"), type(exc).__name__, exc)
-                story = None
-            if story is None:
+                "thepress_articles_failed": 0, "thepress_articles_deferred": 0}
+    deadline = deadline or time.monotonic()+240
+    fetched, deferred = _bounded_parallel_map(
+        urls, workers, deadline,
+        lambda url, timeout: fetch_thepress_story(url, timeout=timeout))
+    failed = bodies = 0
+    for url, item in targets.items():
+        story = fetched.get(url)
+        if story is None:
+            if url in fetched:
                 failed += 1
-                continue
-            succeeded += 1
-            for key, value in story.items():
-                if value not in (None, "", []):
-                    item[key] = value
-            if story.get("article_body"):
-                with_body += 1
-    return {"thepress_articles_attempted": len(targets),
-            "thepress_articles_with_body": with_body,
-            "thepress_articles_failed": failed}
+            continue
+        for key, value in story.items():
+            if value not in (None, "", []):
+                item[key] = value
+        bodies += bool(story.get("article_body"))
+    return {"thepress_articles_attempted": len(fetched),
+            "thepress_articles_with_body": bodies,
+            "thepress_articles_failed": failed,
+            "thepress_articles_deferred": deferred}
 
 
-def resolve_dates(urls, workers):
-    """Return dates, request failures, and successful-fetch/no-date counts by host."""
+def resolve_dates(urls, workers, deadline=None):
+    """Resolve dates with a hard scheduling deadline and retain completed results."""
     results, failed, no_date_by_source = {}, 0, defaultdict(int)
     if not urls:
         return results, failed, {}
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(fetch_published_at, u): u for u in urls}
-        for future in as_completed(futures):
-            url = futures[future]
-            try:
-                published, ok = future.result()
-            except Exception:
-                published, ok = None, False
-            results[url] = published
-            if not ok:
-                failed += 1
-            elif not published:
-                host = urlparse(url).netloc.lower()
-                if host.startswith("www."):
-                    host = host[4:]
-                no_date_by_source[host or "unknown"] += 1
+    deadline = deadline or time.monotonic()+240
+    fetched, _deferred = _bounded_parallel_map(
+        urls, workers, deadline,
+        lambda url, timeout: fetch_published_at(url, timeout=timeout))
+    for url, value in fetched.items():
+        published, ok = value if isinstance(value, tuple) else (None, False)
+        results[url] = published
+        if not ok:
+            failed += 1
+        elif not published:
+            host = urlparse(url).netloc.lower()
+            if host.startswith("www."):
+                host = host[4:]
+            no_date_by_source[host or "unknown"] += 1
     return results, failed, dict(sorted(no_date_by_source.items(),
                                         key=lambda item: item[1], reverse=True))
-
 
 # --------------------------------------------------------------------------
 # Scraping
@@ -479,63 +504,73 @@ def extract(html, base, limit, skip=()):
     return out
 
 
-def _scrape_once(url, limit, rounds, stagnant_required, block_assets):
+def _scrape_once(url, limit, rounds, stagnant_required, block_assets, deadline):
     from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
+
+    def timeout_ms(cap):
+        left = deadline-time.monotonic()
+        return max(0, min(cap, int(left*1000)))
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+        found, endpoints, reason = {}, set(), "scrape_budget_exhausted"
         try:
             page = browser.new_page(viewport={"width": 1440, "height": 1800})
-            endpoints = set()
-
-            def on_response(r):
-                if "json" in r.headers.get("content-type", "").lower():
-                    endpoints.add(r.url)
-
+            def on_response(response):
+                if "json" in response.headers.get("content-type", "").lower():
+                    endpoints.add(response.url)
             def route_handler(route):
                 if route.request.resource_type in ("image", "media", "font"):
                     route.abort()
                 else:
                     route.continue_()
-
             page.on("response", on_response)
             if block_assets:
                 page.route("**/*", route_handler)
-
-            response = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            nav_timeout = timeout_ms(60000)
+            if not nav_timeout:
+                raise TimeoutError("Scrape budget exhausted before navigation")
+            response = page.goto(url, wait_until="domcontentloaded", timeout=nav_timeout)
             if response and response.status >= 400:
                 raise RuntimeError("Newsibly HTTP " + str(response.status))
-            try:  # Use locator waiting; string-based wait_for_function is blocked by site CSP.
-                page.locator("a[href]").nth(19).wait_for(state="attached", timeout=15000)
-            except PlaywrightTimeout:
-                pass
-            page.wait_for_timeout(1000)
-
-            found, stagnant, previous = {}, 0, 0
+            wait_timeout = timeout_ms(15000)
+            if wait_timeout:
+                try:
+                    page.locator("a[href]").nth(19).wait_for(state="attached", timeout=wait_timeout)
+                except PlaywrightTimeout:
+                    pass
+            pause = timeout_ms(1000)
+            if pause:
+                page.wait_for_timeout(pause)
+            stagnant = previous = 0
             reason = "max_scroll_rounds_reached"
             for _ in range(rounds):
-                # Only extract links we have not seen yet (no re-parsing of known cards).
-                for item in extract(page.content(), url, limit - len(found), skip=found.keys()):
-                    found[item["url"]] = {"rank": len(found) + 1, **item}
+                if time.monotonic() >= deadline:
+                    reason = "scrape_budget_exhausted"
+                    break
+                for item in extract(page.content(), url, limit-len(found), skip=found.keys()):
+                    found[item["url"]] = {"rank": len(found)+1, **item}
                 count = len(found)
                 if count >= limit:
                     reason = "item_limit_reached"
                     break
-                stagnant = stagnant + 1 if count <= previous else 0
+                stagnant = stagnant+1 if count <= previous else 0
                 previous = max(previous, count)
                 if stagnant >= stagnant_required:
                     reason = "feed_stable_after_stagnant_rounds"
                     break
                 anchors = page.locator("a[href]").count()
-                # Keyboard scrolling avoids evaluating JavaScript strings under strict CSP.
                 page.keyboard.press("End")
-                try:  # Wait for an additional link using a locator, not page JS evaluation.
-                    page.locator("a[href]").nth(anchors).wait_for(
-                        state="attached", timeout=2000
-                    )
-                except PlaywrightTimeout:
-                    pass
-                page.wait_for_timeout(300)
+                wait_timeout = timeout_ms(2000)
+                if wait_timeout:
+                    try:
+                        page.locator("a[href]").nth(anchors).wait_for(
+                            state="attached", timeout=wait_timeout)
+                    except PlaywrightTimeout:
+                        pass
+                pause = timeout_ms(300)
+                if pause:
+                    page.wait_for_timeout(pause)
             if not found:
                 raise RuntimeError("Page loaded but no article links were extracted")
             return list(found.values()), sorted(endpoints), reason
@@ -543,20 +578,22 @@ def _scrape_once(url, limit, rounds, stagnant_required, block_assets):
             browser.close()
 
 
-def scrape(url, limit, rounds, stagnant_required, retries, block_assets=True):
+def scrape(url, limit, rounds, stagnant_required, retries, block_assets=True,
+           budget_seconds=480):
+    deadline = time.monotonic()+max(1, budget_seconds)
     last_error = None
-    for attempt in range(1, retries + 1):
+    for attempt in range(1, retries+1):
+        if time.monotonic() >= deadline:
+            break
         try:
-            return _scrape_once(url, limit, rounds, stagnant_required, block_assets)
+            return _scrape_once(url, limit, rounds, stagnant_required, block_assets, deadline)
         except Exception as exc:
             last_error = exc
-            if attempt == retries:
-                logging.exception("Scrape attempt %s/%s failed", attempt, retries)
-            else:
-                logging.warning("Scrape attempt %s/%s failed: %s", attempt, retries, exc)
-                time.sleep(min(20, attempt * 3))
-    raise RuntimeError("Scrape failed after retries: " + str(last_error))
-
+            if attempt == retries or time.monotonic() >= deadline:
+                break
+            logging.warning("Scrape attempt %s/%s failed: %s", attempt, retries, exc)
+            time.sleep(min(3, max(0, deadline-time.monotonic())))
+    raise RuntimeError("Scrape failed within %ss budget: %s" % (budget_seconds, last_error))
 
 # --------------------------------------------------------------------------
 # JSON IO
@@ -741,7 +778,8 @@ def load_registry(args, now):
 
 def resolve_publication_times(registry, items, now, args):
     """Fetch dates and The Press full text for new/recent feed stories."""
-    thepress_stats = resolve_thepress_articles(items, registry, now, args.workers)
+    date_deadline = time.monotonic() + max(1, args.date_budget)
+    thepress_stats = resolve_thepress_articles(items, registry, now, args.workers, date_deadline)
     need, cached, youtube_skipped = [], 0, set()
     for item in items:
         item_url = item.get("url", "")
@@ -775,8 +813,10 @@ def resolve_publication_times(registry, items, now, args):
     candidates.sort(key=lambda x: x[0], reverse=True)
     candidates = [r for _, r in candidates[:args.backfill_limit]]
 
-    urls = sorted(need_urls | {r["url"] for r in candidates})
-    results, failed, no_date_by_source = resolve_dates(urls, args.workers)
+    new_urls = list(dict.fromkeys(i["url"] for i in need))
+    backfill_urls = [r["url"] for r in candidates if r["url"] not in need_urls]
+    urls = new_urls + backfill_urls
+    results, failed, no_date_by_source = resolve_dates(urls, args.workers, date_deadline)
 
     for item in need:
         item["published_at_utc"] = results.get(item["url"])
@@ -876,6 +916,8 @@ def main():
     ap.add_argument("--max-scroll-rounds", type=int, default=120)
     ap.add_argument("--stagnant-rounds", type=int, default=6)
     ap.add_argument("--retries", type=int, default=3)
+    ap.add_argument("--scrape-budget", type=int, default=480)
+    ap.add_argument("--date-budget", type=int, default=240)
     ap.add_argument("--workers", type=int, default=8, help="concurrent article fetches")
     ap.add_argument("--fuzzy-days", type=int, default=14,
                     help="fuzzy headline matching only against records seen in the last N days")
@@ -891,7 +933,8 @@ def main():
     try:
         items, endpoints, reason = scrape(args.url, args.limit, args.max_scroll_rounds,
                                           args.stagnant_rounds, args.retries,
-                                          block_assets=not args.load_images)
+                                          block_assets=not args.load_images,
+                                          budget_seconds=args.scrape_budget)
         run_time = now_utc()
         registry = load_registry(args, run_time)  # history loaded once
         date_stats = resolve_publication_times(registry, items, run_time, args)
