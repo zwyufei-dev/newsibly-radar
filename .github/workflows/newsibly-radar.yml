@@ -50,6 +50,21 @@ jobs:
       - name: Install Chromium
         run: playwright install --with-deps chromium
 
+      # Restore the last published state snapshot. The first migration run
+      # falls back to the JSON files currently tracked in main.
+      - name: Restore state from GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_TAG: newsibly-data-latest
+        run: |
+          set -euo pipefail
+          if gh release view "$DATA_TAG" >/dev/null 2>&1; then
+            gh release download "$DATA_TAG" --pattern 'newsibly_*.json' --dir .
+            echo "Restored Newsibly state from release $DATA_TAG"
+          else
+            echo "No data release exists yet; bootstrapping from tracked JSON files"
+          fi
+
       # Tests gate code changes only; a failing test must not stop scheduled data collection.
       - name: Run unit tests
         if: github.event_name != 'schedule' && hashFiles('tests/**') != ''
@@ -61,68 +76,29 @@ jobs:
         timeout-minutes: 18
         run: python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3 --scrape-budget 480 --date-budget 240
 
-      # A hard timeout can terminate Python before its own exception handler
-      # writes a failure status. Record that failure here so monitoring is truthful.
-      - name: Record collection failure heartbeat
-        if: steps.collect.outcome == 'failure'
-        run: |
-          python - <<'PY'
-          import json
-          from datetime import datetime, timezone
-          from pathlib import Path
-
-          path = Path("newsibly_health.json")
-          try:
-              data = json.loads(path.read_text(encoding="utf-8"))
-              if not isinstance(data, dict):
-                  data = {}
-          except Exception:
-              data = {}
-          data.update({
-              "source": "Newsibly",
-              "status": "failed",
-              "last_attempt_at_utc": datetime.now(timezone.utc).isoformat(),
-              "error": data.get("error") or "Collection step failed or timed out; inspect GitHub Actions logs."
-          })
-          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
-
-      # Only the generated state files are committed. On failure this still
-      # publishes the health heartbeat (the script preserves the other files).
-      - name: Commit state and health heartbeat
+      # Publish the refreshed snapshot outside Git history. Replacing release
+      # assets keeps one current copy rather than one commit per run.
+      - name: Publish state snapshot to GitHub Release
         if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_TAG: newsibly-data-latest
         run: |
           set -euo pipefail
-          files=$(git ls-files -m -o --exclude-standard -- 'newsibly_*.json')
-          if [ -z "$files" ]; then
-            echo "No state changes"
-            exit 0
+          shopt -s nullglob
+          files=(newsibly_*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No Newsibly state files found; refusing to publish an empty snapshot"
+            exit 1
           fi
-          git config user.name "Newsibly Radar"
-          git config user.email "actions@users.noreply.github.com"
-          state_dir="$RUNNER_TEMP/state"
-          mkdir -p "$state_dir"
-          for f in $files; do cp "$f" "$state_dir/"; done
-
-          for attempt in 1 2 3; do
-            # Move to the newest main (keeps any code pushed meanwhile), then
-            # re-apply only this run's state files on top.
-            git fetch origin main
-            git reset --hard origin/main
-            cp "$state_dir"/*.json .
-            git add -- $files
-            if git diff --cached --quiet; then
-              echo "No staged state changes"
-              exit 0
-            fi
-            git commit -m "Update Newsibly collection state"
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "Push failed (attempt $attempt), retrying..."
-            sleep $((attempt * 5))
-          done
-          exit 1
+          if gh release view "$DATA_TAG" >/dev/null 2>&1; then
+            gh release upload "$DATA_TAG" "${files[@]}" --clobber
+          else
+            gh release create "$DATA_TAG" "${files[@]}" \
+              --title "Newsibly latest data" \
+              --notes "Rolling Newsibly state snapshot. Assets are replaced by each collection run." \
+              --latest=false
+          fi
 
       - name: Fail workflow if collection failed
         if: steps.collect.outcome == 'failure'
