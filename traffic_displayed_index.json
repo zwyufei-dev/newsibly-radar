@@ -1,0 +1,71 @@
+{
+  "purpose": "Persistent ledger of individual traffic videos/posts already displayed to the user. Do not show an item again in future traffic radar reports unless the user explicitly asks for repeats or a material new update.",
+  "deduplication_keys": [
+    "platform + canonical video URL",
+    "Facebook post permalink / post ID",
+    "YouTube video ID"
+  ],
+  "created_at": "2026-12-13",
+  "records": [
+    {
+      "platform": "Facebook",
+      "region": "Australia",
+      "title": "Old mate Classic Truck Cowboy",
+      "post_url": "https://www.facebook.com/groups/australiandashcamfootage/posts/3355038818030036/",
+      "video_urls": [
+        "https://www.facebook.com/pfbid0f9cLqfMhkAG56tXWWaW275MnDaf43bf3dvW1hrETh9jjDoeYMe715Z184gb3qGnul/videos/pcb.3355038818030036/1823735515626670",
+        "https://www.facebook.com/pfbid0f9cLqfMhkAG56tXWWaW275MnDaf43bf3dvW1hrETh9jjDoeYMe715Z184gb3qGnul/videos/pcb.3355038818030036/29639141255705182",
+        "https://www.facebook.com/pfbid0f9cLqfMhkAG56tXWWaW275MnDaf43bf3dvW1hrETh9jjDoeYMe715Z184gb3qGnul/videos/pcb.3355038818030036/1198653306158223"
+      ],
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "Facebook",
+      "region": "Australia",
+      "title": "Driver on wrong side of Road",
+      "post_url": "https://www.facebook.com/groups/dashcamaustralia/posts/3472776366241225/",
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "YouTube",
+      "region": "Australia",
+      "title": "Ranger Danger",
+      "video_url": "https://www.youtube.com/watch?v=aHLPq10R7jg",
+      "video_id": "aHLPq10R7jg",
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "Facebook",
+      "region": "New Zealand",
+      "title": "Near miss",
+      "post_url": "https://www.facebook.com/groups/christchurchdashcams/posts/8871064789625823/",
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "Facebook",
+      "region": "Australia",
+      "title": "Cut off by Hilux driver in Darwin, then karma steps in",
+      "post_url": "https://www.facebook.com/groups/dashcamaustralia/posts/3481215645397297/",
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "Facebook",
+      "region": "Australia",
+      "title": "Dumbass strikes … dropped 29km/hr to avoid a crash",
+      "post_url": "https://www.facebook.com/groups/dashcamaustralia/posts/3482183795300482/",
+      "video_urls": [
+        "https://www.facebook.com/1160761326918325/videos/pcb.3482183795300482/1712512193807011",
+        "https://www.facebook.com/1160761326918325/videos/pcb.3482183795300482/1717339433156910"
+      ],
+      "first_displayed": "2026-12-13"
+    },
+    {
+      "platform": "YouTube",
+      "region": "International",
+      "title": "Audi Road Raging Driver Gets Taught Lesson",
+      "video_url": "https://www.youtube.com/watch?v=d4tbJ0vT4fY",
+      "video_id": "d4tbJ0vT4fY",
+      "first_displayed": "2026-12-13"
+    }
+  ]
+}
