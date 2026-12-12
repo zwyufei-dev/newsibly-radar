@@ -234,6 +234,65 @@ def parse_published_date(html, url=""):
         return stamp(dt)
     return None
 
+
+def parse_interest_date(html, url):
+    """Parse interest.co.nz's own visible article byline date format.
+
+    The site renders dates like '12th Dec 26, 9:17am by Author'.
+    Keep this deliberately separate from the cross-publisher parser.
+    """
+    host = (urlparse(url).hostname or "").lower()
+    if host not in {"interest.co.nz", "www.interest.co.nz"}:
+        return None
+
+    soup = BeautifulSoup(html, PARSER)
+    candidates = []
+    # The publication stamp is rendered with the byline near the article
+    # heading. Restrict candidates to short metadata-like elements so dates
+    # mentioned in article copy, comments, or related stories are ignored.
+    for node in soup.find_all(["time", "span", "div", "p"]):
+        text = clean(node.get_text(" ", strip=True))
+        if not text or len(text) > 180:
+            continue
+        lowered = text.lower()
+        if " by " not in lowered:
+            continue
+        date_text = text[:lowered.index(" by ")].strip()
+        candidates.append(date_text)
+
+    for raw in candidates:
+        value = raw
+        pieces = value.split(" ", 1)
+        if len(pieces) != 2:
+            continue
+        day_token = pieces[0]
+        for suffix in ("st", "nd", "rd", "th"):
+            if day_token.lower().endswith(suffix):
+                day_token = day_token[:-len(suffix)]
+                break
+        if not day_token.isdigit():
+            continue
+        normalized = day_token + " " + pieces[1]
+        for fmt in (
+            "%d %b %y, %I:%M%p",
+            "%d %b %Y, %I:%M%p",
+            "%d %B %y, %I:%M%p",
+            "%d %B %Y, %I:%M%p",
+            "%d %b %y",
+            "%d %b %Y",
+            "%d %B %y",
+            "%d %B %Y",
+        ):
+            try:
+                parsed = datetime.strptime(normalized, fmt).replace(tzinfo=NZ_TZ)
+                parsed = parsed.astimezone(timezone.utc)
+                if parsed > now_utc() + timedelta(days=1):
+                    continue
+                return stamp(parsed)
+            except ValueError:
+                continue
+    return None
+
 def is_youtube_url(url):
     """YouTube URLs are intentionally excluded from publication-date fetching."""
     host = (urlparse(url).hostname or "").lower()
@@ -358,6 +417,10 @@ def fetch_published_at(url, timeout=12):
             html = raw.decode(charset, errors="replace")
         except LookupError:
             html = raw.decode("utf-8", errors="replace")
+        if (urlparse(url).hostname or "").lower() in {"interest.co.nz", "www.interest.co.nz"}:
+            # interest.co.nz has a distinct ordinal-date/byline format; do not
+            # pass it through the generic publisher heuristics.
+            return parse_interest_date(html, url), True
         return parse_published_date(html, url), True
     except Exception as exc:
         logging.debug("Publication date unavailable for %s: %s", url, exc)
