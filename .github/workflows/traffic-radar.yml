@@ -1,0 +1,45 @@
+name: Traffic Video Radar
+
+on:
+  schedule:
+    - cron: "19 */6 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "traffic_radar.py"
+      - "tests/test_traffic_radar.py"
+      - ".github/workflows/traffic-radar.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-video-radar
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        if: github.event_name != 'schedule'
+        run: python -m unittest discover -s tests -p 'test_traffic_radar.py' -v
+      - name: Discover public traffic-video candidates
+        run: python traffic_radar.py
+      - name: Commit traffic radar data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add traffic_latest.json traffic_archive24h.json traffic_seen_index.json traffic_health.json
+          if git diff --cached --quiet; then
+            echo "No traffic radar data changes"
+          else
+            git commit -m "Update traffic video radar data"
+            git push
+          fi
