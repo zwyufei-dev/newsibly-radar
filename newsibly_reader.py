@@ -778,8 +778,12 @@ def load_registry(args, now):
 
 def resolve_publication_times(registry, items, now, args):
     """Fetch dates and The Press full text for new/recent feed stories."""
-    date_deadline = time.monotonic() + max(1, args.date_budget)
-    thepress_stats = resolve_thepress_articles(items, registry, now, args.workers, date_deadline)
+    date_budget = max(1, getattr(args, "date_budget", 240))
+    date_deadline = time.monotonic() + date_budget
+    # Reserve most of the budget for generic publishers; The Press enrichment
+    # is attempted first but cannot consume the entire date-resolution window.
+    press_deadline = min(date_deadline, time.monotonic() + min(60, max(15, date_budget // 3)))
+    thepress_stats = resolve_thepress_articles(items, registry, now, args.workers, press_deadline)
     need, cached, youtube_skipped = [], 0, set()
     for item in items:
         item_url = item.get("url", "")
