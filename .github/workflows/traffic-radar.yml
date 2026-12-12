@@ -2,17 +2,7 @@ name: Traffic Video Radar
 # Manual-only workflow. No schedule or push trigger.
 
 on:
-  workflow_dispatch:
-    inputs:
-      lookback_hours:
-        description: "Discovery lookback window in hours"
-        required: true
-        default: "24"
-        type: choice
-        options:
-          - "24"
-          - "48"
-          - "72"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -33,9 +23,7 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -p 'test_traffic_radar.py' -v
       - name: Discover public traffic-video candidates
-        env:
-          LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
-        run: python traffic_radar.py --lookback-hours "$LOOKBACK_HOURS"
+        run: python traffic_radar.py
       - name: Commit traffic radar data
         run: |
           git config user.name "github-actions[bot]"
