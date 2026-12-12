@@ -114,6 +114,43 @@ class NewsiblyStateTests(unittest.TestCase):
         html = '<time class="article-updated" datetime="2026-12-07T22:30:00+13:00">Updated</time>'
         self.assertIsNone(parse_published_date(html))
 
+    def test_thepress_full_text_expires_after_five_days_but_metadata_remains(self):
+        from newsibly_reader import purge_expired_thepress_bodies
+
+        now = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        registry = self.registry(now)
+        recent, _ = registry.add({
+            "title": "Recent Press story has a sufficiently long headline",
+            "url": "https://www.thepress.co.nz/news/361132429/recent-story",
+            "article_body": "Recent full text",
+            "article_content_fetched_at_utc": (now - timedelta(days=4)).isoformat(),
+            "article_author": "Reporter",
+        }, trusted=True)
+        expired, _ = registry.add({
+            "title": "Expired Press story has a sufficiently long headline",
+            "url": "https://www.thepress.co.nz/news/361132430/expired-story",
+            "article_body": "Expired full text",
+            "article_content_fetched_at_utc": (now - timedelta(days=5, seconds=1)).isoformat(),
+            "article_author": "Another reporter",
+        }, trusted=True)
+        legacy, _ = registry.add({
+            "title": "Legacy Press story has a sufficiently long headline",
+            "url": "https://www.thepress.co.nz/news/361132431/legacy-story",
+            "article_body": "Legacy full text",
+            "article_author": "Legacy reporter",
+        }, trusted=True)
+
+        removed = purge_expired_thepress_bodies(registry, now)
+
+        self.assertEqual(removed, 2)
+        self.assertEqual(recent["article_body"], "Recent full text")
+        self.assertNotIn("article_body", expired)
+        self.assertNotIn("article_body", legacy)
+        self.assertEqual(expired["article_content_status"], "expired")
+        self.assertEqual(expired["article_author"], "Another reporter")
+        self.assertEqual(legacy["article_author"], "Legacy reporter")
+
+
     def test_thepress_story_api_parser_uses_published_date_only(self):
         from newsibly_reader import parse_thepress_api_date, thepress_api_url
 
