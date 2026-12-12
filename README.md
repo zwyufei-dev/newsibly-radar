@@ -6,13 +6,14 @@
 
 - `newsibly_latest50.json`：最近抓取到的 50 条新闻快照。
 - `newsibly_archive24h.json`：媒体原文发布时间在滚动 24 小时内的新闻；无法确认发布时间的条目单独放入 `uncertain_items`。
-- `newsibly_seen_index.json`：365 天历史去重索引，防止旧新闻在离开 24 小时归档后再次被识别为新新闻。
+- `newsibly_seen_index.json`：所有来源新闻元数据保留 20 天，用于近期去重；到期记录从当前索引中清除。
 - `newsibly_health.json`：最近一次尝试、成功时间、数量、分页停止原因及错误信息。
+- The Press 正文仅保留 5 天；正文过期后清除正文内容，标题、链接、发布时间和作者等元数据仍按 20 天规则保留。
 
 ## 运行
 
 ```bash
-python -m pip install playwright beautifulsoup4
+python -m pip install playwright beautifulsoup4 lxml
 python -m playwright install chromium
 python newsibly_reader.py --limit 1000 --max-scroll-rounds 120 --stagnant-rounds 6 --retries 3
 ```
@@ -34,3 +35,7 @@ GitHub 的 schedule 属于尽力调度，任何 cron 都不能保证平台永不
 `published_at_utc` 来自媒体原文页面的发布时间元数据（优先使用 `datePublished`、`article:published_time` 等原始发布日期字段），是 24 小时归档的唯一时间依据。`first_seen_at_utc` 和 `last_seen_at_utc` 仅表示采集器观察时间，不得用于判断新闻是否属于过去 24 小时。无法从原文提取可靠发布时间的条目进入 `uncertain_items`，不进入正式 24 小时新闻列表。
 
 采集器失败时保留上一轮 latest、archive 和 history 数据，只更新 health 错误记录。滚动抓取通过页面滚动和连续无新增轮数判断结束；如果达到抓取上限，会在健康记录中标注停止原因，不把它伪装成已完整翻页。
+
+## 仓库维护
+
+Python 字节码、测试缓存、虚拟环境和本地临时文件均由 `.gitignore` 排除，不应提交到仓库。运行数据仍保存在 `main` 的 JSON 文件中，供新闻雷达直接读取。
