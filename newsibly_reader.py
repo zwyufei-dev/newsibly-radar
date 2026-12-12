@@ -492,7 +492,7 @@ def extract(html, base, limit, skip=()):
         if p.scheme not in ("http", "https") or not p.netloc:
             continue
         url = normalize_url(href)
-        if url in seen or url in skip:
+        if is_youtube_url(url) or url in seen or url in skip:
             continue
         same_host = p.netloc == HOST or p.netloc.endswith("." + HOST)
         if same_host and not any(x in p.path.lower() for x in ARTICLE_PATHS):
