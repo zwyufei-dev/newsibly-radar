@@ -39,7 +39,7 @@ QUERIES = [
     ("AU", 'site:reddit.com dashcam Australia when:7d'),
     ("NZ", 'site:reddit.com dashcam New Zealand when:7d'),
     ("AU", 'site:aussiecams.com.au dashcam OR crash OR driving when:30d'),
-    ("AU", '"Scott's Car Cameras" OR "Dash Cam Owners Australia" when:30d'),
+    ("AU", '"Scott Car Cameras" OR "Dash Cam Owners Australia" when:30d'),
 ]
 VIDEO_TERMS = ("dashcam", "dash cam", "footage", "caught on camera", "caught on dashcam",
                "cctv", "video", "near miss", "road rage", "dangerous driving",
