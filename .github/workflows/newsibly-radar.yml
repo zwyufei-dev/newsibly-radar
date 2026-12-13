@@ -190,6 +190,7 @@ jobs:
 
               Path(f".{name}.api.txt").write_text(text, encoding="utf-8")
               print(f"Prepared {name} readable mirror: {len(text)} characters")
+          PY
 
           gh release edit "$DATA_TAG" --notes-file .newsibly_archive24h.json.api.txt
           if gh release view "$LATEST50_TAG" >/dev/null 2>&1; then
