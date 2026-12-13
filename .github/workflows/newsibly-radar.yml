@@ -129,6 +129,10 @@ jobs:
       # GitHub's text fetch connector cannot download binary release assets.
       # Mirror the compact JSON into UTF-8 release notes, which are readable
       # through the GitHub Releases API without adding data commits to main.
+      # GitHub's text fetch connector cannot download binary release assets.
+      # Mirror compact JSON into UTF-8 release notes. If needed, remove only
+      # deduplication bookkeeping from the mirror; the binary JSON assets remain
+      # the complete source of truth.
       - name: Publish text-readable API mirrors
         if: ${{ !cancelled() }}
         env:
@@ -141,16 +145,51 @@ jobs:
           import json
           from pathlib import Path
 
+          LIMIT = 120000
+          MIRROR_ONLY_FIELDS = {
+              "title_variants",
+              "url_variants",
+              "first_seen_at_utc",
+              "last_seen_at_utc",
+              "discovered_at_utc",
+              "time_status",
+              "rank",
+          }
+
+          def compact(payload):
+              return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
           for name in ("newsibly_archive24h.json", "newsibly_latest50.json"):
               source = Path(name)
               if not source.exists():
                   raise SystemExit(f"Required API mirror source is missing: {name}")
+
               payload = json.loads(source.read_text(encoding="utf-8"))
-              compact = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-              if len(compact) > 120000:
-                  raise SystemExit(f"{name} is too large for a safe GitHub Release notes mirror: {len(compact)} characters")
-              Path(f".{name}.api.txt").write_text(compact, encoding="utf-8")
-          PY
+              text = compact(payload)
+
+              # Keep titles, canonical URLs, publication times, source metadata,
+              # article bodies and all archive membership/count fields intact.
+              # Only strip operational deduplication fields from this readable
+              # mirror when the complete compact JSON exceeds the safe limit.
+              if len(text) > LIMIT:
+                  for collection in ("items", "uncertain_items"):
+                      records = payload.get(collection, [])
+                      if isinstance(records, list):
+                          for record in records:
+                              if isinstance(record, dict):
+                                  for field in MIRROR_ONLY_FIELDS:
+                                      record.pop(field, None)
+                  text = compact(payload)
+
+              if len(text) > LIMIT:
+                  raise SystemExit(
+                      f"{name} still exceeds the {LIMIT}-character API mirror limit "
+                      f"({len(text)} characters) after removing non-content bookkeeping. "
+                      "Full JSON assets were published; readable mirror was not updated."
+                  )
+
+              Path(f".{name}.api.txt").write_text(text, encoding="utf-8")
+              print(f"Prepared {name} readable mirror: {len(text)} characters")
 
           gh release edit "$DATA_TAG" --notes-file .newsibly_archive24h.json.api.txt
           if gh release view "$LATEST50_TAG" >/dev/null 2>&1; then
