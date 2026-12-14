@@ -2,8 +2,8 @@ name: Newsibly Radar
 
 on:
   schedule:
-    # Every 6 hours (best-effort). Use "7 * * * *" for hourly.
-    - cron: "7 */6 * * *"
+    # Every 3 hours (best-effort). Use "7 * * * *" for hourly.
+    - cron: "7 */3 * * *"
   workflow_dispatch: {}
 
 permissions:
