@@ -57,7 +57,7 @@ jobs:
                   detail = exc.read().decode(errors="replace")
                   raise RuntimeError(f"GitHub API returned HTTP {exc.code}: {detail}") from exc
 
-          url = f"{api}/repos/{repo}/actions/workflows/{workflow}/runs?branch={BRANCH}&per_page=30"
+          url = f"{api}/repos/{repo}/actions/workflows/{workflow}/runs?branch={branch}&per_page=30"
           _, payload = request(url)
           runs = payload.get("workflow_runs", [])
           if not runs:
@@ -95,7 +95,7 @@ jobs:
 
           print("Collector is stale and no recent attempt is active; dispatching one recovery run.")
           dispatch_url = f"{api}/repos/{repo}/actions/workflows/{workflow}/dispatches"
-          status, result = request(dispatch_url, method="POST", payload={"ref": BRANCH})
+          status, result = request(dispatch_url, method="POST", payload={"ref": branch})
           print(f"Dispatch accepted (HTTP {status}).")
           if result:
               print(json.dumps(result))
