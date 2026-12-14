@@ -120,82 +120,27 @@ jobs:
               --latest=false
           fi
 
-      # GitHub's text fetch connector cannot download binary release assets.
-      # Mirror the compact JSON into UTF-8 release notes, which are readable
-      # through the GitHub Releases API without adding data commits to main.
-      # GitHub's text fetch connector cannot download binary release assets.
-      # Mirror compact JSON into UTF-8 release notes. If needed, remove only
-      # deduplication bookkeeping from the mirror; the binary JSON assets remain
-      # the complete source of truth.
-      - name: Publish text-readable API mirrors
+      # Publish machine-readable JSON files on a dedicated branch.
+      # Keep Release assets above as the collector's full state backup.
+      - name: Publish UTF-8 data files to newsibly-data branch
         if: ${{ !cancelled() }}
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          DATA_TAG: newsibly-data-latest
-          LATEST50_TAG: newsibly-latest50-readable
         run: |
           set -euo pipefail
-          python - <<'PY'
-          import json
-          from pathlib import Path
+          snapshot="$RUNNER_TEMP/newsibly-data"
+          mkdir -p "$snapshot"
+          cp newsibly_archive24h.json newsibly_latest50.json "$snapshot/"
 
-          LIMIT = 120000
-          MIRROR_ONLY_FIELDS = {
-              "title_variants",
-              "url_variants",
-              "first_seen_at_utc",
-              "last_seen_at_utc",
-              "discovered_at_utc",
-              "time_status",
-              "rank",
-          }
-
-          def compact(payload):
-              return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-
-          for name in ("newsibly_archive24h.json", "newsibly_latest50.json"):
-              source = Path(name)
-              if not source.exists():
-                  raise SystemExit(f"Required API mirror source is missing: {name}")
-
-              payload = json.loads(source.read_text(encoding="utf-8"))
-              text = compact(payload)
-
-              # Keep titles, canonical URLs, publication times, source metadata,
-              # article bodies and all archive membership/count fields intact.
-              # Only strip operational deduplication fields from this readable
-              # mirror when the complete compact JSON exceeds the safe limit.
-              if len(text) > LIMIT:
-                  for collection in ("items", "uncertain_items"):
-                      records = payload.get(collection, [])
-                      if isinstance(records, list):
-                          for record in records:
-                              if isinstance(record, dict):
-                                  for field in MIRROR_ONLY_FIELDS:
-                                      record.pop(field, None)
-                  text = compact(payload)
-
-              if len(text) > LIMIT:
-                  raise SystemExit(
-                      f"{name} still exceeds the {LIMIT}-character API mirror limit "
-                      f"({len(text)} characters) after removing non-content bookkeeping. "
-                      "Full JSON assets were published; readable mirror was not updated."
-                  )
-
-              Path(f".{name}.api.txt").write_text(text, encoding="utf-8")
-              print(f"Prepared {name} readable mirror: {len(text)} characters")
-          PY
-
-          gh release edit "$DATA_TAG" --notes-file .newsibly_archive24h.json.api.txt
-          if gh release view "$LATEST50_TAG" >/dev/null 2>&1; then
-            gh release edit "$LATEST50_TAG" --notes-file .newsibly_latest50.json.api.txt
-          else
-            gh release create "$LATEST50_TAG" \
-              --title "Newsibly latest50 API mirror" \
-              --notes-file .newsibly_latest50.json.api.txt \
-              --latest=false
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan newsibly-data
+          git rm -rf . >/dev/null 2>&1 || true
+          cp "$snapshot/newsibly_archive24h.json" .
+          cp "$snapshot/newsibly_latest50.json" .
+          git add newsibly_archive24h.json newsibly_latest50.json
+          git commit -m "Update Newsibly JSON data"
+          git push origin HEAD:newsibly-data --force
 
       - name: Fail workflow if collection failed
         if: steps.collect.outcome == 'failure'
