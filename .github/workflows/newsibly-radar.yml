@@ -129,6 +129,7 @@ jobs:
       # the complete source of truth.
       - name: Publish text-readable API mirrors
         if: ${{ !cancelled() }}
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           DATA_TAG: newsibly-data-latest
