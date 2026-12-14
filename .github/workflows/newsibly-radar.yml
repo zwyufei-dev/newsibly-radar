@@ -1,12 +1,6 @@
 name: Newsibly Radar
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "newsibly_reader.py"
-      - ".github/workflows/newsibly-radar.yml"
-      - "tests/**"
   schedule:
     # Every 6 hours (best-effort). Use "7 * * * *" for hourly.
     - cron: "7 */6 * * *"
