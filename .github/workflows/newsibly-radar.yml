@@ -2,8 +2,8 @@ name: Newsibly Radar
 
 on:
   schedule:
-    # Every 3 hours (best-effort). Use "7 * * * *" for hourly.
-    - cron: "7 */3 * * *"
+    # Temporary diagnostic: run every 5 minutes to verify GitHub scheduled triggers.
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 permissions:
