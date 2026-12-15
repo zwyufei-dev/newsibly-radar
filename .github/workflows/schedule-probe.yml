@@ -1,0 +1,21 @@
+name: Schedule Trigger Probe
+
+on:
+  schedule:
+    # Temporary diagnostic: verify GitHub scheduled events independently.
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  scheduled-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record scheduled trigger
+        run: |
+          echo "Schedule probe triggered successfully."
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "UTC time: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "Commit: $GITHUB_SHA"
